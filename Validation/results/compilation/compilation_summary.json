@@ -1,0 +1,349 @@
+{
+  "environment": {
+    "project": "lean_env",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_rev": "02a839bc624a28155c9f37ede1e7945c955633f4"
+  },
+  "groups": {
+    "manual/gpt": {
+      "rigorous_as_written": [
+        44,
+        50
+      ],
+      "rigorous_with_std_opens": [
+        44,
+        50
+      ],
+      "nonrigorous_as_written": [
+        43,
+        50
+      ],
+      "nonrigorous_with_std_opens": [
+        43,
+        50
+      ],
+      "both_as_written": [
+        87,
+        100
+      ],
+      "both_with_std_opens": [
+        87,
+        100
+      ],
+      "pairs": {
+        "both": 40,
+        "only_rigorous": 4,
+        "only_nonrigorous": 3,
+        "neither": 3,
+        "mcnemar_p": 1.0
+      }
+    },
+    "manual/claude": {
+      "rigorous_as_written": [
+        47,
+        50
+      ],
+      "rigorous_with_std_opens": [
+        48,
+        50
+      ],
+      "nonrigorous_as_written": [
+        49,
+        50
+      ],
+      "nonrigorous_with_std_opens": [
+        49,
+        50
+      ],
+      "both_as_written": [
+        96,
+        100
+      ],
+      "both_with_std_opens": [
+        97,
+        100
+      ],
+      "pairs": {
+        "both": 46,
+        "only_rigorous": 1,
+        "only_nonrigorous": 3,
+        "neither": 0,
+        "mcnemar_p": 0.625
+      }
+    },
+    "manual/ALL MODELS": {
+      "rigorous_as_written": [
+        91,
+        100
+      ],
+      "rigorous_with_std_opens": [
+        92,
+        100
+      ],
+      "nonrigorous_as_written": [
+        92,
+        100
+      ],
+      "nonrigorous_with_std_opens": [
+        92,
+        100
+      ],
+      "both_as_written": [
+        183,
+        200
+      ],
+      "both_with_std_opens": [
+        184,
+        200
+      ]
+    },
+    "manual/error_classes": {
+      "outdated_syntax_in": 11,
+      "function_expected": 1,
+      "unknown_identifier": 1,
+      "typeclass_synthesis": 2,
+      "parse_error": 1,
+      "type_mismatch": 1
+    },
+    "automated/gpt": {
+      "rigorous_as_written": [
+        806,
+        890
+      ],
+      "rigorous_with_std_opens": [
+        814,
+        890
+      ],
+      "nonrigorous_as_written": [
+        812,
+        890
+      ],
+      "nonrigorous_with_std_opens": [
+        832,
+        890
+      ],
+      "both_as_written": [
+        1618,
+        1780
+      ],
+      "both_with_std_opens": [
+        1646,
+        1780
+      ],
+      "pairs": {
+        "both": 770,
+        "only_rigorous": 36,
+        "only_nonrigorous": 42,
+        "neither": 42,
+        "mcnemar_p": 0.5715867180030725
+      }
+    },
+    "automated/claude": {
+      "rigorous_as_written": [
+        872,
+        890
+      ],
+      "rigorous_with_std_opens": [
+        879,
+        890
+      ],
+      "nonrigorous_as_written": [
+        879,
+        890
+      ],
+      "nonrigorous_with_std_opens": [
+        890,
+        890
+      ],
+      "both_as_written": [
+        1751,
+        1780
+      ],
+      "both_with_std_opens": [
+        1769,
+        1780
+      ],
+      "pairs": {
+        "both": 866,
+        "only_rigorous": 6,
+        "only_nonrigorous": 13,
+        "neither": 5,
+        "mcnemar_p": 0.1670684814453125
+      }
+    },
+    "automated/ALL MODELS": {
+      "rigorous_as_written": [
+        1678,
+        1780
+      ],
+      "rigorous_with_std_opens": [
+        1693,
+        1780
+      ],
+      "nonrigorous_as_written": [
+        1691,
+        1780
+      ],
+      "nonrigorous_with_std_opens": [
+        1722,
+        1780
+      ],
+      "both_as_written": [
+        3369,
+        3560
+      ],
+      "both_with_std_opens": [
+        3415,
+        3560
+      ]
+    },
+    "automated/error_classes": {
+      "function_expected": 20,
+      "parse_error": 13,
+      "outdated_syntax_in": 79,
+      "typeclass_synthesis": 19,
+      "unknown_identifier": 38,
+      "other": 12,
+      "type_mismatch": 10
+    }
+  },
+  "two_by_two": {
+    "gpt/rigorous": {
+      "compiles_equivalent": 795,
+      "compiles_not_equivalent": 11,
+      "fails_equivalent": 80,
+      "fails_not_equivalent": 4
+    },
+    "gpt/nonrigorous": {
+      "compiles_equivalent": 794,
+      "compiles_not_equivalent": 18,
+      "fails_equivalent": 73,
+      "fails_not_equivalent": 5
+    },
+    "gpt/both": {
+      "compiles_equivalent": 1589,
+      "compiles_not_equivalent": 29,
+      "fails_equivalent": 153,
+      "fails_not_equivalent": 9
+    },
+    "claude/rigorous": {
+      "compiles_equivalent": 853,
+      "compiles_not_equivalent": 19,
+      "fails_equivalent": 18,
+      "fails_not_equivalent": 0
+    },
+    "claude/nonrigorous": {
+      "compiles_equivalent": 855,
+      "compiles_not_equivalent": 24,
+      "fails_equivalent": 10,
+      "fails_not_equivalent": 1
+    },
+    "claude/both": {
+      "compiles_equivalent": 1708,
+      "compiles_not_equivalent": 43,
+      "fails_equivalent": 28,
+      "fails_not_equivalent": 1
+    },
+    "ALL/rigorous": {
+      "compiles_equivalent": 1648,
+      "compiles_not_equivalent": 30,
+      "fails_equivalent": 98,
+      "fails_not_equivalent": 4
+    },
+    "ALL/nonrigorous": {
+      "compiles_equivalent": 1649,
+      "compiles_not_equivalent": 42,
+      "fails_equivalent": 83,
+      "fails_not_equivalent": 6
+    },
+    "ALL/both": {
+      "compiles_equivalent": 3297,
+      "compiles_not_equivalent": 72,
+      "fails_equivalent": 181,
+      "fails_not_equivalent": 10
+    }
+  },
+  "equivalent_but_not_compiling": [
+    181,
+    3478
+  ],
+  "validity_pairs": {
+    "gpt": {
+      "both": 749,
+      "only_rigorous": 46,
+      "only_nonrigorous": 45,
+      "neither": 50,
+      "mcnemar_p": 0.9999999999999998
+    },
+    "claude": {
+      "both": 834,
+      "only_rigorous": 19,
+      "only_nonrigorous": 21,
+      "neither": 16,
+      "mcnemar_p": 0.8746293123804207
+    },
+    "ALL": {
+      "both": 1583,
+      "only_rigorous": 65,
+      "only_nonrigorous": 66,
+      "neither": 66,
+      "mcnemar_p": 1.0
+    }
+  },
+  "manual_two_by_two": {
+    "gpt/rigorous": {
+      "compiles_correct": 42,
+      "compiles_incorrect": 2,
+      "fails_correct": 6,
+      "fails_incorrect": 0
+    },
+    "gpt/nonrigorous": {
+      "compiles_correct": 40,
+      "compiles_incorrect": 3,
+      "fails_correct": 7,
+      "fails_incorrect": 0
+    },
+    "gpt/both": {
+      "compiles_correct": 82,
+      "compiles_incorrect": 5,
+      "fails_correct": 13,
+      "fails_incorrect": 0
+    },
+    "claude/rigorous": {
+      "compiles_correct": 44,
+      "compiles_incorrect": 3,
+      "fails_correct": 3,
+      "fails_incorrect": 0
+    },
+    "claude/nonrigorous": {
+      "compiles_correct": 45,
+      "compiles_incorrect": 4,
+      "fails_correct": 1,
+      "fails_incorrect": 0
+    },
+    "claude/both": {
+      "compiles_correct": 89,
+      "compiles_incorrect": 7,
+      "fails_correct": 4,
+      "fails_incorrect": 0
+    },
+    "ALL/rigorous": {
+      "compiles_correct": 86,
+      "compiles_incorrect": 5,
+      "fails_correct": 9,
+      "fails_incorrect": 0
+    },
+    "ALL/nonrigorous": {
+      "compiles_correct": 85,
+      "compiles_incorrect": 7,
+      "fails_correct": 8,
+      "fails_incorrect": 0
+    },
+    "ALL/both": {
+      "compiles_correct": 171,
+      "compiles_incorrect": 12,
+      "fails_correct": 17,
+      "fails_incorrect": 0
+    }
+  }
+}

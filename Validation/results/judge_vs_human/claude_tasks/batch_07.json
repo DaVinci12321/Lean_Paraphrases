@@ -1,0 +1,82 @@
+[
+ {
+  "key": "claude/rigorous/21",
+  "prompt": "THE PROBLEM (natural language)\nFind the sum of all positive integers a=2^n3^m where n and m are non-negative integers, for which $a^6\\nmid 6^a$. Prove that the answer is $42$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_of_a : ∑ᶠ (a : ℕ) (_ : 0 < a ∧ (∃ n m : ℕ, a = 2 ^ n * 3 ^ m) ∧ ¬ (a ^ 6 ∣ 6 ^ a)), a = 42 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2002AIMEII_5 :\\n ∃ S : Finset ℕ,\\n (∀ a, a ∈ S ↔ ∃ n m : ℕ, a = 2 ^ n * 3 ^ m ∧ ¬ (a ^ 6 ∣ 6 ^ a)) ∧\\n Finset.sum S (fun a => a) = (42 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/22",
+  "prompt": "THE PROBLEM (natural language)\nFind the smallest positive integer k such $200 \\mid\\sum_{x=1}^{k}x^2$. Prove that the answer is $112$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem smallest_k : IsLeast {k : ℕ | 0 < k ∧ 200 ∣ ∑ x ∈ Finset.Icc 1 k, x^2} 112 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2002AIMEII_7 :\\n IsLeast {k : ℕ | 0 < k ∧ ((Finset.range (k+1)).sum fun i => i * i) % 200 = 0} (112 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/23",
+  "prompt": "THE PROBLEM (natural language)\nTwo different positive numbers a and b each differ from their reciprocals by 1. What is a + b? Show that the answer is $\\sqrt{5}$\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem two_numbers_differ_from_reciprocals : ∀ a b : ℝ, 0 < a → 0 < b → a ≠ b → |a - 1 / a| = 1 → |b - 1 / b| = 1 → a + b = Real.sqrt 5 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2002AMCA_13\\n(a b : ℝ)\\n(ha : 0 < a) (hb : 0 < b) \\n(hdiff : a ≠ b)\\n(hcond : |a - 1/a| = 1 ∧ |b - 1/b| = 1) :\\n a + b = (Real.sqrt 5 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/24",
+  "prompt": "THE PROBLEM (natural language)\nIf for a certain number $\\frac{x-9}{3}=43$, then what is $\\frac{x-3}{9}$? Prove that the answer is 15.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem x_value (x : ℝ) (h : (x - 9) / 3 = 43) : (x - 3) / 9 = 15 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2002AMCA_2 (n : Int) (h : (n - 9) / 3 = 43) (y : Int) :\\n ((n - 3) / 9 = y) ↔ y = (fun n => 15 : Int → Int) n := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/25",
+  "prompt": "THE PROBLEM (natural language)\nFind the number of ordered pairs of real numbers (a,b) such that (a+bi)^{2002} = a-bi. Show that the answer is $2004$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem number_of_pairs : {p : ℝ × ℝ | ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I) ^ 2002 = (p.1 : ℂ) - (p.2 : ℂ) * Complex.I}.ncard = 2004 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ndef P2002AMCA_24_set : Set (ℝ × ℝ) :=\\n { p | let a := p.1; let b := p.2; (Complex.mk a b) ^ 2002 = Complex.mk a (-b) } \\n\\ntheorem P2002AMCA_24 (s : Set (ℝ × ℝ)) (h : s = P2002AMCA_24_set) (n : ℕ) :\\n (Set.Finite s ∧ ∃ (f : Finset (ℝ × ℝ)), (↑f : Set (ℝ × ℝ)) = s ∧ f.card = n) ↔ n = (2004 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/26",
+  "prompt": "THE PROBLEM (natural language)\nFind the angle $\\theta$ for which $(90-\\theta)=\\frac{1}{4} \\cdot (180 - \\theta)$. Show that the answer is $60$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem angle_theta (θ : ℝ) (h : (90 - θ) = (1/4) * (180 - θ)) : θ = 60 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2002AMCA_4 (y : ℝ) :\\n (90 - y = 0.25 * (180 - y)) ↔ y = (60 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/27",
+  "prompt": "THE PROBLEM (natural language)\nFor how many positive integers m does there exist at least one positive integer n such that $m \\\\cdot n \\\\le m + n$? Prove that there are infinitely many.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem exists_n_le (m : ℕ) (hm : 0 < m) : ∃ n : ℕ, 0 < n ∧ m * n ≤ m + n := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2002AMCA_6 : Set.Infinite ({ m | 0 < m ∧ ∃ n : ℕ, 0 < n ∧ m * n ≤ m + n } : Set ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/28",
+  "prompt": "THE PROBLEM (natural language)\nFor a positive integer $x$, we have $x(x+1)(x+2)=8(x+(x+1)+(x+2))$. Then what is $x^2+(x+1)^2+(x+2)^2$? Prove that the answer is $77$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem x_squared_sum (x : ℕ) (hx : 0 < x) (h : x * (x + 1) * (x + 2) = 8 * (x + (x + 1) + (x + 2))) : x ^ 2 + (x + 1) ^ 2 + (x + 2) ^ 2 = 77 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2002AMCB_7 (n : ℕ) (hn : 0 < n)\\n(hprod : n * (n + 1) * (n + 2) = 8 * (n + (n + 1) + (n + 2))) :\\n n^2 + (n + 1)^2 + (n + 2)^2 = (77 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/29",
+  "prompt": "THE PROBLEM (natural language)\nSuppose for two positive integers $a, b$ that $|a-b|=60$. If $\\sqrt{a}+\\sqrt{b}=\\sqrt{c}$ for an integer $c$ that is not a perfect square, then what is the maximum possible value of $a+b$? Prove that the answer is 156.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem max_sum_of_a_b (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hab : (a : ℤ) - b = 60 ∨ (b : ℤ) - a = 60) (hc : Real.sqrt a + Real.sqrt b = Real.sqrt c) (hcsq : ¬ ∃ k : ℕ, k * k = c) : a + b ≤ 156 ∧ ∃ a' b' c' : ℕ, 0 < a' ∧ 0 < b' ∧ ((a' : ℤ) - b' = 60 ∨ (b' : ℤ) - a' = 60) ∧ Real.sqrt a' + Real.sqrt b' = Real.sqrt c' ∧ (¬ ∃ k : ℕ, k * k = c') ∧ a' + b' = 156 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2003AIMEII_10 :\\n IsGreatest {s : ℕ |\\n ∃ (a b m : ℕ),\\n s = a + b ∧\\n (a = b + 60 ∨ b = a + 60) ∧\\n 1 ≤ a ∧ 1 ≤ b ∧\\n Real.sqrt (a : ℝ) + Real.sqrt (b : ℝ) = Real.sqrt (m : ℝ) ∧\\n ¬ ∃ k : ℕ, k * k = m\\n } (156 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/30",
+  "prompt": "THE PROBLEM (natural language)\nFor positive integers $a<b<c<d$, $a, b, c$ form an arithmetic progression, while $b, c, d$ form a geometric progression. If $d-a=30$, then find $a+b+c+d$. Prove that the answer is 129.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem arithmetic_geometric_sum (a b c d : ℕ) (ha : 0 < a) (hab : a < b) (hbc : b < c) (hcd : c < d) (harith : b - a = c - b) (hgeom : c * c = b * d) (hda : d - a = 30) : a + b + c + d = 129 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2003AIMEI_8\\n(a b c d : ℕ)\\n(hpos : 0 < a)\\n(hinc : a < b ∧ b < c ∧ c < d)\\n(hAP : 2 * b = a + c)\\n(hGP : c * c = b * d)\\n(hdiff : d - a = 30)\\n: a + b + c + d = (129 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/31",
+  "prompt": "THE PROBLEM (natural language)\nSuppose that $(n+3)^{x_n}=(n+4)$ for all integers $1\\le n\\le 124$. What is $\\prod_{k=1}^{124} x_k$? Prove that the answer is $\\frac{7}{2}$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem prod_x (x : ℕ → ℝ) (hx : ∀ n : ℕ, 1 ≤ n → n ≤ 124 → (n + 3 : ℝ) ^ (x n) = (n + 4 : ℝ)) : ∏ k ∈ Finset.Icc 1 124, x k = 7 / 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2005AMCB_13 (x : Fin 124 → ℝ)\\n (h : ∀ i : Fin 124, Real.rpow (i.val + 4 : ℝ) (x i) = (i.val + 5 : ℝ)) :\\n (∏ i, x i) = (7 / 2 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/32",
+  "prompt": "THE PROBLEM (natural language)\nLet $P=\\prod_{x=1}^{100} (2x-1)$. Find the largest integer $K$ such that $3^k\\mid P$. Prove that the answer is $49$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem largest_power_of_three_dividing_product : IsGreatest {k : ℕ | (3 ^ k : ℤ) ∣ ∏ x ∈ Finset.Icc 1 100, (2 * (x : ℤ) - 1)} 49 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2006AIMEII_3 :\\n let P := Finset.prod (Finset. range 100) fun i => 2 * i + 1\\n IsGreatest {k : ℕ | 3 ^ k ∣ P} (49 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/33",
+  "prompt": "THE PROBLEM (natural language)\nHow many positive integers $k$ are there such that $k^2<10^6$ and $24\\mid k^2$? Prove that the answer is 83.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem card_k : Set.ncard {k : ℕ | 0 < k ∧ k^2 < 10^6 ∧ 24 ∣ k^2} = 83 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2007AIMEI_1 (y : ℕ) :\\n (y = Nat.card {n : ℕ | 0 < n ∧ n < 10^6 ∧ 24 ∣ n ∧ ∃ k : ℕ, n = k * k}) ↔ y = (83 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/34",
+  "prompt": "THE PROBLEM (natural language)\nSuppose $n$ is an odd integer. We know that $n+2=3n$. Then what is $n+(n+2)$? Prove that the answer is $4$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem odd_n_sum (n : ℤ) (hodd : Odd n) (h : n + 2 = 3 * n) : n + (n + 2) = 4 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2007AMCA_3 (a b : ℤ) (h_consec : b = a + 2) (h_triple : b = 3 * a) :\\n a + b = (4 : ℤ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/35",
+  "prompt": "THE PROBLEM (natural language)\nFind the largest integer n satisfying the following conditions: n^2 = (m + 1)^3 - m^3 for some integer m. Prove that the answer is $181$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem largest_n_cubic_difference : IsGreatest {n : ℤ | ∃ m : ℤ, n ^ 2 = (m + 1) ^ 3 - m ^ 3} 181 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2008AIMEII_15 :\\n IsGreatest {n : ℤ | ∃ m : ℤ, n^2 = (m + 1)^3 - m^3} (181 : ℤ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/36",
+  "prompt": "THE PROBLEM (natural language)\nSuppose a three digit number $N=100a+10b+c$ is geometric if $a\\neq b\\neq c$ and $a, b, c$ form a geometric sequence. Find the difference between the largest and smallest geometric numbers. Prove that the answer is $840$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem geometric_numbers_difference : ∃ (S : Finset ℕ), (∀ N, N ∈ S ↔ (100 ≤ N ∧ N ≤ 999 ∧ ∃ a b c : ℕ, N = 100 * a + 10 * b + c ∧ a ≤ 9 ∧ b ≤ 9 ∧ c ≤ 9 ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ b * b = a * c)) ∧ (S.max' (by sorry) - S.min' (by sorry) = 840) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ndef geometric3_set : Set ℕ :=\\n { n | ∃ a b c : ℕ,\\n n = 100 * a + 10 * b + c ∧\\n 1 ≤ a ∧ a ≤ 9 ∧ 0 ≤ b ∧ b ≤ 9 ∧ 0 ≤ c ∧ c ≤ 9 ∧\\n a ≠ b ∧ b ≠ c ∧ a ≠ c ∧\\n b * b = a * c }\\n\\ntheorem P2009AIMEI_1 : (sSup geometric3_set) - (sInf geometric3_set) = (840 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/37",
+  "prompt": "THE PROBLEM (natural language)\nProve that for any positive integer $n$, $n^5\\neq x(x+1)(x+2)(x+3)(x+4)(x+5)$ for any positive integer $x$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem no_fifth_power (n x : ℕ) (hn : 0 < n) (hx : 0 < x) : n ^ 5 ≠ x * (x + 1) * (x + 2) * (x + 3) * (x + 4) * (x + 5) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem product_of_six_consecutive_integers_not_fifth_power : ∀ (n : ℕ), ∀ (a b c d e f : ℕ), (a * b * c * d * e * f = n^5) → (a + 1 = b ∧ b + 1 = c ∧ c + 1 = d ∧ d + 1 = e ∧ e + 1 = f) → False := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/38",
+  "prompt": "THE PROBLEM (natural language)\nSuppose that $a+b=26, a+b+c+d=41$, and $a+b+c+d+e+f=57$ for integers $a, b, c, d, e, f$. What is the minimum number of even integers among the 6 integers? Prove that the answer is 1.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem min_even_count (a b c d e f : ℤ) (h1 : a + b = 26) (h2 : a + b + c + d = 41) (h3 : a + b + c + d + e + f = 57) : IsLeast {n : ℕ | ∃ a b c d e f : ℤ, a + b = 26 ∧ a + b + c + d = 41 ∧ a + b + c + d + e + f = 57 ∧ n = (([a, b, c, d, e, f].filter (fun x => Even x)).length)} 1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2012AMCB_5 :\\n IsLeast {n : Nat | ∃ (a1 a2 a3 a4 a5 a6 : Int),\\n a1 + a2 = 26 ∧\\n a1 + a2 + a3 + a4 = 41 ∧\\n a1 + a2 + a3 + a4 + a5 + a6 = 57 ∧\\n n = (if a1 % 2 = 0 then 1 else 0) +\\n (if a2 % 2 = 0 then 1 else 0) +\\n (if a3 % 2 = 0 then 1 else 0) +\\n (if a4 % 2 = 0 then 1 else 0) +\\n (if a5 % 2 = 0 then 1 else 0) +\\n (if a6 % 2 = 0 then 1 else 0)} (1 : Nat) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/39",
+  "prompt": "THE PROBLEM (natural language)\nGiven that x and y are distinct nonzero real numbers such that $x + \\\\frac{2}{x} = y + \\\\frac{2}{y}$, what is $xy$? Prove that the answer is $2$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem xy_eq_two (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x ≠ y) (h : x + 2 / x = y + 2 / y) : x * y = 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2013AMCA_8 (x y : ℝ) (hxy : x ≠ y) (hx0 : x ≠ 0) (hy0 : y ≠ 0) (heq : x + 2 / x = y + 2 / y) :\\n x * y = (2 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/40",
+  "prompt": "THE PROBLEM (natural language)\nSuppose for $x, y>0$ that $x+y=5(x-y)$. Then what is $\\frac{x}{y}$? Prove that the answer is $\\frac{3}{2}$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem x_div_y_eq_three_halves (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (h : x + y = 5 * (x - y)) : x / y = 3 / 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2015AMCA_4 (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (h : x + y = 5 * (x - y)) :\\n x / y = ((3 : ℝ) / 2 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ }
+]

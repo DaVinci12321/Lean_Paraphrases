@@ -1,0 +1,142 @@
+[
+ {
+  "key": "gpt/nonrigorous/11",
+  "analysis": "Hypothesis: p is a natural-number prime, matching 'any prime'. Conclusion: (p-1)! % p = p - 1. For p >= 2 the least non-negative residue of -1 mod p is p - 1, so this says exactly that (p-1)! leaves remainder -1 mod p. No quantifier or domain issues.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.88
+ },
+ {
+  "key": "gpt/nonrigorous/12",
+  "analysis": "P is a natural prime with P % 4 = 3, which matches 'a prime with remainder 3 when divided by 4'. a, b are integers, as the problem says. The hypothesis is (P:ℤ) ∣ a^2 + b^2 and the conclusion is that P divides both a and b. Every clause matches.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "gpt/nonrigorous/13",
+  "analysis": "p is prime and p = 4k + 1 with k a natural number. The problem says 'integer k', but p = 4k+1 being prime forces k >= 1, so ℕ loses nothing. The conclusion k^(2k) % p = 1 is the same as k^(2k) ≡ 1 mod p, because p > 1.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "gpt/nonrigorous/14",
+  "analysis": "The problem gives only sin θ = 3/5 and asks for sin 2θ. The candidate adds the hypothesis θ ∈ (0, π/2), which the problem never states. That extra hypothesis rules out cos θ = -4/5, where sin 2θ = -24/25. So the candidate invents a restriction on the variable's domain, which changes the statement.",
+  "differences": ["Adds the unstated hypothesis θ ∈ (0, π/2)."],
+  "equivalent": false,
+  "confidence": 0.7
+ },
+ {
+  "key": "gpt/nonrigorous/15",
+  "analysis": "For every natural n, the sum over k = 0..n of choose n k equals 2^n. This is the stated identity exactly.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "gpt/nonrigorous/16",
+  "analysis": "t is an integer. The conclusion is that t^3 = 9q, 9q + 1 or 9q - 1 for some integer q. That is the same as t^3 ≡ 0, 1 or -1 (mod 9).",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/nonrigorous/17",
+  "analysis": "Lattice points are pairs in ℤ × ℤ with x^2 - y^2 = 2000^2, and the candidate says the set's ncard is 98. The set is finite, so ncard is its true cardinality. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "gpt/nonrigorous/18",
+  "analysis": "The problem (AIME 2000 I #12) asks for the size of the value set {f(0), ..., f(999)} given the symmetries x = 23 and x = 199, meaning the largest possible number of distinct values. The candidate does not state a maximum over all such f. Instead it adds the invented hypothesis h_no_other, which forces f to take distinct values on distinct orbits, and then claims the count is 177 for that f. That replaces the 'greatest possible' claim with a claim under an extra assumption the problem never stated. It also restricts f's domain to ℤ.",
+  "differences": ["Adds the invented hypothesis h_no_other, which forces maximal distinctness, instead of proving 177 is the maximum over all symmetric f.", "Domain of f is ℤ rather than ℝ."],
+  "equivalent": false,
+  "confidence": 0.8
+ },
+ {
+  "key": "gpt/nonrigorous/19",
+  "analysis": "x and y are integers in [1, 999999] with x < y, which is exactly 0 < x < y < 10^6. The condition (x+y)/2 = sqrt(xy) + 2 is computed over the reals, which is a faithful reading of 'the arithmetic mean is exactly 2 more than the geometric mean'. The count is 997.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "gpt/nonrigorous/20",
+  "analysis": "n ranges over [10, 99], which gives all two-digit positive integers. The units digit is required to be nonzero, and both the tens digit and the units digit must divide n. In ℕ, 0 ∣ n would force n = 0, so the nonzero requirement is consistent with 'divisible by each digit'. The sum is 630.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/nonrigorous/21",
+  "analysis": "S is characterised as the positive a whose prime factors are all 2 or 3 and for which a^6 does not divide 6^a. This is the same set as a = 2^n 3^m (a = 1 is included in both readings but fails the condition anyway). The sum is 42, and the existential Finset form matches the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "gpt/nonrigorous/22",
+  "analysis": "The candidate says 112 is the least k > 0 such that 200 divides the sum of i^2 for i = 1..k. That matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "gpt/nonrigorous/23",
+  "analysis": "a and b are real and positive, with a ≠ b, |a - 1/a| = 1 and |b - 1/b| = 1. The conclusion is a + b = sqrt 5. Every clause matches.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "gpt/nonrigorous/24",
+  "analysis": "The unknown number x is rational. The hypothesis (x-9)/3 = 43 is Cindy's wrong computation, and the conclusion (x-3)/9 = 15 is the correct one. Exact division over ℚ is the faithful reading. The problem is fully captured.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "gpt/nonrigorous/25",
+  "analysis": "The candidate says the set of complex z with z^2002 = conj z has ncard 2004. The set is finite (0 plus the 2003rd roots of unity), so ncard is its cardinality. The `Complex.conj` spelling is a naming matter, and the meaning is clear.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.86
+ },
+ {
+  "key": "gpt/nonrigorous/26",
+  "analysis": "x is real. The hypothesis is that the complement 90 - x equals 25% of the supplement 180 - x, and the conclusion is x = 60. This is the problem's equation and answer.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/nonrigorous/27",
+  "analysis": "The set is the positive natural numbers n for which some positive m has n*m <= n + m, and the claim is that it is infinite. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ },
+ {
+  "key": "gpt/nonrigorous/28",
+  "analysis": "The three consecutive positive integers are n, n+1, n+2 with n > 0. Their product equals 8 times their sum, and the conclusion is that the sum of their squares is 77. Every clause matches.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "gpt/nonrigorous/29",
+  "analysis": "a and b are positive naturals that differ by 60. n is a non-square with sqrt a + sqrt b = sqrt n, and s = a + b. The candidate says 156 is the greatest such s. The extra condition 0 < n is implied, since sqrt a + sqrt b > 0. Every clause matches.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ },
+ {
+  "key": "gpt/nonrigorous/30",
+  "analysis": "The four terms are naturals with a > 0 and a < b < c < d, so they are increasing positive integers. a + c = 2b is the arithmetic progression, c^2 = bd is the geometric progression, and d = a + 30 says the first and fourth terms differ by 30. The conclusion is that the sum is 129.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ }
+]

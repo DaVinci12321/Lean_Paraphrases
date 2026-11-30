@@ -1,0 +1,75 @@
+{
+  "raters": {
+    "CLAUDE OPUS 5 as judge": {
+      "n": 200,
+      "undecided": 0,
+      "agree": 193,
+      "kappa": 0.7562674094707518,
+      "kappa_ci": [
+        0.5520330806340459,
+        0.9113867966326982
+      ],
+      "tp": 12,
+      "fn": 0,
+      "fp": 7,
+      "tn": 181
+    },
+    "GPT 5.6 SOL as judge": {
+      "n": 200,
+      "undecided": 0,
+      "agree": 185,
+      "kappa": 0.5805369127516783,
+      "kappa_ci": [
+        0.3697478991596638,
+        0.7569866342648841
+      ],
+      "tp": 12,
+      "fn": 0,
+      "fp": 15,
+      "tn": 173
+    },
+    "COMBINED production rule": {
+      "n": 190,
+      "undecided": 10,
+      "agree": 184,
+      "kappa": 0.7835990888382688,
+      "kappa_ci": [
+        0.5814977973568278,
+        0.9317773788150806
+      ],
+      "tp": 12,
+      "fn": 0,
+      "fp": 6,
+      "tn": 172
+    },
+    "COMBINED, undecided counted as 'incorrect' (sent to a human)": {
+      "n": 200,
+      "undecided": 0,
+      "agree": 184,
+      "kappa": 0.563318777292577,
+      "kappa_ci": [
+        0.35871743486973995,
+        0.7368421052631576
+      ],
+      "tp": 12,
+      "fn": 0,
+      "fp": 16,
+      "tn": 172
+    },
+    "COMBINED, undecided counted as 'correct'": {
+      "n": 200,
+      "undecided": 0,
+      "agree": 194,
+      "kappa": 0.7844827586206896,
+      "kappa_ci": [
+        0.5824634655532355,
+        0.932088285229202
+      ],
+      "tp": 12,
+      "fn": 0,
+      "fp": 6,
+      "tn": 182
+    }
+  },
+  "n_disagreement_entries": 16
+}

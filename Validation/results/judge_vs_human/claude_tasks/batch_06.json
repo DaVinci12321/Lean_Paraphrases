@@ -1,0 +1,82 @@
+[
+ {
+  "key": "claude/rigorous/1",
+  "prompt": "THE PROBLEM (natural language)\nLet $a,b,c$ be positive real numbers .Prove that $ \\frac{b+c}{\\sqrt{a^2 + 8bc}} + \\frac{c+a}{\\sqrt{b^2 + 8ca}} + \\frac{a+b}{\\sqrt{c^2 + 8ab}} \\geq 2. $\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_div_sqrt_ge_two (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (b + c) / Real.sqrt (a ^ 2 + 8 * b * c) + (c + a) / Real.sqrt (b ^ 2 + 8 * c * a) + (a + b) / Real.sqrt (c ^ 2 + 8 * a * b) ≥ 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_0 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (b + c) / Real.sqrt (a ^ 2 + 8 * b * c) + (c + a) / Real.sqrt (b ^ 2 + 8 * c * a) + (a + b) / Real.sqrt (c ^ 2 + 8 * a * b) ≥ 2 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/2",
+  "prompt": "THE PROBLEM (natural language)\nFind all functions $ f: \\mathbb{R} \\to \\mathbb{R} $ such that $ f\\left(x+f\\left(x+y\\right)\\right)=f\\left(f\\left(x\\right)\\right)+f\\left(y+1\\right) $ holds for all $ x,y \\in \\mathbb{R} $ Prove that the only answer is $f(x)=0$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem functional_equation_solution (f : ℝ → ℝ) : (∀ x y : ℝ, f (x + f (x + y)) = f (f x) + f (y + 1)) ↔ ∀ x : ℝ, f x = 0 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_1 (f : ℝ → ℝ): (∀ x y, f (x + f (x + y)) = f (f x) + f (y + 1)) ↔ ∀ x, f x = 0 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/3",
+  "prompt": "THE PROBLEM (natural language)\nProve that for integer $m\\geq 5$, $\\sum_{k=1}^{m} k!\\neq\\prod_{k=1}^{m} (2k-1)!$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_factorial_ne_prod_odd_factorial (m : ℕ) (hm : 5 ≤ m) : (∑ k ∈ Finset.Icc 1 m, Nat.factorial k) ≠ (∏ k ∈ Finset.Icc 1 m, Nat.factorial (2 * k - 1)) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_4 (m : ℕ) (hm : 5 ≤ m) : (∑ k in Finset.range m, k!) ≠ (∏ k in Finset.range (m+1), (2 * k - 1)!) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/4",
+  "prompt": "THE PROBLEM (natural language)\nProve that if natural number $n>1$, then $ n((n+1)^{\\frac{1}{n}}-1)<\\sum_{k=1}^{n} \\frac{1}{k}$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_inv_gt (n : ℕ) (hn : 1 < n) : (n : ℝ) * ((n + 1 : ℝ) ^ ((1 : ℝ) / n) - 1) < ∑ k ∈ Finset.Icc 1 n, (1 : ℝ) / k := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_10 (n : ℕ) (hn : 1 < n) : n * ((n + 1 : ℝ)^(1 / n) - 1) < ∑ i in Finset.Icc 1 n, (1 : ℝ) / i : = by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/5",
+  "prompt": "THE PROBLEM (natural language)\nFor $a, b, c, d>0, abcd=1$ prove that \\n $\\frac{1}{1+(1+a)^2}+\\frac{1}{1+(1+b)^2}+\\frac{1}{1+(1+c)^2}+\\frac{1}{1+(1+d)^2}\\le\\frac{4}{5}$\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_inv_one_add_sq_le_four_fifths (a b c d : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (habcd : a * b * c * d = 1) : 1 / (1 + (1 + a) ^ 2) + 1 / (1 + (1 + b) ^ 2) + 1 / (1 + (1 + c) ^ 2) + 1 / (1 + (1 + d) ^ 2) ≤ 4 / 5 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_12 (a b c d : ℝ) (hab : 0 < a) (hbc : 0 < b) (hcd : 0 < c) (hda : 0 < d) (habc : a * b * c * d = 1) : (1 / (1 + (1 + a) ^ 2) + 1 / (1 + (1 + b) ^ 2) + 1 / (1 + (1 + c) ^ 2) + 1 / (1 + (1 + d) ^ 2)) ≤ (4:ℝ) / 5 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/6",
+  "prompt": "THE PROBLEM (natural language)\nFor every p prime number show that $ p^2 \\mid \\binom{2p}{p}-2 $\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem binom_two_p_p_sub_two_dvd (p : ℕ) (hp : Nat.Prime p) : (p ^ 2 : ℤ) ∣ (Nat.choose (2 * p) p : ℤ) - 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_21 (p : ℕ) (hp : Nat.Prime p) : p^2 ∣ (Nat.choose (2 * p) p) - 2 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/7",
+  "prompt": "THE PROBLEM (natural language)\nProve that $x-1 \\geq \\ln x$ for $x>0$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem x_sub_one_ge_log (x : ℝ) (hx : 0 < x) : x - 1 ≥ Real.log x := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_26 (x : ℝ) (hx : 0 < x) : x - 1 ≥ Real. log x := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/8",
+  "prompt": "THE PROBLEM (natural language)\nLet set $B\\subseteq \\{1, 2, ..., 100\\}$. Suppose that for any $a, b\\in B$, $a+b\\neq 125$. What is the maximum size of $B$? Prove that the answer is $50$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem max_size_B : IsGreatest {n : ℕ | ∃ B : Finset ℕ, ↑B ⊆ Finset.Icc 1 100 ∧ (∀ a ∈ B, ∀ b ∈ B, a + b ≠ 125) ∧ B.card = n} 50 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_40 (B : Finset ℤ) (hB : ∀ b ∈ B, 1 ≤ b ∧ b ≤ 100) : ∀ b ∈ B, ¬ (∃ c ∈ B, b + c = 125) → Finset.card B ≤ 50 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/9",
+  "prompt": "THE PROBLEM (natural language)\nProve that $a^{4} + b^{4} + 2 \\geq 4ab$ for $a, b \\in R$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_of_fourth_powers_ge (a b : ℝ) : a^4 + b^4 + 2 ≥ 4 * a * b := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_43 (a b : ℝ) : a ^ 4 + b ^ 4 + 2 ≥ 4 * a * b := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/10",
+  "prompt": "THE PROBLEM (natural language)\nLet $p$ be a odd prime. Show that if $p \\equiv 1 (\\mod 4)$ , then $x^2 \\equiv -1 (\\mod p)$ has a solution. Show that if $x^2 \\equiv -1 (\\mod p)$ has a solution, then $p \\equiv 1 (\\mod 4)$ .\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem odd_prime_sq_eq_neg_one_iff (p : ℕ) (hp : Nat.Prime p) (hodd : Odd p) : p % 4 = 1 ↔ ∃ x : ZMod p, x ^ 2 = -1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_67 (p : ℕ) (hp : Odd p) : (∃ x : ZMod p, x^2 = -1) ↔ p ≡ 1 [ZMOD 4] := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/11",
+  "prompt": "THE PROBLEM (natural language)\nProve Wilson's Theorem: for every prime $p$, $(p-1)! \\equiv -1 \\pmod p$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem wilson_theorem (p : ℕ) (hp : Nat.Prime p) : ((p - 1)! : ZMod p) = -1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_71 (p : ℕ) (hp : p.Prime) : (p - 1)! ≡ -1 [ZMOD p] := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/12",
+  "prompt": "THE PROBLEM (natural language)\nProve that if $P\\equiv 3\\pmod{4}$ and $P\\mid x^2 + y^2 $, then $P\\mid x$ and $P\\mid y$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem prime_three_mod_four_dvd_sq_add_sq (P : ℕ) (hP : Nat.Prime P) (hP4 : P % 4 = 3) (x y : ℤ) (h : (P : ℤ) ∣ x ^ 2 + y ^ 2) : (P : ℤ) ∣ x ∧ (P : ℤ) ∣ y := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_120 (p x y : ℤ) (h : Prime p) (h0 : p ≡ 3 [ZMOD 4]) : p ∣ x ^ 2 + y ^ 2 → p ∣ x ∧ p ∣ y := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/13",
+  "prompt": "THE PROBLEM (natural language)\nProve that if $4k+1=p$ is a prime then $k^{2k}\\equiv 1\\pmod{p}$ .\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem prime_four_k_add_one_pow (k : ℕ) (p : ℕ) (hp : p = 4 * k + 1) (hprime : Nat.Prime p) : (k : ZMod p) ^ (2 * k) = 1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_128 (p k : ℕ) (hp : p.Prime) (hk : p = 4 * k + 1) : k ^ (2 * k) ≡ 1 [ZMOD p] := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/14",
+  "prompt": "THE PROBLEM (natural language)\nFind the value of $\\sin(2\\theta)$ given $\\sin(\\theta)=\\frac{3}{5}$. Show that it is $\\frac{24}{25}$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sin_two_theta (θ : ℝ) (h : Real.sin θ = 3/5) (h2 : Real.cos θ = 4/5) : Real.sin (2 * θ) = 24/25 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_137 (θ : ℝ) (h : sin θ = 3/5) : sin (2 * θ) = 24 / 25 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/15",
+  "prompt": "THE PROBLEM (natural language)\nProve that: $\\sum_{k=0}^{n} \\binom{n}{k} = 2^n$\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_choose_eq_two_pow (n : ℕ) : ∑ k in Finset.range (n + 1), Nat.choose n k = 2 ^ n := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_144 : ∀ n : ℕ, ∑ k in Finset.range (n+1), (Nat.choose n k) = 2 ^ n := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/16",
+  "prompt": "THE PROBLEM (natural language)\nIf $t\\in\\mathbb Z$ then $t^3\\equiv0,\\pm1(mod9).$\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem cube_mod_nine (t : ℤ) : t ^ 3 % 9 = 0 ∨ t ^ 3 % 9 = 1 ∨ t ^ 3 % 9 = -1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_182 : ∀ t : ℤ, t^3 ≡ 0 [ZMOD 9] ∨ t^3 ≡ 1 [ZMOD 9] ∨ t^3 ≡ -1 [ZMOD 9] := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/17",
+  "prompt": "THE PROBLEM (natural language)\nHow many ordered pairs of integers $(x, y)$ satisfy the equation $x^2-y^2=2000^2$? Show that the answer is 98.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem ordered_pairs_count : Set.ncard {p : ℤ × ℤ | p.1 ^ 2 - p.2 ^ 2 = 2000 ^ 2} = 98 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2000AIMEII_2 (k : ℕ) :\\n (k = Nat.card { p : ℤ × ℤ | p.1 ^ 2 - p.2 ^ 2 = (2000 : ℤ) ^ 2 }) ↔ k = (98 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/18",
+  "prompt": "THE PROBLEM (natural language)\nGiven a function f for which f(x) = f(46 - x) = f(398 - x) for all real x, what is the largest number of different values that can appear in the list f(0), f(1), f(2), ..., f(999)? Prove that the answer is $177$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem largest_distinct_values (h : ∀ (f : ℝ → ℝ), (∀ x : ℝ, f x = f (46 - x) ∧ f x = f (398 - x)) → (Finset.image (fun n : ℕ => f n) (Finset.range 1000)).card ≤ 177) : IsGreatest {k : ℕ | ∃ f : ℝ → ℝ, (∀ x : ℝ, f x = f (46 - x) ∧ f x = f (398 - x)) ∧ (Finset.image (fun n : ℕ => f n) (Finset.range 1000)).card = k} 177 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2000AIMEI_12 :\\n IsGreatest {t : ℕ | ∃ (f : ℝ → ℕ),\\n (Finset.card (Finset.image (fun k : ℕ => f (k : ℝ)) (Finset.range 1000)) = t) ∧\\n ∀ x : ℝ, f x = f (46 - x) ∧ f x = f (398 - x)} (177 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/19",
+  "prompt": "THE PROBLEM (natural language)\nFor how many ordered pairs $(x,y)$ of integers is it true that $0 < x < y < 10^6$ and that $\\frac{x+y}{2}=2+\\sqrt{xy}$? Prove that the answer is 997.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem ordered_pairs_count : Set.ncard {p : ℤ × ℤ | 0 < p.1 ∧ p.1 < p.2 ∧ p.2 < 10^6 ∧ ((p.1 : ℝ) + p.2) / 2 = 2 + Real.sqrt ((p.1 : ℝ) * p.2)} = 997 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2000AIMEI_6 :\\n Finset.card (\\n (Finset. product (Finset.range (10^6)) (Finset.range (10^6))).filter fun p =>\\n let x := Prod.fst p; let y := Prod.snd p;\\n 0 < x ∧ x < y ∧ y < 10^6 ∧ (x + y) = 4 + 2 * Nat.sqrt (x * y) ∧ (Nat.sqrt (x * y)) ^ 2 = x * y\\n ) = (997 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/rigorous/20",
+  "prompt": "THE PROBLEM (natural language)\nFind the sum of all positive integers $N=10a+b$, where $1\\le a\\le 9$ and $0\\le b\\le 9$, and where $a\\mid N$ and $b\\mid N$. Show that the answer is $630$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_of_special_two_digit_numbers : ∑ N ∈ Finset.filter (fun N => ∃ a b : ℕ, 1 ≤ a ∧ a ≤ 9 ∧ b ≤ 9 ∧ N = 10 * a + b ∧ a ∣ N ∧ b ∣ N) (Finset.Icc 10 99), N = 630 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2001AIMEI_1 :\\n Finset.sum (Finset.filter (fun n =>\\n 10 ≤ n ∧ n ≤ 99 ∧\\n (n / 10) ≠ 0 ∧ (n % 10) ≠ 0 ∧ n % (n / 10) = 0 ∧ n % (n % 10) = 0) (Finset.range 100)) id = (630 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ }
+]

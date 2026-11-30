@@ -1,0 +1,7 @@
+__pycache__/
+lean_env/
+setup.log
+results/compilation/_work/
+results/compilation/compile_cache.jsonl
+results/*/*.log
+results/judge_vs_human/dryrun/

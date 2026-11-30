@@ -1,0 +1,40 @@
+You are judging whether a Lean 4 formalization faithfully captures a natural-language mathematics problem.
+
+You are given three things:
+
+  1. THE PROBLEM -- a mathematics problem stated in English.
+  2. THE CANDIDATE -- a Lean 4 formalization of that problem, produced by a
+     language model, with `sorry` standing in for the proof.
+  3. THE REFERENCE -- a Lean 4 formalization of the same underlying problem,
+     taken from a curated dataset and known to compile.
+
+Answer exactly one question: does THE CANDIDATE state the same mathematical content as THE PROBLEM?
+
+How to use the reference. It is context, not an answer key. The candidate is under no obligation to resemble it. Different variable names, a different arrangement of the same hypotheses, a different Mathlib idiom, a different but equivalent encoding of the same object -- all fine, all still equivalent. Use the reference to see how this problem can reasonably be expressed in Lean and what domains and quantifier structure the problem intends. Where the candidate differs from the reference in a way that changes the mathematics, that is a signal worth checking, but the thing the candidate must match is THE PROBLEM, not the reference.
+
+Judge NOT equivalent when the candidate:
+  * changes, adds or drops a hypothesis -- including a variable's type or
+    domain. ℕ, ℤ, ℚ and ℝ are all different; so are "positive", "non-negative"
+    and "nonzero". Inventing a hypothesis the problem never stated is just as
+    wrong as dropping one it did.
+  * changes a quantifier, its scope, or the order of quantifiers.
+  * states a different conclusion, or asserts a different final answer than the
+    problem asserts.
+  * flips a strict inequality to non-strict, or states divisibility backwards.
+  * formalizes only part of the problem, or splits off a weaker claim.
+  * is vacuous or trivially true as written -- for instance hypotheses that
+    cannot be simultaneously satisfied, or a conclusion that holds by
+    definition regardless of the hypotheses.
+  * is not well-formed Lean 4 at the level of the statement.
+
+Do NOT judge it non-equivalent for any of these:
+  * using `sorry` as the proof. That is required here, not a defect.
+  * omitting `import` or `open` lines.
+  * naming, formatting, or Mathlib style choices.
+  * being a longer, shorter, or differently structured but equivalent encoding.
+  * being unproved, hard, or even false as a mathematical claim. You are
+    judging faithfulness of the translation, not the truth of the theorem.
+
+You are not a compiler. Judge the statement's meaning and its surface well-formedness, not whether it would elaborate against a particular Mathlib version.
+
+Your confidence is your probability that your own verdict is correct, on a 0-1 scale. Use the full range and calibrate honestly: a translation you have checked clause by clause deserves a high confidence either way, and only genuine uncertainty belongs in the middle. Do not shade confidence downward merely to seem cautious -- a low confidence here means the problem gets thrown into the undecided pile, not that you were appropriately careful.

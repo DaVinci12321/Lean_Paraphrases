@@ -1,0 +1,142 @@
+[
+ {
+  "key": "claude/nonrigorous/11",
+  "analysis": "Hypothesis: p a natural prime, matching 'any prime'. Conclusion: (p-1)! % p = p - 1. Since p >= 2, the natural-number residue p - 1 is exactly the class of -1 mod p, so this is Wilson's theorem stated with the canonical nonnegative remainder. No hypotheses are added or dropped.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.88
+ },
+ {
+  "key": "claude/nonrigorous/12",
+  "analysis": "p is a natural prime with p % 4 = 3, which matches 'remainder 3 mod 4'. a and b are integers, as in the problem. The hypothesis is (p:Z) | a^2 + b^2 and the conclusion is that p divides both a and b. Taking p in N and casting to Z gives the same content as an integer prime p ≡ 3 mod 4, since such a prime is positive up to sign.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "claude/nonrigorous/13",
+  "analysis": "p is prime with p = 4k + 1, and k is in N. A negative k would make p negative, so it could not be prime, and k = 0 gives p = 1, which is also not prime. So natural k loses nothing. The conclusion k^(2k) % p = 1 is the same as k^(2k) ≡ 1 mod p, because p >= 5 > 1.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "claude/nonrigorous/14",
+  "analysis": "The problem gives only sin θ = 3/5 and asks for sin 2θ. The candidate adds a hypothesis, cos θ = 4/5, that the problem never states. That extra hypothesis fixes the sign of the cosine and makes the conclusion 24/25 follow. Without it, sin 2θ could be -24/25. Inventing a hypothesis changes the statement.",
+  "differences": ["Adds the unstated hypothesis cos θ = 4/5"],
+  "equivalent": false,
+  "confidence": 0.8
+ },
+ {
+  "key": "claude/nonrigorous/15",
+  "analysis": "For n in N, the candidate sums choose n k over k in range (n+1), which is k = 0..n, and sets it equal to 2^n. This is exactly the stated identity, with n universally quantified.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/nonrigorous/16",
+  "analysis": "t is an integer. Int % 9 is the Euclidean remainder in [0, 8], so a remainder of -1 corresponds to 8. The candidate's disjunction 0, 1, 8 is therefore the same as t^3 ≡ 0, 1 or -1 mod 9.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "claude/nonrigorous/17",
+  "analysis": "Lattice points are taken as Z x Z pairs on x^2 - y^2 = 2000^2. The candidate states that the ncard of this set is 98. The set is finite, so ncard is the true count. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "claude/nonrigorous/18",
+  "analysis": "The problem asks for the largest possible number of distinct values among f(0), ..., f(999) when f is symmetric about x = 23 and x = 199, and the answer is 177. The candidate only claims that, for every such f, those values lie in some finite set of size at most 177. That is the upper bound alone. It never shows that 177 is attained, so the maximality half of the answer is dropped.",
+  "differences": ["States only the upper bound (at most 177 distinct values) and omits that 177 is achieved, so it is a weaker claim than the problem's answer"],
+  "equivalent": false,
+  "confidence": 0.85
+ },
+ {
+  "key": "claude/nonrigorous/19",
+  "analysis": "Integer pairs with 0 < x < y < 10^6. The arithmetic mean (x+y)/2 equals sqrt(xy) + 2 over R, and xy > 0, so the real square root is the true geometric mean. The count, taken as ncard of a finite set, is 997. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "claude/nonrigorous/20",
+  "analysis": "n ranges over 10..99, the two-digit positive integers. The filter requires that the tens digit and the units digit both divide n. In N, 0 | n only when n = 0, and n is never 0 here, so any number with a zero digit is excluded, which is the intended meaning. The sum is 630.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "claude/nonrigorous/21",
+  "analysis": "The set is positive natural numbers whose prime divisors are all 2 or 3, which allows one or both and includes 1, filtered by not (a^6 | 6^a). The candidate takes the finsum of this set and sets it to 42. The set is finite. The value 1 is excluded anyway because 1 | 6. A finsum of 42 forces the set to be finite, since an infinite set would give finsum 0. This matches the problem and the reference's a = 2^n 3^m.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.88
+ },
+ {
+  "key": "claude/nonrigorous/22",
+  "analysis": "k is a positive natural number. The sum over i in range k of (i+1)^2 is 1^2 + ... + k^2. The candidate requires 200 to divide this sum and states IsLeast at 112. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/nonrigorous/23",
+  "analysis": "a and b are positive reals with a ≠ b and |a - 1/a| = |b - 1/b| = 1, and the conclusion is a + b = sqrt 5. Every hypothesis and the conclusion match the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/nonrigorous/24",
+  "analysis": "The unknown 'certain number' x is taken in Q. The hypothesis (x - 9)/3 = 43 is the wrong computation, and the conclusion (x - 3)/9 = 15 is the correct one. The problem does not restrict the number to integers, and exact rational division models 'divide' faithfully. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.85
+ },
+ {
+  "key": "claude/nonrigorous/25",
+  "analysis": "The set is complex numbers z with z^2002 = conj z, and the candidate states its ncard is 2004. That count includes z = 0. The set is finite, so ncard is the true count. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "claude/nonrigorous/26",
+  "analysis": "x is real, the angle in degrees. The hypothesis says the complement 90 - x equals 0.25 times the supplement 180 - x, and the conclusion is x = 60. This is the direct encoding of the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "claude/nonrigorous/27",
+  "analysis": "The set is positive naturals n for which some positive m has n*m <= n + m, and the candidate states that this set is infinite. This matches the problem's claim that there are infinitely many.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ },
+ {
+  "key": "claude/nonrigorous/28",
+  "analysis": "The integers are n, n+1, n+2 with n a positive natural, which makes them consecutive positive integers. The hypothesis is product = 8 * sum, with the cast to Z done exactly. The conclusion is that the sum of the squares is 77. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "claude/nonrigorous/29",
+  "analysis": "a and b are positive naturals. In N, a - b = 60 forces a = b + 60, which fixes one ordering, but s = a + b is symmetric so no generality is lost. The integer n is a natural that is not a perfect square, and the hypothesis is sqrt a + sqrt b = sqrt n. A natural n is enough because the left side is nonnegative. The candidate states IsGreatest at 156, which matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.88
+ },
+ {
+  "key": "claude/nonrigorous/30",
+  "analysis": "Four positive naturals with a < b < c < d. With these strict inequalities, the natural subtractions b - a = c - b are exact, so they give an arithmetic progression. The geometric progression is c^2 = b*d, and d - a = 30 is exact. The conclusion is that the sum is 129. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ }
+]

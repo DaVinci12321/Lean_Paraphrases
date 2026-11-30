@@ -1,0 +1,135 @@
+{
+  "manual/gpt/A": {
+    "n": 50,
+    "structurally_different": [
+      40,
+      50
+    ],
+    "ned_mean": 0.25793562811467524,
+    "ned_median": 0.20185185185185184,
+    "shape_changed": [
+      32,
+      50
+    ]
+  },
+  "manual/claude/A": {
+    "n": 50,
+    "structurally_different": [
+      36,
+      50
+    ],
+    "ned_mean": 0.21237172531228407,
+    "ned_median": 0.13666666666666666,
+    "shape_changed": [
+      24,
+      50
+    ]
+  },
+  "manual/ALL/A": {
+    "n": 100,
+    "structurally_different": [
+      76,
+      100
+    ],
+    "ned_mean": 0.23515367671347964,
+    "ned_median": 0.1967741935483871,
+    "shape_changed": [
+      56,
+      100
+    ]
+  },
+  "automated/gpt/A": {
+    "n": 890,
+    "structurally_different": [
+      691,
+      890
+    ],
+    "ned_mean": 0.22299886757188414,
+    "ned_median": 0.16666666666666666,
+    "shape_changed": [
+      498,
+      890
+    ]
+  },
+  "automated/claude/A": {
+    "n": 890,
+    "structurally_different": [
+      631,
+      890
+    ],
+    "ned_mean": 0.17179910288563807,
+    "ned_median": 0.11866080530071356,
+    "shape_changed": [
+      423,
+      890
+    ]
+  },
+  "automated/ALL/A": {
+    "n": 1780,
+    "structurally_different": [
+      1322,
+      1780
+    ],
+    "ned_mean": 0.19739898522876095,
+    "ned_median": 0.13833646028767982,
+    "shape_changed": [
+      921,
+      1780
+    ]
+  },
+  "automated/D/both_equivalent": {
+    "n": 1715,
+    "structurally_different": [
+      1265,
+      1715
+    ],
+    "ned_mean": 0.19620069276548321
+  },
+  "automated/D/verdict_flip": {
+    "n": 48,
+    "structurally_different": [
+      47,
+      48
+    ],
+    "ned_mean": 0.2695473580069865
+  },
+  "automated/D/both_not_equivalent": {
+    "n": 17,
+    "structurally_different": [
+      10,
+      17
+    ],
+    "ned_mean": 0.11457249588562819
+  },
+  "automated/gpt/B": {
+    "n": 890,
+    "mean_diff": 0.05411855046404854,
+    "ci": [
+      0.04473673445568796,
+      0.06386239720088914
+    ],
+    "p": 9.999000099990002e-05
+  },
+  "automated/claude/B": {
+    "n": 890,
+    "mean_diff": 0.04949838692423486,
+    "ci": [
+      0.04133718950564613,
+      0.0584075552536915
+    ],
+    "p": 9.999000099990002e-05
+  },
+  "automated/ALL/B": {
+    "n": 1780,
+    "mean_diff": 0.0518084686941418,
+    "ci": [
+      0.0452861652535445,
+      0.05810166055419477
+    ],
+    "p": 9.999000099990002e-05
+  },
+  "automated/C": {
+    "paraphrase_effect_ned": 0.19739898522876095,
+    "model_effect_ned": 0.21009240318807215
+  }
+}

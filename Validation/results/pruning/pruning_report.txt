@@ -1,0 +1,281 @@
+CHARACTERISING THE 110 PRUNED PROBLEMS
+==========================================================================================
+generated : 2026-11-29T17:31:56
+rule      : removed if any of the four configurations ended in a judge disagreement
+problems  : 1000 before pruning, 110 removed, 890 kept
+
+Question: did pruning the problems on which the two LLM judges disagreed bias the results,
+e.g. by removing the hardest or most wording-sensitive problems?  Sections 1-4 use only data
+already on disk (no API calls).
+
+1. COMPOSITION: are the 110 pruned problems different from the 890 kept?
+==========================================================================================
+pruned n=110, kept n=890.  p-values are permutation tests (no distributional
+assumptions); with ~13 metrics a few p < 0.05 are expected by chance, so read patterns, not single p's.
+
+By source dataset (origin)   (independence test p = 0.0930)
+  category                                   total  pruned   pruned rate (95% CI)
+  olympid                                      441      44    10.0%  (7.5-13.1)
+  omni                                         227      26    11.5%  (7.9-16.3)
+  blue_prove                                   159      12     7.5%  (4.4-12.7)
+  aime                                          72      13    18.1%  (10.9-28.5)
+  u-math                                        70      13    18.6%  (11.2-29.2)
+  blue_quant                                    20       1     5.0%  (0.9-23.6)
+  (other, <15 problems)                         11       1     9.1%  (1.6-37.7)
+  overall pruning rate: 11.0%
+
+By mathematical domain   (independence test p = 0.1289)
+  category                                   total  pruned   pruned rate (95% CI)
+  Algebra                                      519      43     8.3%  (6.2-11.0)
+  Number Theory                                171      20    11.7%  (7.7-17.4)
+  Applied Mathematics                           71      10    14.1%  (7.8-24.0)
+  (other, <15 problems)                         67      11    16.4%  (9.4-27.1)
+  Discrete Mathematics                          61       9    14.8%  (8.0-25.7)
+  Geometry                                      54      11    20.4%  (11.8-32.9)
+  Calculus                                      24       2     8.3%  (2.3-25.8)
+  precalculus_review                            17       2    11.8%  (3.3-34.3)
+  algebra                                       16       2    12.5%  (3.5-36.0)
+  overall pruning rate: 11.0%
+
+Numeric properties   (mean pruned vs mean kept; difference with 95% bootstrap CI; permutation p)
+  metric                                                           pruned     kept     diff   95% CI            p
+  source problem length (chars)                                   263.109  231.638  +31.471   [+7.602,+54.962]  0.0088
+  rigorous paraphrase length (chars)                              231.373  202.958  +28.414   [+13.036,+43.705]  0.0018
+  non-rigorous paraphrase length (chars)                          401.727  333.365  +68.362   [+35.302,+105.050]  0.0002
+  non-rigorous / rigorous length ratio                              1.784    1.729   +0.055   [-0.052,+0.167]  0.3159
+  reference formal statement size (tokens)                         82.000   68.264  +13.736   [+5.801,+21.878]  0.0004
+  reference: number of hypotheses                                   2.473    2.048   +0.424   [-0.070,+0.946]  0.0604
+  reference: number of quantifiers/binders                          1.582    1.325   +0.257   [-0.101,+0.630]  0.1646
+  attempts needed to generate an accepted pair                      1.391    1.301   +0.090   [-0.027,+0.219]  0.0962
+  lowest judge confidence when pair was accepted                    0.893    0.902   -0.009   [-0.014,-0.003]  0.0024
+  model output size (tokens, mean of 4 configs)                    99.277   74.170  +25.108   [+14.437,+35.996]  0.0002
+  distance of model output from reference (ned, mean of 4)          0.405    0.308   +0.098   [+0.064,+0.132]  0.0002
+  share of 4 outputs identical to the reference                     0.014    0.097   -0.083   [-0.105,-0.060]  0.0016
+  rigorous-vs-non-rigorous output distance (ned, mean of 2 models)    0.298    0.197   +0.101   [+0.068,+0.134]  0.0002
+
+Metrics where pruned and kept problems differ at p < 0.05:
+  - source problem length (chars): pruned 263.109 vs kept 231.638 (p = 0.0088)
+  - rigorous paraphrase length (chars): pruned 231.373 vs kept 202.958 (p = 0.0018)
+  - non-rigorous paraphrase length (chars): pruned 401.727 vs kept 333.365 (p = 0.0002)
+  - reference formal statement size (tokens): pruned 82.000 vs kept 68.264 (p = 0.0004)
+  - lowest judge confidence when pair was accepted: pruned 0.893 vs kept 0.902 (p = 0.0024)
+  - model output size (tokens, mean of 4 configs): pruned 99.277 vs kept 74.170 (p = 0.0002)
+  - distance of model output from reference (ned, mean of 4): pruned 0.405 vs kept 0.308 (p = 0.0002)
+  - share of 4 outputs identical to the reference: pruned 0.014 vs kept 0.097 (p = 0.0016)
+  - rigorous-vs-non-rigorous output distance (ned, mean of 2 models): pruned 0.298 vs kept 0.197 (p = 0.0002)
+
+2. ANATOMY OF THE DISAGREEMENTS
+==========================================================================================
+Undecided problems per configuration among the pruned set (pipeline summary in brackets):
+  gpt_rigorous          31   [31]
+  gpt_nonrigorous       41   [41]
+  claude_rigorous       47   [47]
+  claude_nonrigorous    55   [55]
+Number of configurations (of 4) that split, per pruned problem:
+  1 configuration(s): 65 problems
+  2 configuration(s): 28 problems
+  3 configuration(s): 15 problems
+  4 configuration(s): 2 problems
+Problem level: split only for GPT's outputs 32, only for Claude's 50, both 28
+By wording: split only on the rigorous paraphrase 31, only on the non-rigorous 41, on both 38
+
+Why each undecided configuration was undecided:
+  judges disagreed                174
+Direction of the disagreements (all undecided configurations of pruned problems):
+  Claude judge says yes, GPT judge says no            164
+  Claude judge says no, GPT judge says yes             10
+Mean confidence of the dissenting votes: 'equivalent' votes 0.77, 'not equivalent' votes 0.96
+Overall strictness of each judge (share of 'not equivalent' votes, all 1000 problems x 4 configs):
+  claude_opus_5   125/3998 (3.1%, 95% CI 2.6-3.7)
+  gpt_5_6_sol     279/3998 (7.0%, 95% CI 6.2-7.8)
+
+3. DIFFICULTY PROXIES ON THE MODELS' OUTPUTS (pruned vs kept)
+==========================================================================================
+(distances use the normalised-token edit distance 'ned' of structure.py; 0 = identical)
+  metric                                                     pruned     kept     diff   95% CI            p
+  distance from the reference formalization                   0.405    0.308   +0.098   [+0.064,+0.132]  0.0002
+  share identical to the reference                            0.014    0.097   -0.083   [-0.105,-0.060]  0.0016
+  output size (tokens)                                       99.277   74.170  +25.108   [+14.437,+35.996]  0.0002
+  rigorous-vs-non-rigorous output distance                    0.298    0.197   +0.101   [+0.068,+0.134]  0.0002
+  distance from reference, gpt_rigorous                       0.385    0.302   +0.083   [+0.043,+0.123]  0.0004
+  distance from reference, gpt_nonrigorous                    0.451    0.356   +0.094   [+0.054,+0.135]  0.0004
+  distance from reference, claude_rigorous                    0.373    0.261   +0.112   [+0.072,+0.154]  0.0002
+  distance from reference, claude_nonrigorous                 0.410    0.311   +0.099   [+0.061,+0.137]  0.0004
+  rigorous-vs-non-rigorous distance, gpt                      0.306    0.223   +0.083   [+0.041,+0.123]  0.0006
+  rigorous-vs-non-rigorous distance, claude                   0.290    0.172   +0.118   [+0.080,+0.158]  0.0002
+
+4. SENSITIVITY: would including the 110 change the headline results?
+==========================================================================================
+The published numbers use the 890 kept problems and the published decision rule. Here the
+same quantities are recomputed on all 1000 problems, resolving the pruned problems' split
+verdicts in different ways:
+  published rule       status as published (undecided configurations drop out of that statistic)
+  undecided = wrong    every undecided configuration counted as NOT equivalent (pessimistic)
+  undecided = right    every undecided configuration counted as equivalent (optimistic)
+  Claude/GPT judge alone   one judge's verdict for every configuration (no undecided class)
+
+4a. Equivalence rate per configuration
+------------------------------------------------------------------------------------------
+  configuration           kept 890 (published)        published rule     undecided = wrong     undecided = right    Claude judge alone       GPT judge alone
+  gpt_rigorous                           98.3%                 98.0%                 95.0%                 98.1%                 97.8%                 95.3%
+  gpt_nonrigorous                        97.4%                 96.6%                 92.6%                 96.7%                 96.5%                 92.8%
+  claude_rigorous                        97.9%                 97.0%                 92.2%                 97.1%                 97.0%                 92.5%
+  claude_nonrigorous                     97.2%                 96.4%                 91.1%                 96.6%                 96.2%                 91.5%
+
+4b. Wording-induced verdict flips (same model, same problem: correct on one wording, wrong on the other)
+------------------------------------------------------------------------------------------
+flip rate = flips / problems for which both wordings have a verdict, with 95% Wilson interval.
+GPT 5.6 Sol
+  kept 890   published rule         pairs=  890  flips=  26 =  2.92% (2.00-4.25)   only-rigorous-correct 17, only-non-rigorous-correct 9, McNemar p=0.1686
+  all 1000   published rule         pairs=  940  flips=  31 =  3.30% (2.33-4.64)   only-rigorous-correct 22, only-non-rigorous-correct 9, McNemar p=0.0294
+  all 1000   undecided = wrong      pairs= 1000  flips=  72 =  7.20% (5.76-8.97)   only-rigorous-correct 48, only-non-rigorous-correct 24, McNemar p=0.0063
+  all 1000   undecided = right      pairs= 1000  flips=  38 =  3.80% (2.78-5.17)   only-rigorous-correct 26, only-non-rigorous-correct 12, McNemar p=0.0336
+  all 1000   Claude judge alone     pairs= 1000  flips=  41 =  4.10% (3.04-5.51)   only-rigorous-correct 27, only-non-rigorous-correct 14, McNemar p=0.0596
+  all 1000   GPT judge alone        pairs= 1000  flips=  69 =  6.90% (5.49-8.64)   only-rigorous-correct 47, only-non-rigorous-correct 22, McNemar p=0.0035
+  pruned 110 undecided = wrong      pairs=  110  flips=  46 = 41.82% (33.03-51.16)   only-rigorous-correct 31, only-non-rigorous-correct 15, McNemar p=0.0259
+  pruned 110 undecided = right      pairs=  110  flips=  12 = 10.91% (6.35-18.11)   only-rigorous-correct 9, only-non-rigorous-correct 3, McNemar p=0.1460
+  pruned 110 Claude judge alone     pairs=  110  flips=  15 = 13.64% (8.44-21.29)   only-rigorous-correct 10, only-non-rigorous-correct 5, McNemar p=0.3018
+  pruned 110 GPT judge alone        pairs=  110  flips=  43 = 39.09% (30.49-48.43)   only-rigorous-correct 30, only-non-rigorous-correct 13, McNemar p=0.0137
+
+Claude Opus 5
+  kept 890   published rule         pairs=  890  flips=  22 =  2.47% (1.64-3.71)   only-rigorous-correct 14, only-non-rigorous-correct 8, McNemar p=0.2863
+  all 1000   published rule         pairs=  921  flips=  26 =  2.82% (1.93-4.10)   only-rigorous-correct 16, only-non-rigorous-correct 10, McNemar p=0.3269
+  all 1000   undecided = wrong      pairs= 1000  flips=  69 =  6.90% (5.49-8.64)   only-rigorous-correct 40, only-non-rigorous-correct 29, McNemar p=0.2284
+  all 1000   undecided = right      pairs= 1000  flips=  37 =  3.70% (2.70-5.06)   only-rigorous-correct 21, only-non-rigorous-correct 16, McNemar p=0.5114
+  all 1000   Claude judge alone     pairs=  998  flips=  39 =  3.91% (2.87-5.30)   only-rigorous-correct 23, only-non-rigorous-correct 16, McNemar p=0.3368
+  all 1000   GPT judge alone        pairs=  998  flips=  66 =  6.61% (5.23-8.33)   only-rigorous-correct 37, only-non-rigorous-correct 29, McNemar p=0.3891
+  pruned 110 undecided = wrong      pairs=  110  flips=  47 = 42.73% (33.88-52.06)   only-rigorous-correct 26, only-non-rigorous-correct 21, McNemar p=0.5601
+  pruned 110 undecided = right      pairs=  110  flips=  15 = 13.64% (8.44-21.29)   only-rigorous-correct 7, only-non-rigorous-correct 8, McNemar p=1.0000
+  pruned 110 Claude judge alone     pairs=  108  flips=  17 = 15.74% (10.07-23.77)   only-rigorous-correct 9, only-non-rigorous-correct 8, McNemar p=1.0000
+  pruned 110 GPT judge alone        pairs=  108  flips=  44 = 40.74% (31.95-50.17)   only-rigorous-correct 23, only-non-rigorous-correct 21, McNemar p=0.8804
+
+4c. Best/worst-case bounds on the flip rate over all 1000 problems (published statuses)
+------------------------------------------------------------------------------------------
+lower bound: only the flips among problems decided on both wordings;
+upper bound: additionally every problem with an undecided wording counted as a flip.
+  GPT 5.6 Sol    published (890 kept): 26/890 = 2.92%   all 1000: between 3.10% and 9.10%  (31 certain flips, 60 problems with an undecided wording)
+  Claude Opus 5  published (890 kept): 22/890 = 2.47%   all 1000: between 2.60% and 10.50%  (26 certain flips, 79 problems with an undecided wording)
+
+APPENDIX: the 110 pruned problems
+==========================================================================================
+ orig# origin     domain                      split configs                     problem (first 70 chars)
+     3 olympid    Geometry                    claude_r,claude_n                 2. (HUN) If $a, b$, and $c$ are the sides and $\alpha, \beta$, and $\g
+     5 olympid    Discrete Mathematics        claude_n                          Show that, given any 2 -configuration of a set $A$, every element of $
+     8 blue_prove Geometry                    claude_r,claude_n                 Proof: The necessary and sufficient condition for points \(A\), \(B\),
+    12 blue_prove Algebra                     claude_r                          Let \(a_i\in\mathbf{R}^{+}(i = 1,2,\cdots,n)\). Prove that \[ \frac{1}
+    14 olympid    Algebra                     claude_n                          The sequence $a_{n}$ is defined as follows: $a_{1}=56, a_{n+1}=a_{n}-1
+    15 blue_prove Algebra                     claude_r                          Let \(x_i\), \(i = 1,2,\cdots,n\) be positive numbers, and satisfy \(\
+    28 blue_prove Geometry                    claude_r                          Let \(Oxyz\) be a rectangular coordinate system in space. Let \(S\) be
+    32 aime       Algebra                     claude_r                          The expressions $A$ = $1 \times 2 + 3 \times 4 + 5 \times 6 + \cdots +
+    33 omni       Discrete Mathematics        gpt_n,claude_r,claude_n           A function $f$ satisfies, for all nonnegative integers $x$ and $y$: - 
+    36 u-math     algebra                     gpt_n,claude_r,claude_n           Find the zeros of the polynomial function with complex roots: $f(x) = 
+    55 olympid    Number Theory               gpt_r,gpt_n,claude_n              Soit $\left(a_{n}\right)_{n \in \mathbb{N}}$ une suite croissante et n
+    64 blue_prove Geometry                    gpt_r                             In the complete quadrilateral \(ABCDEF\), the extension of the diagona
+    71 aime       Discrete Mathematics        claude_n                          A sequence is defined over non-negative integral indexes in the follow
+    82 olympid    Geometry                    gpt_n,claude_r,claude_n           7. (GBR) Let $A B C$ be a triangle such that $\angle A C B=2 \angle A 
+    91 omni       Discrete Mathematics        gpt_n,claude_n                    Find the largest possible integer $k$, such that the following stateme
+   112 olympid    Algebra                     claude_r,claude_n                 Assume that real numbers $a$ and $b$ satisfy $$ a b+\sqrt{a b+1}+\sqrt
+   122 olympid    Algebra                     gpt_r,gpt_n,claude_n              3. I 3 (SWE 3) ${ }^{\mathrm{IMO}}$ Let $P(x)$ be a polynomial with in
+   128 olympid    Geometry                    claude_r,claude_n                 Let $A B C D$ be a rectangle with $A B=3$ and $B C=7$. Let $W$ be a po
+   129 olympid    Algebra                     claude_n                          5. A5 (BUL) Find all positive integers $a_{1}, a_{2}, \ldots, a_{n}$ s
+   133 aime       Applied Mathematics         gpt_r,gpt_n                       Let $P(x) = x^2 - 3x - 9$ . A real number $x$ is chosen at random from
+   137 omni       Algebra                     gpt_r,gpt_n,claude_r,claude_n     There are three pairs of real numbers \left(x_{1}, y_{1}\right),\left(
+   144 u-math     sequences_series            gpt_r,claude_r                    Find the Fourier integral of the function $q(x) = \begin{cases} 0, & x
+   155 olympid    Number Theory               claude_n                          Does there exist an infinite sequence of positive integers $a_{1}, a_{
+   165 omni       Applied Mathematics         gpt_r                             Two numbers $a$ and $b$ with $0 \leq a \leq 1$ and $0 \leq b \leq 1$ a
+   178 omni       Number Theory               gpt_r                             Find all nonnegative integer solutions $(x,y,z,w)$ of the equation\[2^
+   181 aime       Algebra                     claude_n                          If the integer $k^{}_{}$ is added to each of the numbers $36^{}_{}$ , 
+   207 blue_prove Discrete Mathematics        claude_r                          Given that each term of the sequence \(\{a_{n}\}\) is a positive integ
+   208 blue_prove Algebra                     claude_r                          Let \(z_1\), \(z_2\), \(z_3\) be three complex numbers whose moduli ar
+   212 omni       Algebra                     gpt_r                             Let $x, y$ be complex numbers such that \frac{x^{2}+y^{2}}{x+y}=4$ and
+   214 olympid    Algebra                     gpt_r,gpt_n                       Find all ordered triples $(x, y, z)$ of positive reals such that $x+y+
+   217 olympid    Algebra                     gpt_n,claude_r,claude_n           Prove that the modulus of an integer root of a polynomial with integer
+   220 blue_quant Algebra                     gpt_n                             Let \(a, b, c, x, y, z\) be real numbers, and \[ a^{2}+b^{2}+c^{2} = 2
+   226 olympid    Calculus                    claude_n                          Let $$ F(x)=\frac{1}{\left(2-x-x^{5}\right)^{2011}}, $$ and note that 
+   230 olympid    Algebra                     gpt_r,claude_n                    A polynomial $P$ is of the form $\pm x^{6} \pm x^{5} \pm x^{4} \pm x^{
+   231 omni       Algebra                     gpt_r,gpt_n,claude_r              Suppose $P(x)$ is a polynomial such that $P(1)=1$ and $$\frac{P(2 x)}{
+   233 u-math     algebra                     gpt_n                             A stone is dropped from a $196$-foot platform. Use the formula $h=-16 
+   251 olympid    Algebra                     claude_r                          Over all real numbers $x$ and $y$ such that $$ x^{3}=3 x+y \quad \text
+   279 omni       Algebra                     gpt_n                             Find all functions $f:\mathbb{R}\to \mathbb{R}$ such that $$f(x)+f(yf(
+   284 olympid    Applied Mathematics         claude_n                          Soient $n \geqslant 2$ un entier et $X$ un ensemble à $n$ éléments. Mo
+   312 aime       Discrete Mathematics        gpt_n                             Given that \begin{align*}x_{1}&=211,\\ x_{2}&=375,\\ x_{3}&=420,\\ x_{
+   317 olympid    Discrete Mathematics        claude_r,claude_n                 Let $k>0$ be a fixed integer. Compute the minimum integer $N$ (in term
+   318 aime       Algebra                     claude_r,claude_n                 For each ordered pair of real numbers $(x,y)$ satisfying \[\log_2(2x+y
+   349 omni       Number Theory               claude_n                          For how many odd integers $k$ between 0 and 100 does the equation $2^{
+   351 aime       Applied Mathematics         gpt_n,claude_r                    Consider the sequence defined by $a_k=\frac 1{k^2+k}$ for $k\ge 1$ . G
+   360 blue_prove Applied Mathematics         gpt_r,gpt_n                       Proof: For each positive integer \(n\), we need to prove that \[ \frac
+   375 olympid    Geometry                    claude_r,claude_n                 Let $A B C D$ be a convex cyclic quadrilateral. Prove that $$ |A B-C D
+   387 u-math     differential_calc           gpt_r,claude_r,claude_n           Find the derivative of the function: $f\left(\alpha\right) = \ln\left(
+   390 olympid    Geometry                    gpt_n                             1. (BRA 1) Show that there exists a finite set $A \subset \mathbb{R}^{
+   393 olympid    Number Theory               gpt_n                             For which positive integers $m$ does there exist an infinite sequence 
+   439 DEMIMATH   Convex Functions            gpt_n,claude_n                    Suppose that $f(x)$ is convex and continuous on an interval $I$. Show 
+   461 omni       Number Theory               claude_r                          Do there exist positive integers $a_1<a_2<\ldots<a_{100}$ such that fo
+   481 omni       Algebra                     claude_n                          What is the quantity equivalent to '2% of 1'? Prove that the answer is
+   509 u-math     differential_calc           claude_r                          Find the derivative of the function $y = \frac{ 3 \cdot \csc(x) - 4 \c
+   511 olympid    Applied Mathematics         claude_n                          Determine the maximal length $L$ of a sequence $a_{1}, \ldots, a_{L}$ 
+   519 u-math     differential_calc           claude_r                          Find the first derivative of the function: $y = (x + 11)^5 \cdot (3 \c
+   525 olympid    Applied Mathematics         claude_n                          Let $a, b, c, d, e, f$ be non-negative real numbers satisfying $a+b+c+
+   534 omni       Algebra                     claude_r                          Each of the variables $a, b, c, d$, and $e$ represents a positive inte
+   544 omni       Algebra                     gpt_n                             Find all pairs of positive integers $(x,y)$ such that \[x^y = y^{x - y
+   551 omni       Number Theory               gpt_n,claude_r,claude_n           Find the smallest integer $n$ such that each subset of $\{1,2,\ldots, 
+   552 omni       Number Theory               gpt_n                             What is the smallest positive integer that cannot be written as the su
+   561 omni       Algebra                     gpt_r                             Determine which of the following expressions has the largest value: $4
+   581 u-math     multivariable_calculus      gpt_n,claude_r,claude_n           Evaluate $\int\int\int_{E}{z \, dV}$, where $E$ is the region defined 
+   582 olympid    Number Theory               gpt_n,claude_n                    Find the sum of all positive integers $n$ for which $$ \frac{15 \cdot 
+   595 u-math     differential_calc           gpt_r,claude_r                    Find $\frac{d^3}{dx^3}f(x)$, given $f(x) = \ln\left(\frac{ x+7 }{ x-7 
+   610 olympid    Number Theory               gpt_n                             MLD ![](https://cdn.mathpix.com/cropped/2024_06_05_07a1b610f48bd7c35ad
+   620 aime       Algebra                     claude_r,claude_n                 A sequence of numbers $x_{1},x_{2},x_{3},\ldots,x_{100}$ has the prope
+   630 u-math     multivariable_calculus      gpt_n,claude_r,claude_n           Evaluate $\int\int\int_{E}{\left(x^3+y^3+z^3\right) d V}$, where $E$ i
+   650 olympid    Algebra                     gpt_n                             Vind alle functies $f: \mathbb{Z} \rightarrow \mathbb{Z}$ die voldoen 
+   652 omni       Algebra                     claude_n                          A convex quadrilateral is drawn in the coordinate plane such that each
+   663 olympid    Number Theory               gpt_r,gpt_n                       Soient $p$ et $q$ deux nombres premiers supérieurs ou égaux à 7 . Soit
+   665 aime       Algebra                     gpt_n,claude_r,claude_n           Suppose that the roots of $x^3+3x^2+4x-11=0$ are $a$ , $b$ , and $c$ ,
+   667 olympid    Geometry                    claude_r,claude_n                 Soit $A B C D E F$ un hexagone régulier et $M \in[A, C], N \in[C, E]$.
+   682 olympid    Number Theory               gpt_r,gpt_n,claude_r              Determine all triples $(a, b, c)$ of positive integers for which $a b-
+   688 olympid    Number Theory               claude_r                          Let $\mathbb{N}$ be the set of positive integers. Let $f: \mathbb{N} \
+   700 blue_prove Algebra                     gpt_n                             Let \(\{a_n\}\) be a sequence with all positive terms. If \(a_{n + 1}\
+   714 aime       Algebra                     gpt_r,claude_r                    Consider the polynomials $P(x) = x^{6} - x^{5} - x^{3} - x^{2} - x$ an
+   729 aime       Algebra                     gpt_n                             The polynomial $f(z)=az^{2018}+bz^{2017}+cz^{2016}$ has real coefficie
+   730 omni       Algebra                     gpt_r                             Let $\mathbb{R}$ be the set of real numbers. Determine all functions $
+   734 olympid    Applied Mathematics         gpt_r                             Alice rolls two octahedral dice with the numbers $2,3,4,5,6,7,8,9$. Wh
+   737 u-math     precalculus_review          claude_r,claude_n                 Given $f\left(\frac{ y }{ x }\right) = \frac{ \sqrt{x^2+y^2} }{ x }$ a
+   744 olympid    Algebra                     gpt_r                             28. (ITA 3) Find values of the parameter $u$ for which the expression 
+   747 u-math     sequences_series            gpt_r,claude_n                    Write the Taylor series for the function $f(x) = x \cdot \cos(x)$ at t
+   766 olympid    Discrete Mathematics        gpt_n,claude_n                    Let $x_{1}=1$ and $x_{n+1}=x_{n}+\left\lfloor\frac{x_{n}}{n}\right\rfl
+   772 olympid    Number Theory               gpt_r                             Find all pairs of positive integers $(a, b)$ satisfying the following 
+   796 blue_prove Combinatorics               claude_r                          Let \(a_{n}\) be the number of positive integers \(N\) satisfying the 
+   797 omni       Algebra                     gpt_r,claude_r,claude_n           Given that $a, b, c$ are positive real numbers and $\log _{a} b+\log _
+   798 omni       Number Theory               gpt_r                             Find the largest integer less than 2012 all of whose divisors have at 
+   811 omni       Algebra                     claude_n                          Let $a, b, c, x, y$, and $z$ be complex numbers such that $a=\frac{b+c
+   814 blue_prove Applied Mathematics         claude_n                          Given that \(a_k\geqslant0\), \(k = 1,2,\cdots,n\). Define \(A_k=\frac
+   820 omni       Discrete Mathematics        claude_n                          A string consisting of letters A, C, G, and U is untranslatable if and
+   822 olympid    Calculus                    gpt_n                             Let $f$ be a function such that $f(0)=1, f^{\prime}(0)=2$, and $$ f^{\
+   830 olympid    Geometry                    claude_r,claude_n                 2. (BUL 5) ${ }^{\mathrm{IMO} 5}$ Prove that for every natural number 
+   836 olympid    Algebra                     gpt_n                             Prove that for any odd positive integer $n, n^{12}-n^{8}-n^{4}+1$ is d
+   837 olympid    Algebra                     claude_n                          Compute the positive real number $x$ satisfying $$ x^{\left(2 x^{6}\ri
+   843 u-math     multivariable_calculus      gpt_r,gpt_n,claude_n              Evaluate $\int\int\int_{E}{(x \cdot z+1) d V}$, where $E$ is the regio
+   845 olympid    Geometry                    gpt_r                             12. (GRE 2) In a triangle $A B C$, choose any points $K \in B C, L \in
+   846 olympid    Algebra                     gpt_n                             Find the sum of squares of all distinct complex numbers $x$ satisfying
+   847 omni       Algebra                     claude_n                          A rectangle has a length of $\frac{3}{5}$ and an area of $\frac{1}{3}$
+   877 u-math     precalculus_review          claude_r                          Find the zeros of $\tan(x) + \tan\left(\frac{ \pi }{ 4 } + x\right) = 
+   888 olympid    Algebra                     claude_n                          Define the sequence $\left\{x_{i}\right\}_{i \geq 0}$ by $x_{0}=2009$ 
+   909 omni       Number Theory               claude_n                          How many of the positive divisors of 128 are perfect squares larger th
+   931 omni       Number Theory               claude_n                          Let a sequence $\left\{a_{n}\right\}_{n=0}^{\infty}$ be defined by $a_
+   939 blue_prove Applied Mathematics         gpt_n                             Let \(a_i\) be positive real numbers \((i = 1,2,\cdots,n)\). Define: $
+   945 aime       Number Theory               gpt_r,claude_n                    Ms. Math's kindergarten class has $16$ registered students. The classr
+   947 olympid    Number Theory               claude_r                          Bewijs dat voor elk positief geheel getal $n$ er positieve gehele geta
+   954 olympid    Algebra                     gpt_r,gpt_n,claude_r,claude_n     Let $$ f(x)=x^{4}-6 x^{3}+26 x^{2}-46 x+65 . $$ Let the roots of $f(x)
+   956 olympid    Algebra                     claude_r                          Find all the functions $f: \mathbb{N} \rightarrow \mathbb{N}$ such tha
+   966 aime       Number Theory               gpt_r,gpt_n                       Let $S$ be the sum of the base $10$ logarithms of all the proper divis
+   967 olympid    Algebra                     claude_r,claude_n                 Prove that for all real $x, y$ $$ \frac{x+y}{x^{2}-x y+y^{2}} \leq \fr
+   996 omni       Algebra                     claude_r                          Given an angle \(\theta\), consider the polynomial \(P(x)=\sin(\theta)
+
+Caveats
+------------------------------------------------------------------------------------------
+* Pruned problems are by construction ones on which two strong judges disagreed, so they are
+  expected to be harder or more ambiguous; this report measures how much, and whether the
+  headline conclusions depend on them.
+* The 'judge alone' scenarios are not human adjudication. Only a human (or a third, independent
+  judge) can say which side was right on the disputed problems.
+* Composition tests use the original 1000-problem backup; kept problems' output statistics use the
+  current (flatten-bug-repaired) files, pruned problems' use the pre-pruning backup.

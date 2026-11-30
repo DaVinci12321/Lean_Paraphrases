@@ -1,0 +1,50 @@
+theorem lean_workbook_0 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (b + c) / Real.sqrt (a ^ 2 + 8 * b * c) + (c + a) / Real.sqrt (b ^ 2 + 8 * c * a) + (a + b) / Real.sqrt (c ^ 2 + 8 * a * b) ≥ 2 := by sorry
+theorem lean_workbook_1 (f : ℝ → ℝ): (∀ x y, f (x + f (x + y)) = f (f x) + f (y + 1)) ↔ ∀ x, f x = 0 := by sorry
+theorem lean_workbook_4 (m : ℕ) (hm : 5 ≤ m) : (∑ k in Finset.range m, k!) ≠ (∏ k in Finset.range (m+1), (2 * k - 1)!) := by sorry
+theorem lean_workbook_10 (n : ℕ) (hn : 1 < n) : n * ((n + 1 : ℝ)^(1 / n) - 1) < ∑ i in Finset.Icc 1 n, (1 : ℝ) / i : = by sorry
+theorem lean_workbook_12 (a b c d : ℝ) (hab : 0 < a) (hbc : 0 < b) (hcd : 0 < c) (hda : 0 < d) (habc : a * b * c * d = 1) : (1 / (1 + (1 + a) ^ 2) + 1 / (1 + (1 + b) ^ 2) + 1 / (1 + (1 + c) ^ 2) + 1 / (1 + (1 + d) ^ 2)) ≤ (4:ℝ) / 5 := by sorry
+theorem lean_workbook_21 (p : ℕ) (hp : Nat.Prime p) : p^2 ∣ (Nat.choose (2 * p) p) - 2 := by sorry
+theorem lean_workbook_26 (x : ℝ) (hx : 0 < x) : x - 1 ≥ Real. log x := by sorry
+theorem lean_workbook_40 (B : Finset ℤ) (hB : ∀ b ∈ B, 1 ≤ b ∧ b ≤ 100) : ∀ b ∈ B, ¬ (∃ c ∈ B, b + c = 125) → Finset.card B ≤ 50 := by sorry
+theorem lean_workbook_43 (a b : ℝ) : a ^ 4 + b ^ 4 + 2 ≥ 4 * a * b := by sorry
+theorem lean_workbook_67 (p : ℕ) (hp : Odd p) : (∃ x : ZMod p, x^2 = -1) ↔ p ≡ 1 [ZMOD 4] := by sorry
+theorem lean_workbook_71 (p : ℕ) (hp : p.Prime) : (p - 1)! ≡ -1 [ZMOD p] := by sorry
+theorem lean_workbook_120 (p x y : ℤ) (h : Prime p) (h0 : p ≡ 3 [ZMOD 4]) : p ∣ x ^ 2 + y ^ 2 → p ∣ x ∧ p ∣ y := by sorry
+theorem lean_workbook_128 (p k : ℕ) (hp : p.Prime) (hk : p = 4 * k + 1) : k ^ (2 * k) ≡ 1 [ZMOD p] := by sorry
+theorem lean_workbook_137 (θ : ℝ) (h : sin θ = 3/5) : sin (2 * θ) = 24 / 25 := by sorry
+theorem lean_workbook_144 : ∀ n : ℕ, ∑ k in Finset.range (n+1), (Nat.choose n k) = 2 ^ n := by sorry
+theorem lean_workbook_182 : ∀ t : ℤ, t^3 ≡ 0 [ZMOD 9] ∨ t^3 ≡ 1 [ZMOD 9] ∨ t^3 ≡ -1 [ZMOD 9] := by sorry
+theorem P2000AIMEII_2 (k : ℕ) :\n (k = Nat.card { p : ℤ × ℤ | p.1 ^ 2 - p.2 ^ 2 = (2000 : ℤ) ^ 2 }) ↔ k = (98 : ℕ) := by sorry
+theorem P2000AIMEI_12 :\n IsGreatest {t : ℕ | ∃ (f : ℝ → ℕ),\n (Finset.card (Finset.image (fun k : ℕ => f (k : ℝ)) (Finset.range 1000)) = t) ∧\n ∀ x : ℝ, f x = f (46 - x) ∧ f x = f (398 - x)} (177 : ℕ) := by sorry
+theorem P2000AIMEI_6 :\n Finset.card (\n (Finset. product (Finset.range (10^6)) (Finset.range (10^6))).filter fun p =>\n let x := Prod.fst p; let y := Prod.snd p;\n 0 < x ∧ x < y ∧ y < 10^6 ∧ (x + y) = 4 + 2 * Nat.sqrt (x * y) ∧ (Nat.sqrt (x * y)) ^ 2 = x * y\n ) = (997 : ℕ) := by sorry
+theorem P2001AIMEI_1 :\n Finset.sum (Finset.filter (fun n =>\n 10 ≤ n ∧ n ≤ 99 ∧\n (n / 10) ≠ 0 ∧ (n % 10) ≠ 0 ∧ n % (n / 10) = 0 ∧ n % (n % 10) = 0) (Finset.range 100)) id = (630 : ℕ) := by sorry
+theorem P2002AIMEII_5 :\n ∃ S : Finset ℕ,\n (∀ a, a ∈ S ↔ ∃ n m : ℕ, a = 2 ^ n * 3 ^ m ∧ ¬ (a ^ 6 ∣ 6 ^ a)) ∧\n Finset.sum S (fun a => a) = (42 : ℕ) := by sorry
+theorem P2002AIMEII_7 :\n IsLeast {k : ℕ | 0 < k ∧ ((Finset.range (k+1)).sum fun i => i * i) % 200 = 0} (112 : ℕ) := by sorry
+theorem P2002AMCA_13\n(a b : ℝ)\n(ha : 0 < a) (hb : 0 < b) \n(hdiff : a ≠ b)\n(hcond : |a - 1/a| = 1 ∧ |b - 1/b| = 1) :\n a + b = (Real.sqrt 5 : ℝ) := by sorry
+theorem P2002AMCA_2 (n : Int) (h : (n - 9) / 3 = 43) (y : Int) :\n ((n - 3) / 9 = y) ↔ y = (fun n => 15 : Int → Int) n := by sorry
+def P2002AMCA_24_set : Set (ℝ × ℝ) :=\n { p | let a := p.1; let b := p.2; (Complex.mk a b) ^ 2002 = Complex.mk a (-b) } \n\ntheorem P2002AMCA_24 (s : Set (ℝ × ℝ)) (h : s = P2002AMCA_24_set) (n : ℕ) :\n (Set.Finite s ∧ ∃ (f : Finset (ℝ × ℝ)), (↑f : Set (ℝ × ℝ)) = s ∧ f.card = n) ↔ n = (2004 : ℕ) := by sorry
+theorem P2002AMCA_4 (y : ℝ) :\n (90 - y = 0.25 * (180 - y)) ↔ y = (60 : ℝ) := by sorry
+theorem P2002AMCA_6 : Set.Infinite ({ m | 0 < m ∧ ∃ n : ℕ, 0 < n ∧ m * n ≤ m + n } : Set ℕ) := by sorry
+theorem P2002AMCB_7 (n : ℕ) (hn : 0 < n)\n(hprod : n * (n + 1) * (n + 2) = 8 * (n + (n + 1) + (n + 2))) :\n n^2 + (n + 1)^2 + (n + 2)^2 = (77 : ℕ) := by sorry
+theorem P2003AIMEII_10 :\n IsGreatest {s : ℕ |\n ∃ (a b m : ℕ),\n s = a + b ∧\n (a = b + 60 ∨ b = a + 60) ∧\n 1 ≤ a ∧ 1 ≤ b ∧\n Real.sqrt (a : ℝ) + Real.sqrt (b : ℝ) = Real.sqrt (m : ℝ) ∧\n ¬ ∃ k : ℕ, k * k = m\n } (156 : ℕ) := by sorry
+theorem P2003AIMEI_8\n(a b c d : ℕ)\n(hpos : 0 < a)\n(hinc : a < b ∧ b < c ∧ c < d)\n(hAP : 2 * b = a + c)\n(hGP : c * c = b * d)\n(hdiff : d - a = 30)\n: a + b + c + d = (129 : ℕ) := by sorry
+theorem P2005AMCB_13 (x : Fin 124 → ℝ)\n (h : ∀ i : Fin 124, Real.rpow (i.val + 4 : ℝ) (x i) = (i.val + 5 : ℝ)) :\n (∏ i, x i) = (7 / 2 : ℝ) := by sorry
+theorem P2006AIMEII_3 :\n let P := Finset.prod (Finset. range 100) fun i => 2 * i + 1\n IsGreatest {k : ℕ | 3 ^ k ∣ P} (49 : ℕ) := by sorry
+theorem P2007AIMEI_1 (y : ℕ) :\n (y = Nat.card {n : ℕ | 0 < n ∧ n < 10^6 ∧ 24 ∣ n ∧ ∃ k : ℕ, n = k * k}) ↔ y = (83 : ℕ) := by sorry
+theorem P2007AMCA_3 (a b : ℤ) (h_consec : b = a + 2) (h_triple : b = 3 * a) :\n a + b = (4 : ℤ) := by sorry
+theorem P2008AIMEII_15 :\n IsGreatest {n : ℤ | ∃ m : ℤ, n^2 = (m + 1)^3 - m^3} (181 : ℤ) := by sorry
+def geometric3_set : Set ℕ :=\n { n | ∃ a b c : ℕ,\n n = 100 * a + 10 * b + c ∧\n 1 ≤ a ∧ a ≤ 9 ∧ 0 ≤ b ∧ b ≤ 9 ∧ 0 ≤ c ∧ c ≤ 9 ∧\n a ≠ b ∧ b ≠ c ∧ a ≠ c ∧\n b * b = a * c }\n\ntheorem P2009AIMEI_1 : (sSup geometric3_set) - (sInf geometric3_set) = (840 : ℕ) := by sorry
+theorem product_of_six_consecutive_integers_not_fifth_power : ∀ (n : ℕ), ∀ (a b c d e f : ℕ), (a * b * c * d * e * f = n^5) → (a + 1 = b ∧ b + 1 = c ∧ c + 1 = d ∧ d + 1 = e ∧ e + 1 = f) → False := by sorry
+theorem P2012AMCB_5 :\n IsLeast {n : Nat | ∃ (a1 a2 a3 a4 a5 a6 : Int),\n a1 + a2 = 26 ∧\n a1 + a2 + a3 + a4 = 41 ∧\n a1 + a2 + a3 + a4 + a5 + a6 = 57 ∧\n n = (if a1 % 2 = 0 then 1 else 0) +\n (if a2 % 2 = 0 then 1 else 0) +\n (if a3 % 2 = 0 then 1 else 0) +\n (if a4 % 2 = 0 then 1 else 0) +\n (if a5 % 2 = 0 then 1 else 0) +\n (if a6 % 2 = 0 then 1 else 0)} (1 : Nat) := by sorry
+theorem P2013AMCA_8 (x y : ℝ) (hxy : x ≠ y) (hx0 : x ≠ 0) (hy0 : y ≠ 0) (heq : x + 2 / x = y + 2 / y) :\n x * y = (2 : ℝ) := by sorry
+theorem P2015AMCA_4 (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (h : x + y = 5 * (x - y)) :\n x / y = ((3 : ℝ) / 2 : ℝ) := by sorry
+theorem P2022AMCA_2\n(a b c : ℝ)\n(h1 : a + b + c = 96)\n (h2 : a = 6 * c)\n(h3 : c = b - 40)\n(y : ℝ) :\n(y = abs (a - b)) ↔ y = (5 : ℝ) := by sorry
+theorem P2024AMCB_14 :\n Finset.card (Finset.image (fun (n : ZMod 125) => n ^ 100) (Finset.univ : Finset (ZMod 125))) =\n (2 : ℕ) := by sorry
+theorem lean_workbook_8 (a b c : ℝ) (ha : a ≥ 0) (hb : b ≥ 0) (hc : c ≥ 0) (habc : a + b + c = 3) : √a + √b + √c ≥ ab + ac + bc := by sorry
+theorem lean_workbook_33 (x y z : ℝ) (h : x ^ 2 + y ^ 2 + z ^ 2 = 2) :\n x + y + z ≤ 2 + x * y * z := by sorry
+theorem lean_workbook_203 (x y z : ℝ) (h : x^2 + y^2 + z^2 = 2) : x + y + z ≤ 2 + x*y*z := by sorry
+theorem lean_workbook_226 (p : ℕ) (hp : p.Prime) (h : p > 3) : p^2 ≡ 1 [ZMOD 24] := by sorry
+theorem lean_workbook_404 (a b c : ℝ) : a + b + c ≥ (a^3 + b^3 + c^3) / (a^2 + b^2 + c^2) := by sorry
+theorem lean_workbook_466 (a b c : ℝ) (hx: a > 0 ∧ b > 0 ∧ c > 0) (hab : a + b > c) (hbc : b + c > a) (hca : a + c > b) : (a / (3 * a - b + c) + b / (3 * b - c + a) + c / (3 * c - a + b)) ≥ 1 := by sorry
+theorem lean_workbook_499 (a b c : ℝ) : (a^2+b^2+c^2)/ (a+b+c) ≥ 1 := by sorry
+theorem lean_workbook_505 : ∀ n : ℤ, 2 ∣ n^5 - n := by sorry

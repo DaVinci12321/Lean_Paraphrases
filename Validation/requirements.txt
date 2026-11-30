@@ -1,0 +1,6 @@
+# The analysis uses only the Python standard library (Python >= 3.10).
+# Optional, only for `--tree-edit` (tree edit distance between statements):
+zss>=1.2
+
+# only for import_manual_pdfs.py (rebuilding Manual/ from the annotated PDFs)
+pymupdf

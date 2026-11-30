@@ -1,0 +1,148 @@
+[
+ {
+  "key": "gpt/nonrigorous/31",
+  "analysis": "Variables x_1..x_124 are real, indexed by Fin 124 with i = 0 corresponding to x_1. The hypothesis (4+i)^(x_i) = 5+i for i = 0..123 encodes 4^{x_1}=5, ..., 127^{x_124}=128 exactly. The conclusion says the product of all x_i is 7/2, which matches the stated answer.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/nonrigorous/32",
+  "analysis": "P is the product of 2i+1 over i in range 100, which is the first 100 positive odd integers (1..199). The conclusion says 3^49 divides P and every k with 3^k dividing P satisfies k <= 49, so 49 is the largest such k. Natural numbers are the right domain. This matches the problem and the answer 49.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/nonrigorous/33",
+  "analysis": "The candidate counts n in range(10^6), so n < 10^6, with n > 0, 24 dividing n, and n = k^2 for some natural k. These are exactly the positive perfect squares below 10^6 that are multiples of 24, and the count is asserted to be 83.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/nonrigorous/34",
+  "analysis": "The integers are in Z, both are assumed odd (the problem says odd), they are consecutive odd integers (larger = smaller + 2), and larger = 3 * smaller. The conclusion is that the sum is 4. The oddness hypotheses come from the problem and are consistent with the solution 1, 3, so the statement is not vacuous.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "gpt/nonrigorous/35",
+  "analysis": "The set is the integers n such that n^2 = (k+1)^3 - k^3 for some integer k, which is 'square equals the difference of two consecutive cubes'. IsGreatest of this set at 181 says 181 is in the set and is its maximum. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ },
+ {
+  "key": "gpt/nonrigorous/36",
+  "analysis": "geometric n says n is a 3-digit number (100..999) with distinct digits a, b, c and b*b = a*c. With a >= 1 and distinct digits, b^2 = ac forces all digits nonzero, because b = 0 would force c = 0 = b. So the condition is equivalent to the digits forming a geometric sequence. The conclusion says 124 and 964 are geometric and every geometric number lies between them, so they are the minimum and maximum, and their difference is 840. This fully captures the problem and the answer.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.88
+ },
+ {
+  "key": "gpt/nonrigorous/37",
+  "analysis": "The candidate negates the existence of a positive natural n and a positive natural k with n^5 = k(k+1)(k+2)(k+3)(k+4)(k+5). That is exactly 'no positive integer n has n^5 equal to a product of six consecutive positive integers'. Domains and quantifiers match.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "gpt/nonrigorous/38",
+  "analysis": "The integers a..f satisfy the three cumulative sum conditions. The first conjunct says every valid 6-tuple has at least 1 even integer. The second says some valid tuple has exactly 1 even integer. Together these say the minimum number of even integers is 1, which is equivalent to the IsLeast formulation. The counting expression is a sum of 0/1 indicators of Even, which is well formed.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "gpt/nonrigorous/39",
+  "analysis": "x and y are real, nonzero and distinct, and x + 2/x = y + 2/y. The conclusion is x*y = 2. This matches the problem exactly.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "gpt/nonrigorous/40",
+  "analysis": "a and b are positive reals with a + b = 5(a - b), and the candidate also assumes b < a so that a is the larger number. The problem asks for the ratio of the larger to the smaller, so naming a as the larger is part of the setup. The extra hypothesis also follows from the others: a + b > 0 forces a - b > 0. The conclusion a/b = 3/2 is the ratio of the larger to the smaller, so the statement is equivalent.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.88
+ },
+ {
+  "key": "gpt/nonrigorous/41",
+  "analysis": "The three numbers are real. The hypotheses are sum = 96, first = 6 * third, and third = second - 40 (third is 40 less than second). The conclusion |first - second| = 5 matches the asked quantity and the answer.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/nonrigorous/42",
+  "analysis": "The remainders of integer 100th powers mod 125 are exactly the residues x^100 for x in ZMod 125, since every integer reduces to some residue and every residue comes from an integer. The candidate counts the image of x |-> x^100 over all of ZMod 125 and says it has 2 elements. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "gpt/nonrigorous/43",
+  "analysis": "a, b, c are non-negative reals with a + b + c = 3. The conclusion ab + bc + ca <= sqrt a + sqrt b + sqrt c says the sum of the square roots is at least the sum of the pairwise products. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "gpt/nonrigorous/44",
+  "analysis": "x, y, z are real numbers with x^2 + y^2 + z^2 = 2. The conclusion x + y + z <= 2 + xyz says the sum is at most 2 more than the product. This matches the problem exactly.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "gpt/nonrigorous/45",
+  "analysis": "a, b, c are real numbers with a^2 + b^2 + c^2 = 2, and the conclusion is a + b + c <= 2 + abc. Reading the unspecified 'numbers' as reals is the natural choice. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "gpt/nonrigorous/46",
+  "analysis": "p is a natural-number prime with p > 3, and the conclusion p^2 % 24 = 1 says the square leaves remainder 1 when divided by 24. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "gpt/nonrigorous/47",
+  "analysis": "The problem states the inequality for three unrestricted numbers. The candidate adds the hypotheses a, b, c > 0, which the problem never states (the reference also has none). Restricting the claim to positive reals weakens it: for a = b = c = -1 the general claim fails, since -3 >= -1 is false, but the candidate excludes that case. The intended source may have meant positive numbers, but as written the candidate invents a hypothesis.",
+  "differences": [
+   "Adds positivity hypotheses 0 < a, 0 < b, 0 < c that the problem does not state."
+  ],
+  "equivalent": false,
+  "confidence": 0.65
+ },
+ {
+  "key": "gpt/nonrigorous/48",
+  "analysis": "The triangle side lengths are encoded as positive reals satisfying all three strict triangle inequalities. The conclusion is that the cyclic sum a/(3a-b+c) + b/(3b-c+a) + c/(3c-a+b) is at least 1, with the cyclic terms written out correctly. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/nonrigorous/49",
+  "analysis": "The candidate takes a, b, c in N and uses natural-number division, which truncates, and adds the hypothesis a + b + c > 0. The problem speaks of numbers generally, read as reals in the reference, with the true quotient. Floor division in N changes the meaning of 'quotient', the domain is restricted to naturals, and the positivity-of-sum hypothesis is added. Over N the statement is a much weaker, different claim.",
+  "differences": [
+   "Domain changed from real numbers to natural numbers.",
+   "Uses truncating natural-number division instead of the true quotient.",
+   "Adds the hypothesis 0 < a + b + c."
+  ],
+  "equivalent": false,
+  "confidence": 0.85
+ },
+ {
+  "key": "gpt/nonrigorous/50",
+  "analysis": "n is any integer, and the conclusion is that n^5 - n = 2k for some integer k, which says n^5 - n is even. This matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ }
+]

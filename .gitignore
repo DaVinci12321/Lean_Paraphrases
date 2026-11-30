@@ -1,9 +1,14 @@
+# Paper drafts, guidelines and reviews are not part of the code/data release
+AAAI2027/
+AAAI2027_Guidelines/
+Arxiv Submission/
 NeurIPS_Paper/
-
+/*.pdf
+.DS_Store
 __pycache__/
 *.pyc
-.DS_Store
-
 *.egg-info/
 .venv/
 venv/
+_to_delete/
+Validation/lean_env/

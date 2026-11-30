@@ -1,0 +1,584 @@
+{
+  "composition_origin_p": 0.09295352323838081,
+  "composition_domain_p": 0.12893553223388307,
+  "composition_src_len": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 263.1090909090909,
+    "mean_kept": 231.638202247191,
+    "median_removed": 238.5,
+    "median_kept": 201.5,
+    "diff": 31.47088866189992,
+    "ci": [
+      7.602145045965273,
+      54.96189989785495
+    ],
+    "p": 0.008798240351929614
+  },
+  "composition_rig_len": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 231.37272727272727,
+    "mean_kept": 202.95842696629214,
+    "median_removed": 232.5,
+    "median_kept": 189.5,
+    "diff": 28.414300306435138,
+    "ci": [
+      13.035546475995915,
+      43.704698672114404
+    ],
+    "p": 0.001799640071985603
+  },
+  "composition_non_len": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 401.72727272727275,
+    "mean_kept": 333.36516853932585,
+    "median_removed": 384.5,
+    "median_kept": 311.0,
+    "diff": 68.3621041879469,
+    "ci": [
+      35.30183861082736,
+      105.04984678243102
+    ],
+    "p": 0.0001999600079984003
+  },
+  "composition_len_ratio": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 1.783945628624467,
+    "mean_kept": 1.729108385631523,
+    "median_removed": 1.7162023460410558,
+    "median_kept": 1.659507128810226,
+    "diff": 0.05483724299294401,
+    "ci": [
+      -0.051994708764301345,
+      0.16687433654190387
+    ],
+    "p": 0.31593681263747253
+  },
+  "composition_ref_tokens": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 82.0,
+    "mean_kept": 68.26404494382022,
+    "median_removed": 73.0,
+    "median_kept": 62.0,
+    "diff": 13.735955056179776,
+    "ci": [
+      5.801021450459643,
+      21.877834525025534
+    ],
+    "p": 0.0003999200159968006
+  },
+  "composition_ref_hyps": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 2.4727272727272727,
+    "mean_kept": 2.048314606741573,
+    "median_removed": 2.0,
+    "median_kept": 2.0,
+    "diff": 0.4244126659856997,
+    "ci": [
+      -0.07048008171603692,
+      0.9457609805924414
+    ],
+    "p": 0.060387922415516895
+  },
+  "composition_ref_quantifiers": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 1.5818181818181818,
+    "mean_kept": 1.3247191011235955,
+    "median_removed": 1.0,
+    "median_kept": 1.0,
+    "diff": 0.2570990806945863,
+    "ci": [
+      -0.10102145045965272,
+      0.6297242083758938
+    ],
+    "p": 0.16456708658268346
+  },
+  "composition_attempts_to_accept": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 1.3909090909090909,
+    "mean_kept": 1.301123595505618,
+    "median_removed": 1.0,
+    "median_kept": 1.0,
+    "diff": 0.08978549540347291,
+    "ci": [
+      -0.027170582226762052,
+      0.2191011235955056
+    ],
+    "p": 0.09618076384723055
+  },
+  "composition_min_paraphrase_conf": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 0.8929090909090915,
+    "mean_kept": 0.901550561797746,
+    "median_removed": 0.9,
+    "median_kept": 0.9,
+    "diff": -0.008641470888654412,
+    "ci": [
+      -0.013804902962198384,
+      -0.003201225740544489
+    ],
+    "p": 0.0023995200959808036
+  },
+  "composition_mean_candidate_tokens": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 99.27727272727273,
+    "mean_kept": 74.16966292134832,
+    "median_removed": 82.75,
+    "median_kept": 68.0,
+    "diff": 25.10760980592441,
+    "ci": [
+      14.437180796731354,
+      35.996348314606735
+    ],
+    "p": 0.0001999600079984003
+  },
+  "composition_mean_ned_to_ref": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 0.40548535403195474,
+    "mean_kept": 0.3075631670275439,
+    "median_removed": 0.39253618827395037,
+    "median_kept": 0.2877042047352704,
+    "diff": 0.09792218700441085,
+    "ci": [
+      0.06385780124665313,
+      0.13172800229782183
+    ],
+    "p": 0.0001999600079984003
+  },
+  "composition_frac_identical_to_ref": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 0.013636363636363636,
+    "mean_kept": 0.09662921348314607,
+    "median_removed": 0.0,
+    "median_kept": 0.0,
+    "diff": -0.08299284984678243,
+    "ci": [
+      -0.10495403472931562,
+      -0.06013789581205311
+    ],
+    "p": 0.0015996800639872025
+  },
+  "composition_mean_ned_pair": {
+    "n_removed": 110,
+    "n_kept": 890,
+    "mean_removed": 0.29807069713131024,
+    "mean_kept": 0.1973989852287611,
+    "median_removed": 0.28816964285714286,
+    "median_kept": 0.16222143195827407,
+    "diff": 0.10067171190254914,
+    "ci": [
+      0.0677426166468218,
+      0.13376616790441911
+    ],
+    "p": 0.0001999600079984003
+  },
+  "anatomy": {
+    "per_config": {
+      "gpt_rigorous": 31,
+      "gpt_nonrigorous": 41,
+      "claude_rigorous": 47,
+      "claude_nonrigorous": 55
+    },
+    "n_configs_split": {
+      "2": 28,
+      "1": 65,
+      "3": 15,
+      "4": 2
+    },
+    "gpt_only": 32,
+    "claude_only": 50,
+    "both": 28,
+    "patterns": {
+      "Claude judge says yes, GPT judge says no": 164,
+      "Claude judge says no, GPT judge says yes": 10
+    },
+    "reasons": {
+      "judges disagreed": 174
+    }
+  },
+  "difficulty": {
+    "mean_ned_to_ref": {
+      "n_removed": 110,
+      "n_kept": 890,
+      "mean_removed": 0.40548535403195474,
+      "mean_kept": 0.3075631670275439,
+      "median_removed": 0.39253618827395037,
+      "median_kept": 0.2877042047352704,
+      "diff": 0.09792218700441085,
+      "ci": [
+        0.06385780124665313,
+        0.13172800229782183
+      ],
+      "p": 0.0001999600079984003
+    },
+    "frac_identical_to_ref": {
+      "n_removed": 110,
+      "n_kept": 890,
+      "mean_removed": 0.013636363636363636,
+      "mean_kept": 0.09662921348314607,
+      "median_removed": 0.0,
+      "median_kept": 0.0,
+      "diff": -0.08299284984678243,
+      "ci": [
+        -0.10495403472931562,
+        -0.06013789581205311
+      ],
+      "p": 0.0015996800639872025
+    },
+    "mean_candidate_tokens": {
+      "n_removed": 110,
+      "n_kept": 890,
+      "mean_removed": 99.27727272727273,
+      "mean_kept": 74.16966292134832,
+      "median_removed": 82.75,
+      "median_kept": 68.0,
+      "diff": 25.10760980592441,
+      "ci": [
+        14.437180796731354,
+        35.996348314606735
+      ],
+      "p": 0.0001999600079984003
+    },
+    "mean_ned_pair": {
+      "n_removed": 110,
+      "n_kept": 890,
+      "mean_removed": 0.29807069713131024,
+      "mean_kept": 0.1973989852287611,
+      "median_removed": 0.28816964285714286,
+      "median_kept": 0.16222143195827407,
+      "diff": 0.10067171190254914,
+      "ci": [
+        0.0677426166468218,
+        0.13376616790441911
+      ],
+      "p": 0.0001999600079984003
+    },
+    "ned_ref_gpt_rigorous": {
+      "n_removed": 110,
+      "n_kept": 890,
+      "mean_removed": 0.38530716686838745,
+      "mean_kept": 0.302266378490247,
+      "median_removed": 0.3627779469996954,
+      "median_kept": 0.2650060024009604,
+      "diff": 0.08304078837814044,
+      "ci": [
+        0.0430391984434203,
+        0.1230879716117842
+      ],
+      "p": 0.0003999200159968006
+    },
+    "ned_ref_gpt_nonrigorous": {
+      "n_removed": 110,
+      "n_kept": 890,
+      "mean_removed": 0.4507853776761626,
+      "mean_kept": 0.35638492895429635,
+      "median_removed": 0.4258008008008008,
+      "median_kept": 0.3333333333333333,
+      "diff": 0.09440044872186626,
+      "ci": [
+        0.05403848781576265,
+        0.13490899992708189
+      ],
+      "p": 0.0003999200159968006
+    },
+    "ned_ref_claude_rigorous": {
+      "n_removed": 108,
+      "n_kept": 890,
+      "mean_removed": 0.37346414760357227,
+      "mean_kept": 0.2610514868706991,
+      "median_removed": 0.3538510101010101,
+      "median_kept": 0.21643045880374728,
+      "diff": 0.11241266073287315,
+      "ci": [
+        0.07199169103895603,
+        0.15375302115385914
+      ],
+      "p": 0.0001999600079984003
+    },
+    "ned_ref_claude_nonrigorous": {
+      "n_removed": 110,
+      "n_kept": 890,
+      "mean_removed": 0.41004445993135613,
+      "mean_kept": 0.31054987379493426,
+      "median_removed": 0.3798076923076923,
+      "median_kept": 0.2894736842105263,
+      "diff": 0.09949458613642187,
+      "ci": [
+        0.061496762371593405,
+        0.13738334418274312
+      ],
+      "p": 0.0003999200159968006
+    },
+    "ned_pair_gpt": {
+      "n_removed": 110,
+      "n_kept": 890,
+      "mean_removed": 0.30558421839047817,
+      "mean_kept": 0.22299886757188414,
+      "median_removed": 0.27977878615995466,
+      "median_kept": 0.16666666666666666,
+      "diff": 0.08258535081859403,
+      "ci": [
+        0.04080911488640371,
+        0.12263749795154621
+      ],
+      "p": 0.0005998800239952009
+    },
+    "ned_pair_claude": {
+      "n_removed": 108,
+      "n_kept": 890,
+      "mean_removed": 0.28975662162323906,
+      "mean_kept": 0.17179910288563807,
+      "median_removed": 0.26236292519382554,
+      "median_kept": 0.11866080530071356,
+      "diff": 0.11795751873760099,
+      "ci": [
+        0.08014777197358505,
+        0.15785680381284123
+      ],
+      "p": 0.0001999600079984003
+    }
+  },
+  "equiv_rate": {
+    "gpt_rigorous": {
+      "published rule": [
+        950,
+        969
+      ],
+      "undecided = wrong": [
+        950,
+        1000
+      ],
+      "undecided = right": [
+        981,
+        1000
+      ],
+      "Claude judge alone": [
+        978,
+        1000
+      ],
+      "GPT judge alone": [
+        953,
+        1000
+      ]
+    },
+    "gpt_nonrigorous": {
+      "published rule": [
+        926,
+        959
+      ],
+      "undecided = wrong": [
+        926,
+        1000
+      ],
+      "undecided = right": [
+        967,
+        1000
+      ],
+      "Claude judge alone": [
+        965,
+        1000
+      ],
+      "GPT judge alone": [
+        928,
+        1000
+      ]
+    },
+    "claude_rigorous": {
+      "published rule": [
+        922,
+        951
+      ],
+      "undecided = wrong": [
+        922,
+        1000
+      ],
+      "undecided = right": [
+        971,
+        1000
+      ],
+      "Claude judge alone": [
+        968,
+        998
+      ],
+      "GPT judge alone": [
+        923,
+        998
+      ]
+    },
+    "claude_nonrigorous": {
+      "published rule": [
+        911,
+        945
+      ],
+      "undecided = wrong": [
+        911,
+        1000
+      ],
+      "undecided = right": [
+        966,
+        1000
+      ],
+      "Claude judge alone": [
+        962,
+        1000
+      ],
+      "GPT judge alone": [
+        915,
+        1000
+      ]
+    }
+  },
+  "flips": {
+    "gpt": {
+      "kept 890/published rule": {
+        "pairs": 890,
+        "flips": 26,
+        "only_rigorous": 17,
+        "only_nonrigorous": 9
+      },
+      "all 1000/published rule": {
+        "pairs": 940,
+        "flips": 31,
+        "only_rigorous": 22,
+        "only_nonrigorous": 9
+      },
+      "all 1000/undecided = wrong": {
+        "pairs": 1000,
+        "flips": 72,
+        "only_rigorous": 48,
+        "only_nonrigorous": 24
+      },
+      "all 1000/undecided = right": {
+        "pairs": 1000,
+        "flips": 38,
+        "only_rigorous": 26,
+        "only_nonrigorous": 12
+      },
+      "all 1000/Claude judge alone": {
+        "pairs": 1000,
+        "flips": 41,
+        "only_rigorous": 27,
+        "only_nonrigorous": 14
+      },
+      "all 1000/GPT judge alone": {
+        "pairs": 1000,
+        "flips": 69,
+        "only_rigorous": 47,
+        "only_nonrigorous": 22
+      },
+      "pruned 110/undecided = wrong": {
+        "pairs": 110,
+        "flips": 46,
+        "only_rigorous": 31,
+        "only_nonrigorous": 15
+      },
+      "pruned 110/undecided = right": {
+        "pairs": 110,
+        "flips": 12,
+        "only_rigorous": 9,
+        "only_nonrigorous": 3
+      },
+      "pruned 110/Claude judge alone": {
+        "pairs": 110,
+        "flips": 15,
+        "only_rigorous": 10,
+        "only_nonrigorous": 5
+      },
+      "pruned 110/GPT judge alone": {
+        "pairs": 110,
+        "flips": 43,
+        "only_rigorous": 30,
+        "only_nonrigorous": 13
+      }
+    },
+    "claude": {
+      "kept 890/published rule": {
+        "pairs": 890,
+        "flips": 22,
+        "only_rigorous": 14,
+        "only_nonrigorous": 8
+      },
+      "all 1000/published rule": {
+        "pairs": 921,
+        "flips": 26,
+        "only_rigorous": 16,
+        "only_nonrigorous": 10
+      },
+      "all 1000/undecided = wrong": {
+        "pairs": 1000,
+        "flips": 69,
+        "only_rigorous": 40,
+        "only_nonrigorous": 29
+      },
+      "all 1000/undecided = right": {
+        "pairs": 1000,
+        "flips": 37,
+        "only_rigorous": 21,
+        "only_nonrigorous": 16
+      },
+      "all 1000/Claude judge alone": {
+        "pairs": 998,
+        "flips": 39,
+        "only_rigorous": 23,
+        "only_nonrigorous": 16
+      },
+      "all 1000/GPT judge alone": {
+        "pairs": 998,
+        "flips": 66,
+        "only_rigorous": 37,
+        "only_nonrigorous": 29
+      },
+      "pruned 110/undecided = wrong": {
+        "pairs": 110,
+        "flips": 47,
+        "only_rigorous": 26,
+        "only_nonrigorous": 21
+      },
+      "pruned 110/undecided = right": {
+        "pairs": 110,
+        "flips": 15,
+        "only_rigorous": 7,
+        "only_nonrigorous": 8
+      },
+      "pruned 110/Claude judge alone": {
+        "pairs": 108,
+        "flips": 17,
+        "only_rigorous": 9,
+        "only_nonrigorous": 8
+      },
+      "pruned 110/GPT judge alone": {
+        "pairs": 108,
+        "flips": 44,
+        "only_rigorous": 23,
+        "only_nonrigorous": 21
+      }
+    }
+  },
+  "flip_bounds": {
+    "gpt": {
+      "kept_flips": 26,
+      "kept_n": 890,
+      "certain_flips_1000": 31,
+      "undecided_problems": 60,
+      "n": 1000
+    },
+    "claude": {
+      "kept_flips": 22,
+      "kept_n": 890,
+      "certain_flips_1000": 26,
+      "undecided_problems": 79,
+      "n": 1000
+    }
+  }
+}

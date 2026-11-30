@@ -1,0 +1,144 @@
+[
+ {
+  "key": "claude/rigorous/21",
+  "analysis": "Domain: a ranges over ℕ, matching positive integers (0 < a is included explicitly). Condition: a = 2^n * 3^m for some non-negative n, m (ℕ), and ¬(a^6 ∣ 6^a), matching the problem. Conclusion: the finsum over all such a equals 42. A finsum over an infinite support would be 0, so asserting 42 also implicitly asserts finiteness; it is a faithful encoding of 'the sum of all such a is 42'. The extra 0 < a is redundant since 2^n*3^m > 0.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.88
+ },
+ {
+  "key": "claude/rigorous/22",
+  "analysis": "k ∈ ℕ with 0 < k, the divisibility 200 ∣ ∑_{x=1}^k x^2 via Finset.Icc 1 k, and IsLeast with value 112. This matches 'smallest positive integer k such that 200 divides the sum'. Equivalent to the reference's range/mod formulation.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/rigorous/23",
+  "analysis": "a, b real, positive, distinct, each satisfying |x - 1/x| = 1 (differ from reciprocal by 1). Conclusion a + b = √5. Matches the problem and the reference exactly, just curried.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/rigorous/24",
+  "analysis": "x is a real number ('a certain number'), hypothesis (x-9)/3 = 43, conclusion (x-3)/9 = 15. Over ℝ this is the natural reading (x = 138, (138-3)/9 = 15). Faithful.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "claude/rigorous/25",
+  "analysis": "Set of real pairs (a,b) with (a + b i)^2002 = a - b i, cast correctly into ℂ. Conclusion: ncard = 2004. Since ncard of an infinite set is 0, ncard = 2004 entails finiteness with exactly 2004 elements. Faithful to 'the number of ordered pairs is 2004'.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ },
+ {
+  "key": "claude/rigorous/26",
+  "analysis": "θ real, hypothesis 90 - θ = (1/4)(180 - θ), conclusion θ = 60. This is the forward direction which is the content of 'find θ; answer 60' (the equation is linear with unique solution). Faithful.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "claude/rigorous/27",
+  "analysis": "The problem asks for the number of positive integers m for which some positive n satisfies mn ≤ m + n, with the answer 'infinitely many'. The candidate instead states that for every positive m such an n exists. That is a different (stronger) claim and never asserts the counted quantity (the set of such m is infinite). It does not formalize the asked conclusion about the cardinality of the set; the reference states Set.Infinite of the set.",
+  "differences": [
+   "Conclusion changed: candidate asserts every positive m has a suitable n, rather than that the set of such m is infinite (the stated answer)."
+  ],
+  "equivalent": false,
+  "confidence": 0.7
+ },
+ {
+  "key": "claude/rigorous/28",
+  "analysis": "x ∈ ℕ with 0 < x, hypothesis x(x+1)(x+2) = 8(x+(x+1)+(x+2)), conclusion x^2+(x+1)^2+(x+2)^2 = 77. Identical to the problem and reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/rigorous/29",
+  "analysis": "a, b positive naturals with |a - b| = 60 encoded via integer differences; c ∈ ℕ with √a + √b = √c and c not a perfect square. Problem says c is an integer, but a negative c would give √c = 0 in Lean while √a + √b > 0, so restricting to ℕ loses nothing. Conclusion: a + b ≤ 156 for any such triple, together with existence of a witness triple attaining 156. This is exactly the maximum statement (IsGreatest), split into upper bound (universally over the theorem arguments) and attainment.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "claude/rigorous/30",
+  "analysis": "a,b,c,d ∈ ℕ with 0 < a < b < c < d (all positive). AP: b - a = c - b in ℕ; since a < b < c, no truncation, equivalent to 2b = a + c. GP: c^2 = bd. d - a = 30 with a < d, no truncation. Conclusion sum = 129. Faithful.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/rigorous/31",
+  "analysis": "x : ℕ → ℝ with (n+3)^(x n) = n+4 (real rpow) for all 1 ≤ n ≤ 124, and conclusion ∏_{k=1}^{124} x_k = 7/2. Values of x outside 1..124 are unconstrained but unused. Matches the problem; equivalent to the reference's Fin 124 indexing shifted by one.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "claude/rigorous/32",
+  "analysis": "P = ∏_{x=1}^{100} (2x - 1) computed in ℤ (no truncation issue, all factors positive). Set of k ∈ ℕ with 3^k ∣ P, IsGreatest with 49. Matches 'largest k such that 3^k divides P'.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/rigorous/33",
+  "analysis": "Set of k ∈ ℕ with 0 < k, k^2 < 10^6, 24 ∣ k^2; ncard = 83. The set is finite (k < 1000) so ncard is the true count. Exactly matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/rigorous/34",
+  "analysis": "n ∈ ℤ, hypothesis Odd n (stated in the problem) and n + 2 = 3n, conclusion n + (n+2) = 4. The hypotheses are consistent (n = 1 is odd). Faithful to the problem as stated.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ },
+ {
+  "key": "claude/rigorous/35",
+  "analysis": "Set of integers n such that n^2 = (m+1)^3 - m^3 for some integer m; IsGreatest with 181. Identical to the reference and the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/rigorous/36",
+  "analysis": "S is characterized as three-digit numbers N (100 ≤ N ≤ 999) written as 100a+10b+c with digits ≤ 9, pairwise distinct digits, and b^2 = ac (geometric sequence). N ≥ 100 with b,c ≤ 9 forces a ≥ 1, matching the reference's 1 ≤ a. Pairwise distinctness matches the intended reading of a ≠ b ≠ c (also used by the reference). Conclusion: max' - min' = 840. The `by sorry` nonemptiness proofs inside the statement are proof terms of a Prop and do not affect meaning; statement is well-formed.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.83
+ },
+ {
+  "key": "claude/rigorous/37",
+  "analysis": "n, x ∈ ℕ, both positive as the problem states, conclusion n^5 ≠ x(x+1)(x+2)(x+3)(x+4)(x+5). Universal quantification over n and x via theorem arguments. Faithful.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/rigorous/38",
+  "analysis": "The conclusion is IsLeast of the set of counts n of even entries among integer six-tuples satisfying the three sum constraints, with value 1, which is exactly the problem's question. The outer arguments a..f with h1-h3 are extraneous and unused (the set binds its own variables), but since such integers exist the hypotheses are satisfiable, so the statement is logically equivalent to the IsLeast claim. Counting via List.filter Even matches the reference's parity count.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.8
+ },
+ {
+  "key": "claude/rigorous/39",
+  "analysis": "x, y real, nonzero, distinct, with x + 2/x = y + 2/y; conclusion xy = 2. Identical to the problem and reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/rigorous/40",
+  "analysis": "x, y real positive, x + y = 5(x - y), conclusion x/y = 3/2. Identical to the problem and reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ }
+]

@@ -1,0 +1,137 @@
+STRUCTURAL SENSITIVITY -- how much does wording change the structure of the Lean output?
+==========================================================================================
+generated : 2026-11-29T17:30:30
+pairs     : 1880 (rigorous, non-rigorous) formalization pairs; tree edit distance off
+
+Metric definitions (see structure.py for the exact implementation)
+------------------------------------------------------------------------------------------
+Statements are first NORMALISED: theorem name, comments, proof, header lines, namespace
+prefixes (Real.sqrt = sqrt), ASCII/Unicode spellings, and the NAMES of bound variables /
+hypotheses (alpha-renaming; every bound name -> VAR) are all erased.  Then:
+  ned        = token Levenshtein distance / max length.  0 = identical after normalisation,
+               1 = nothing in common.  'identical' % = share of pairs with ned == 0.
+  jaccard    = 1 - Jaccard similarity of the multisets of tokens (ignores order).
+  shape      = 8 yes/no checks (hypothesis count/kinds, variable count, number systems used,
+               quantifier sequence, connectives, top-level form of the conclusion, numeric
+               literals).  shape_changed = any check raised; shape_score = fraction raised.
+A pair is called STRUCTURALLY DIFFERENT when its normalised statements are not identical
+(ned > 0).  Because renaming and cosmetic differences are erased, this means the two
+statements differ in what they say or in how they say it, not merely in naming.
+
+MANUAL STUDY
+==========================================================================================
+A. Paraphrase effect: rigorous vs non-rigorous formalization (same model)
+------------------------------------------------------------------------------------------
+GPT 5.6 Sol
+  structurally different pairs : 40/50 (80.0%, 95% CI 67.0-88.8)
+  ned (anon)      : n=50  mean=0.258 (95% CI 0.192-0.324)  median=0.202  p90=0.618  identical=20.0%
+  ned (indexed)   : n=50  mean=0.275 (95% CI 0.204-0.346)  median=0.239  p90=0.639  identical=20.0%
+  jaccard         : n=50  mean=0.238 (95% CI 0.178-0.299)  median=0.196  p90=0.544  identical=20.0%
+  shape changed   : 32/50 (64.0%, 95% CI 50.1-75.9);   mean shape_score = 0.200
+  per-check rate  : n_hyp 14.0%, hyp_profile 16.0%, n_vars 6.0%, domain_set 22.0%, quantifier_seq 22.0%, logic_profile 22.0%, conclusion_head 22.0%, literals 36.0%
+
+Claude Opus 5
+  structurally different pairs : 36/50 (72.0%, 95% CI 58.3-82.5)
+  ned (anon)      : n=50  mean=0.212 (95% CI 0.151-0.278)  median=0.137  p90=0.606  identical=28.0%
+  ned (indexed)   : n=50  mean=0.231 (95% CI 0.164-0.303)  median=0.137  p90=0.694  identical=26.0%
+  jaccard         : n=50  mean=0.166 (95% CI 0.116-0.220)  median=0.102  p90=0.442  identical=30.0%
+  shape changed   : 24/50 (48.0%, 95% CI 34.8-61.5);   mean shape_score = 0.185
+  per-check rate  : n_hyp 18.0%, hyp_profile 20.0%, n_vars 10.0%, domain_set 18.0%, quantifier_seq 14.0%, logic_profile 26.0%, conclusion_head 14.0%, literals 28.0%
+
+both models pooled
+  structurally different pairs : 76/100 (76.0%, 95% CI 66.8-83.3)
+  ned (anon)      : n=100  mean=0.235 (95% CI 0.190-0.280)  median=0.197  p90=0.615  identical=24.0%
+  ned (indexed)   : n=100  mean=0.253 (95% CI 0.205-0.302)  median=0.207  p90=0.693  identical=23.0%
+  jaccard         : n=100  mean=0.202 (95% CI 0.163-0.243)  median=0.143  p90=0.524  identical=25.0%
+  shape changed   : 56/100 (56.0%, 95% CI 46.2-65.3);   mean shape_score = 0.193
+  per-check rate  : n_hyp 16.0%, hyp_profile 18.0%, n_vars 8.0%, domain_set 20.0%, quantifier_seq 18.0%, logic_profile 24.0%, conclusion_head 18.0%, literals 32.0%
+
+AUTOMATED STUDY
+==========================================================================================
+A. Paraphrase effect: rigorous vs non-rigorous formalization (same model)
+------------------------------------------------------------------------------------------
+GPT 5.6 Sol
+  structurally different pairs : 691/890 (77.6%, 95% CI 74.8-80.3)
+  ned (anon)      : n=890  mean=0.223 (95% CI 0.209-0.237)  median=0.167  p90=0.552  identical=22.4%
+  ned (indexed)   : n=890  mean=0.251 (95% CI 0.236-0.265)  median=0.197  p90=0.598  identical=19.3%
+  jaccard         : n=890  mean=0.171 (95% CI 0.159-0.183)  median=0.115  p90=0.460  identical=27.6%
+  shape changed   : 498/890 (56.0%, 95% CI 52.7-59.2);   mean shape_score = 0.202
+  per-check rate  : n_hyp 16.5%, hyp_profile 19.6%, n_vars 11.1%, domain_set 12.2%, quantifier_seq 23.4%, logic_profile 27.8%, conclusion_head 16.0%, literals 35.2%
+
+Claude Opus 5
+  structurally different pairs : 631/890 (70.9%, 95% CI 67.8-73.8)
+  ned (anon)      : n=890  mean=0.172 (95% CI 0.160-0.184)  median=0.119  p90=0.452  identical=29.1%
+  ned (indexed)   : n=890  mean=0.195 (95% CI 0.182-0.208)  median=0.133  p90=0.511  identical=26.9%
+  jaccard         : n=890  mean=0.131 (95% CI 0.120-0.141)  median=0.067  p90=0.374  identical=34.6%
+  shape changed   : 423/890 (47.5%, 95% CI 44.3-50.8);   mean shape_score = 0.164
+  per-check rate  : n_hyp 16.4%, hyp_profile 19.1%, n_vars 9.7%, domain_set 9.2%, quantifier_seq 16.1%, logic_profile 21.8%, conclusion_head 8.3%, literals 30.7%
+
+both models pooled
+  structurally different pairs : 1322/1780 (74.3%, 95% CI 72.2-76.2)
+  ned (anon)      : n=1780  mean=0.197 (95% CI 0.188-0.207)  median=0.138  p90=0.513  identical=25.7%
+  ned (indexed)   : n=1780  mean=0.223 (95% CI 0.213-0.233)  median=0.163  p90=0.564  identical=23.1%
+  jaccard         : n=1780  mean=0.151 (95% CI 0.143-0.159)  median=0.087  p90=0.412  identical=31.1%
+  shape changed   : 921/1780 (51.7%, 95% CI 49.4-54.1);   mean shape_score = 0.183
+  per-check rate  : n_hyp 16.5%, hyp_profile 19.3%, n_vars 10.4%, domain_set 10.7%, quantifier_seq 19.7%, logic_profile 24.8%, conclusion_head 12.1%, literals 32.9%
+
+D. Does structure change even when BOTH outputs are judged correct?
+------------------------------------------------------------------------------------------
+(classes from the paper's dual-LLM equivalence verdicts for the two formalizations)
+  both_equivalent        pairs=1715  structurally different: 1265/1715 (73.8%, 95% CI 71.6-75.8)
+                         ned: n=1715  mean=0.196 (95% CI 0.187-0.206)  median=0.137  p90=0.513  identical=26.2%
+  verdict_flip           pairs=  48  structurally different: 47/48 (97.9%, 95% CI 89.1-99.6)
+                         ned: n=48  mean=0.270 (95% CI 0.218-0.324)  median=0.241  p90=0.537  identical=2.1%
+  both_not_equivalent    pairs=  17  structurally different: 10/17 (58.8%, 95% CI 36.0-78.4)
+                         ned: n=17  mean=0.115 (95% CI 0.050-0.192)  median=0.033  p90=0.257  identical=41.2%
+  => 1265 of 1715 pairs where BOTH formalizations are judged correct still differ structurally (73.8%).
+
+B. Reference drift: is the non-rigorous output farther from the ORIGINAL formal
+   statement (FormalMATH reference) than the rigorous one?  (paired, per problem)
+------------------------------------------------------------------------------------------
+GPT 5.6 Sol  (n=890)
+  mean ned to reference : rigorous 0.302   non-rigorous 0.356
+  paired difference (non - rig) : +0.054  (95% bootstrap CI +0.045 to +0.064), sign-flip permutation p = <0.0001
+  identical to reference after normalisation: rigorous 91/890 (10.2%, 95% CI 8.4-12.4); non-rigorous 59/890 (6.6%, 95% CI 5.2-8.5)
+Claude Opus 5  (n=890)
+  mean ned to reference : rigorous 0.261   non-rigorous 0.311
+  paired difference (non - rig) : +0.049  (95% bootstrap CI +0.041 to +0.058), sign-flip permutation p = <0.0001
+  identical to reference after normalisation: rigorous 120/890 (13.5%, 95% CI 11.4-15.9); non-rigorous 74/890 (8.3%, 95% CI 6.7-10.3)
+both models pooled  (n=1780)
+  mean ned to reference : rigorous 0.282   non-rigorous 0.333
+  paired difference (non - rig) : +0.052  (95% bootstrap CI +0.045 to +0.058), sign-flip permutation p = <0.0001
+  identical to reference after normalisation: rigorous 211/1780 (11.9%, 95% CI 10.4-13.4); non-rigorous 133/1780 (7.5%, 95% CI 6.3-8.8)
+
+C. Model-choice control: GPT vs Claude on the SAME paraphrase
+------------------------------------------------------------------------------------------
+(puts the paraphrase effect in A in context: how different are two models' outputs
+ for one and the same input?)
+  rigorous     660/890 (74.2%, 95% CI 71.2-76.9) structurally different;  ned: n=890  mean=0.191 (95% CI 0.179-0.204)  median=0.130  p90=0.500  identical=25.8%
+  nonrigorous  718/890 (80.7%, 95% CI 78.0-83.1) structurally different;  ned: n=890  mean=0.229 (95% CI 0.215-0.244)  median=0.169  p90=0.570  identical=19.3%
+  mean ned: paraphrase effect (A, same model) = 0.197  vs  model-choice effect (C, same paraphrase) = 0.210
+
+Pairs with the largest structural divergence (for inspection)
+------------------------------------------------------------------------------------------
+  automated/claude/problem 117: ned=0.861 shape_score=0.75
+  automated/claude/problem 699: ned=0.846 shape_score=0.62
+  automated/gpt/problem 861: ned=0.827 shape_score=0.50
+  automated/claude/problem 700: ned=0.809 shape_score=0.88
+  automated/gpt/problem 483: ned=0.804 shape_score=0.38
+  automated/claude/problem 230: ned=0.796 shape_score=0.00
+  automated/gpt/problem 124: ned=0.788 shape_score=0.38
+  automated/gpt/problem 824: ned=0.772 shape_score=1.00
+  automated/gpt/problem 502: ned=0.771 shape_score=0.38
+  automated/gpt/problem 548: ned=0.765 shape_score=0.62
+  (full per-pair numbers: structure_pairs.jsonl)
+
+Caveats
+------------------------------------------------------------------------------------------
+* Binder detection and alpha-renaming are token-level heuristics, not a Lean parser. Shadowed
+  names, pattern-matching binders and unusual notation can be mis-handled; because the same
+  procedure is applied to both members of every pair, this adds noise, not a directional bias.
+* Edit distance counts every difference equally. `a ≥ b` vs `b ≤ a`, or `(2 : ℝ)` vs `2`, count as
+  differences although they may be semantically equal; the shape checks and the correctness
+  split (D) help separate cosmetic from substantive change. Structure is not correctness.
+* 'Reference drift' compares to the FormalMATH statement, whose own style (e.g. `open Real`,
+  set-builder vs Finset forms) differs from the models'; read B as a paired contrast
+  (rigorous vs non-rigorous against the SAME reference), not as an absolute distance.
+* The manual study has no stored reference statements, so only analysis A is available for it.

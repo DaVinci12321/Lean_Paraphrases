@@ -1,0 +1,390 @@
+COMPILATION CHECK -- do the formalizations compile in Lean 4 + Mathlib?
+==========================================================================
+generated   : 2026-11-29T17:30:19  (took 8.2 min)
+lean        : Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+mathlib rev : 02a839bc624a28155c9f37ede1e7945c955633f4
+
+Definitions
+-----------
+A formalization 'compiles' when `lean` reports no *error* for the file
+    import Mathlib / <model's own open/set_option lines> / <declaration := by sorry>
+(the `sorry` warning is expected). This is the exact text the paper's judges saw.
+  as_written      headline rate: nothing added beyond the model's own header
+  with_std_opens  as_written OR passes after also adding
+                  `open BigOperators Real Nat Topology Rat` (a retry of the failures only)
+Intervals are 95% Wilson score intervals. Pair tests are exact McNemar tests on the
+pairs where exactly one of {rigorous, non-rigorous} compiles.
+
+MANUAL STUDY
+--------------------------------------------------------------------------
+GPT 5.6 Sol
+  rigorous paraphrase      as_written     : 44/50 (88.0%, 95% CI 76.2-94.4)
+                           with_std_opens : 44/50 (88.0%, 95% CI 76.2-94.4)
+  non-rigorous paraphrase  as_written     : 43/50 (86.0%, 95% CI 73.8-93.0)
+                           with_std_opens : 43/50 (86.0%, 95% CI 73.8-93.0)
+  all                      as_written     : 87/100 (87.0%, 95% CI 79.0-92.2)
+                           with_std_opens : 87/100 (87.0%, 95% CI 79.0-92.2)
+  pairs (as_written), n=50: both compile 40, only rigorous 4, only non-rigorous 3, neither 3
+  rigorous-vs-non-rigorous compile-rate difference: McNemar exact p = 1.0000
+
+Claude Opus 5
+  rigorous paraphrase      as_written     : 47/50 (94.0%, 95% CI 83.8-97.9)
+                           with_std_opens : 48/50 (96.0%, 95% CI 86.5-98.9)
+  non-rigorous paraphrase  as_written     : 49/50 (98.0%, 95% CI 89.5-99.6)
+                           with_std_opens : 49/50 (98.0%, 95% CI 89.5-99.6)
+  all                      as_written     : 96/100 (96.0%, 95% CI 90.2-98.4)
+                           with_std_opens : 97/100 (97.0%, 95% CI 91.5-99.0)
+  pairs (as_written), n=50: both compile 46, only rigorous 1, only non-rigorous 3, neither 0
+  rigorous-vs-non-rigorous compile-rate difference: McNemar exact p = 0.6250
+
+ALL MODELS
+  rigorous paraphrase      as_written     : 91/100 (91.0%, 95% CI 83.8-95.2)
+                           with_std_opens : 92/100 (92.0%, 95% CI 85.0-95.9)
+  non-rigorous paraphrase  as_written     : 92/100 (92.0%, 95% CI 85.0-95.9)
+                           with_std_opens : 92/100 (92.0%, 95% CI 85.0-95.9)
+  all                      as_written     : 183/200 (91.5%, 95% CI 86.8-94.6)
+                           with_std_opens : 184/200 (92.0%, 95% CI 87.4-95.0)
+
+Why do manual-study statements fail (as_written)? n_fail = 17
+   outdated_syntax_in            11  (64.7% of failures)
+   typeclass_synthesis            2  (11.8% of failures)
+   function_expected              1  (5.9% of failures)
+   unknown_identifier             1  (5.9% of failures)
+   parse_error                    1  (5.9% of failures)
+   type_mismatch                  1  (5.9% of failures)
+   -> 1 of these 17 compile once the standard opens are added (i.e. only a missing header)
+
+AUTOMATED STUDY
+--------------------------------------------------------------------------
+GPT 5.6 Sol
+  rigorous paraphrase      as_written     : 806/890 (90.6%, 95% CI 88.5-92.3)
+                           with_std_opens : 814/890 (91.5%, 95% CI 89.4-93.1)
+  non-rigorous paraphrase  as_written     : 812/890 (91.2%, 95% CI 89.2-92.9)
+                           with_std_opens : 832/890 (93.5%, 95% CI 91.7-94.9)
+  all                      as_written     : 1618/1780 (90.9%, 95% CI 89.5-92.1)
+                           with_std_opens : 1646/1780 (92.5%, 95% CI 91.2-93.6)
+  pairs (as_written), n=890: both compile 770, only rigorous 36, only non-rigorous 42, neither 42
+  rigorous-vs-non-rigorous compile-rate difference: McNemar exact p = 0.5716
+
+Claude Opus 5
+  rigorous paraphrase      as_written     : 872/890 (98.0%, 95% CI 96.8-98.7)
+                           with_std_opens : 879/890 (98.8%, 95% CI 97.8-99.3)
+  non-rigorous paraphrase  as_written     : 879/890 (98.8%, 95% CI 97.8-99.3)
+                           with_std_opens : 890/890 (100.0%, 95% CI 99.6-100.0)
+  all                      as_written     : 1751/1780 (98.4%, 95% CI 97.7-98.9)
+                           with_std_opens : 1769/1780 (99.4%, 95% CI 98.9-99.7)
+  pairs (as_written), n=890: both compile 866, only rigorous 6, only non-rigorous 13, neither 5
+  rigorous-vs-non-rigorous compile-rate difference: McNemar exact p = 0.1671
+
+ALL MODELS
+  rigorous paraphrase      as_written     : 1678/1780 (94.3%, 95% CI 93.1-95.3)
+                           with_std_opens : 1693/1780 (95.1%, 95% CI 94.0-96.0)
+  non-rigorous paraphrase  as_written     : 1691/1780 (95.0%, 95% CI 93.9-95.9)
+                           with_std_opens : 1722/1780 (96.7%, 95% CI 95.8-97.5)
+  all                      as_written     : 3369/3560 (94.6%, 95% CI 93.8-95.3)
+                           with_std_opens : 3415/3560 (95.9%, 95% CI 95.2-96.5)
+
+Why do automated-study statements fail (as_written)? n_fail = 191
+   outdated_syntax_in            79  (41.4% of failures)
+   unknown_identifier            38  (19.9% of failures)
+   function_expected             20  (10.5% of failures)
+   typeclass_synthesis           19  (9.9% of failures)
+   parse_error                   13  (6.8% of failures)
+   other                         12  (6.3% of failures)
+   type_mismatch                 10  (5.2% of failures)
+   -> 46 of these 191 compile once the standard opens are added (i.e. only a missing header)
+
+COMPILATION x SEMANTIC CORRECTNESS (automated study)
+==========================================================================
+Semantic correctness = the paper's dual-LLM judge verdict (EQUIVALENT / NOT_EQUIVALENT to
+the paraphrase).  'valid' = compiles AND judged EQUIVALENT: the strictest end-to-end
+notion of a correct formalization.
+
+1. 2x2 tables (as_written compilation)
+--------------------------------------------------------------------------
+GPT 5.6 Sol / rigorous (n=890)
+                    judged EQUIVALENT   judged NOT_EQUIVALENT
+   compiles                 795                    11
+   does not compile          80                     4
+GPT 5.6 Sol / non-rigorous (n=890)
+                    judged EQUIVALENT   judged NOT_EQUIVALENT
+   compiles                 794                    18
+   does not compile          73                     5
+GPT 5.6 Sol / all (n=1780)
+                    judged EQUIVALENT   judged NOT_EQUIVALENT
+   compiles                1589                    29
+   does not compile         153                     9
+
+Claude Opus 5 / rigorous (n=890)
+                    judged EQUIVALENT   judged NOT_EQUIVALENT
+   compiles                 853                    19
+   does not compile          18                     0
+Claude Opus 5 / non-rigorous (n=890)
+                    judged EQUIVALENT   judged NOT_EQUIVALENT
+   compiles                 855                    24
+   does not compile          10                     1
+Claude Opus 5 / all (n=1780)
+                    judged EQUIVALENT   judged NOT_EQUIVALENT
+   compiles                1708                    43
+   does not compile          28                     1
+
+both models / rigorous (n=1780)
+                    judged EQUIVALENT   judged NOT_EQUIVALENT
+   compiles                1648                    30
+   does not compile          98                     4
+both models / non-rigorous (n=1780)
+                    judged EQUIVALENT   judged NOT_EQUIVALENT
+   compiles                1649                    42
+   does not compile          83                     6
+both models / all (n=3560)
+                    judged EQUIVALENT   judged NOT_EQUIVALENT
+   compiles                3297                    72
+   does not compile         181                    10
+
+2. Rates (95% Wilson intervals)
+--------------------------------------------------------------------------
+GPT 5.6 Sol / rigorous
+   judged EQUIVALENT (semantically right)        : 875/890 (98.3%, 95% CI 97.2-99.0)
+   compiles                                      : 806/890 (90.6%, 95% CI 88.5-92.3)
+   valid = compiles AND equivalent  (as_written) : 795/890 (89.3%, 95% CI 87.1-91.2)
+   valid, with standard opens                    : 802/890 (90.1%, 95% CI 88.0-91.9)
+   P(compiles | judged equivalent)               : 795/875 (90.9%, 95% CI 88.8-92.6)
+   P(compiles | judged NOT equivalent)           : 11/15 (73.3%, 95% CI 48.0-89.1)
+   P(judged equivalent | compiles)               : 795/806 (98.6%, 95% CI 97.6-99.2)
+GPT 5.6 Sol / non-rigorous
+   judged EQUIVALENT (semantically right)        : 867/890 (97.4%, 95% CI 96.2-98.3)
+   compiles                                      : 812/890 (91.2%, 95% CI 89.2-92.9)
+   valid = compiles AND equivalent  (as_written) : 794/890 (89.2%, 95% CI 87.0-91.1)
+   valid, with standard opens                    : 814/890 (91.5%, 95% CI 89.4-93.1)
+   P(compiles | judged equivalent)               : 794/867 (91.6%, 95% CI 89.5-93.3)
+   P(compiles | judged NOT equivalent)           : 18/23 (78.3%, 95% CI 58.1-90.3)
+   P(judged equivalent | compiles)               : 794/812 (97.8%, 95% CI 96.5-98.6)
+GPT 5.6 Sol / all
+   judged EQUIVALENT (semantically right)        : 1742/1780 (97.9%, 95% CI 97.1-98.4)
+   compiles                                      : 1618/1780 (90.9%, 95% CI 89.5-92.1)
+   valid = compiles AND equivalent  (as_written) : 1589/1780 (89.3%, 95% CI 87.7-90.6)
+   valid, with standard opens                    : 1616/1780 (90.8%, 95% CI 89.4-92.0)
+   P(compiles | judged equivalent)               : 1589/1742 (91.2%, 95% CI 89.8-92.5)
+   P(compiles | judged NOT equivalent)           : 29/38 (76.3%, 95% CI 60.8-87.0)
+   P(judged equivalent | compiles)               : 1589/1618 (98.2%, 95% CI 97.4-98.7)
+Claude Opus 5 / rigorous
+   judged EQUIVALENT (semantically right)        : 871/890 (97.9%, 95% CI 96.7-98.6)
+   compiles                                      : 872/890 (98.0%, 95% CI 96.8-98.7)
+   valid = compiles AND equivalent  (as_written) : 853/890 (95.8%, 95% CI 94.3-97.0)
+   valid, with standard opens                    : 860/890 (96.6%, 95% CI 95.2-97.6)
+   P(compiles | judged equivalent)               : 853/871 (97.9%, 95% CI 96.8-98.7)
+   P(compiles | judged NOT equivalent)           : 19/19 (100.0%, 95% CI 83.2-100.0)
+   P(judged equivalent | compiles)               : 853/872 (97.8%, 95% CI 96.6-98.6)
+Claude Opus 5 / non-rigorous
+   judged EQUIVALENT (semantically right)        : 865/890 (97.2%, 95% CI 95.9-98.1)
+   compiles                                      : 879/890 (98.8%, 95% CI 97.8-99.3)
+   valid = compiles AND equivalent  (as_written) : 855/890 (96.1%, 95% CI 94.6-97.2)
+   valid, with standard opens                    : 865/890 (97.2%, 95% CI 95.9-98.1)
+   P(compiles | judged equivalent)               : 855/865 (98.8%, 95% CI 97.9-99.4)
+   P(compiles | judged NOT equivalent)           : 24/25 (96.0%, 95% CI 80.5-99.3)
+   P(judged equivalent | compiles)               : 855/879 (97.3%, 95% CI 96.0-98.2)
+Claude Opus 5 / all
+   judged EQUIVALENT (semantically right)        : 1736/1780 (97.5%, 95% CI 96.7-98.2)
+   compiles                                      : 1751/1780 (98.4%, 95% CI 97.7-98.9)
+   valid = compiles AND equivalent  (as_written) : 1708/1780 (96.0%, 95% CI 94.9-96.8)
+   valid, with standard opens                    : 1725/1780 (96.9%, 95% CI 96.0-97.6)
+   P(compiles | judged equivalent)               : 1708/1736 (98.4%, 95% CI 97.7-98.9)
+   P(compiles | judged NOT equivalent)           : 43/44 (97.7%, 95% CI 88.2-99.6)
+   P(judged equivalent | compiles)               : 1708/1751 (97.5%, 95% CI 96.7-98.2)
+both models / rigorous
+   judged EQUIVALENT (semantically right)        : 1746/1780 (98.1%, 95% CI 97.3-98.6)
+   compiles                                      : 1678/1780 (94.3%, 95% CI 93.1-95.3)
+   valid = compiles AND equivalent  (as_written) : 1648/1780 (92.6%, 95% CI 91.3-93.7)
+   valid, with standard opens                    : 1662/1780 (93.4%, 95% CI 92.1-94.4)
+   P(compiles | judged equivalent)               : 1648/1746 (94.4%, 95% CI 93.2-95.4)
+   P(compiles | judged NOT equivalent)           : 30/34 (88.2%, 95% CI 73.4-95.3)
+   P(judged equivalent | compiles)               : 1648/1678 (98.2%, 95% CI 97.5-98.7)
+both models / non-rigorous
+   judged EQUIVALENT (semantically right)        : 1732/1780 (97.3%, 95% CI 96.4-98.0)
+   compiles                                      : 1691/1780 (95.0%, 95% CI 93.9-95.9)
+   valid = compiles AND equivalent  (as_written) : 1649/1780 (92.6%, 95% CI 91.3-93.8)
+   valid, with standard opens                    : 1679/1780 (94.3%, 95% CI 93.2-95.3)
+   P(compiles | judged equivalent)               : 1649/1732 (95.2%, 95% CI 94.1-96.1)
+   P(compiles | judged NOT equivalent)           : 42/48 (87.5%, 95% CI 75.3-94.1)
+   P(judged equivalent | compiles)               : 1649/1691 (97.5%, 95% CI 96.7-98.2)
+both models / all
+   judged EQUIVALENT (semantically right)        : 3478/3560 (97.7%, 95% CI 97.2-98.1)
+   compiles                                      : 3369/3560 (94.6%, 95% CI 93.8-95.3)
+   valid = compiles AND equivalent  (as_written) : 3297/3560 (92.6%, 95% CI 91.7-93.4)
+   valid, with standard opens                    : 3341/3560 (93.8%, 95% CI 93.0-94.6)
+   P(compiles | judged equivalent)               : 3297/3478 (94.8%, 95% CI 94.0-95.5)
+   P(compiles | judged NOT equivalent)           : 72/82 (87.8%, 95% CI 79.0-93.2)
+   P(judged equivalent | compiles)               : 3297/3369 (97.9%, 95% CI 97.3-98.3)
+
+3. Do the judges' 'equivalent' verdicts hide non-compiling statements?
+--------------------------------------------------------------------------
+judged EQUIVALENT but does not compile: 181/3478 (5.2%, 95% CI 4.5-6.0)
+   ...and still does not compile with the standard opens: 137/3478 (3.9%, 95% CI 3.3-4.6)
+   error types among these judged-correct failures:
+      outdated_syntax_in            78
+      unknown_identifier            36
+      typeclass_synthesis           18
+      function_expected             16
+      parse_error                   13
+      other                         12
+      type_mismatch                  8
+
+4. End-to-end validity across the two paraphrases of one problem (as_written)
+--------------------------------------------------------------------------
+Per problem and model: is the formalization valid (compiles AND equivalent) for each wording?
+GPT 5.6 Sol: n=890 problems | valid on both 749 | only rigorous 46 | only non-rigorous 45 | neither 50 | McNemar exact p = 1.0000
+Claude Opus 5: n=890 problems | valid on both 834 | only rigorous 19 | only non-rigorous 21 | neither 16 | McNemar exact p = 0.8746
+both models: n=1780 problems | valid on both 1583 | only rigorous 65 | only non-rigorous 66 | neither 66 | McNemar exact p = 1.0000
+
+5. Compile rate by problem difficulty class (judge verdict pattern of the pair)
+--------------------------------------------------------------------------
+   both_equivalent        statements= 3430  compile: 3252/3430 (94.8%, 95% CI 94.0-95.5)
+   verdict_flip           statements=   96  compile: 85/96 (88.5%, 95% CI 80.6-93.5)
+   both_not_equivalent    statements=   34  compile: 32/34 (94.1%, 95% CI 80.9-98.4)
+
+Examples of judged-EQUIVALENT statements that do not compile (first 15):
+  automated/gpt/rigorous/18: [function_expected] Function expected at 𝓝 but this term has type ?m.1 Note: Expected a function because this term is being applied to the argument 1 Hint: The 
+  automated/gpt/rigorous/26: [parse_error] unexpected token 'λ'; expected '_' or identifier
+  automated/gpt/rigorous/28: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/45: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/52: [typeclass_synthesis] failed to synthesize instance of type class DecidablePred fun N => 0 < N ∧ ∃ x, x ^ ⌊x⌋ = ↑N Hint: Type class instance resolution failures c
+  automated/gpt/rigorous/58: [unknown_identifier] Unknown identifier `Function.iterate`
+  automated/gpt/rigorous/75: [function_expected] Function expected at 𝓝 but this term has type ?m.1 Note: Expected a function because this term is being applied to the argument 2 Hint: The 
+  automated/gpt/rigorous/78: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/79: [unknown_identifier] Unknown constant `Real.cbrt`
+  automated/gpt/rigorous/81: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/88: [unknown_identifier] Unknown constant `Set.segment`
+  automated/gpt/rigorous/90: [function_expected] Function expected at Tendsto but this term has type ?m.1 Note: Expected a function because this term is being applied to the argument (fun x
+  automated/gpt/rigorous/93: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/116: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/125: [other] expected token
+
+COMPILATION x HUMAN JUDGEMENT (manual study)
+==========================================================================
+Human judgement = the author's own label (correct / incorrect) made BEFORE compilation was
+checked.  'valid' = compiles AND judged correct by the human.
+
+GPT 5.6 Sol / rigorous (n=50)
+   human-correct                      : 48/50 (96.0%, 95% CI 86.5-98.9)
+   compiles (as_written)              : 44/50 (88.0%, 95% CI 76.2-94.4)
+   valid = compiles AND human-correct : 42/50 (84.0%, 95% CI 71.5-91.7)
+   valid, with standard opens         : 42/50 (84.0%, 95% CI 71.5-91.7)
+                    human correct   human incorrect
+   compiles                  42                 2
+   does not compile           6                 0
+GPT 5.6 Sol / non-rigorous (n=50)
+   human-correct                      : 47/50 (94.0%, 95% CI 83.8-97.9)
+   compiles (as_written)              : 43/50 (86.0%, 95% CI 73.8-93.0)
+   valid = compiles AND human-correct : 40/50 (80.0%, 95% CI 67.0-88.8)
+   valid, with standard opens         : 40/50 (80.0%, 95% CI 67.0-88.8)
+                    human correct   human incorrect
+   compiles                  40                 3
+   does not compile           7                 0
+GPT 5.6 Sol / all (n=100)
+   human-correct                      : 95/100 (95.0%, 95% CI 88.8-97.8)
+   compiles (as_written)              : 87/100 (87.0%, 95% CI 79.0-92.2)
+   valid = compiles AND human-correct : 82/100 (82.0%, 95% CI 73.3-88.3)
+   valid, with standard opens         : 82/100 (82.0%, 95% CI 73.3-88.3)
+                    human correct   human incorrect
+   compiles                  82                 5
+   does not compile          13                 0
+
+Claude Opus 5 / rigorous (n=50)
+   human-correct                      : 47/50 (94.0%, 95% CI 83.8-97.9)
+   compiles (as_written)              : 47/50 (94.0%, 95% CI 83.8-97.9)
+   valid = compiles AND human-correct : 44/50 (88.0%, 95% CI 76.2-94.4)
+   valid, with standard opens         : 45/50 (90.0%, 95% CI 78.6-95.7)
+                    human correct   human incorrect
+   compiles                  44                 3
+   does not compile           3                 0
+Claude Opus 5 / non-rigorous (n=50)
+   human-correct                      : 46/50 (92.0%, 95% CI 81.2-96.8)
+   compiles (as_written)              : 49/50 (98.0%, 95% CI 89.5-99.6)
+   valid = compiles AND human-correct : 45/50 (90.0%, 95% CI 78.6-95.7)
+   valid, with standard opens         : 45/50 (90.0%, 95% CI 78.6-95.7)
+                    human correct   human incorrect
+   compiles                  45                 4
+   does not compile           1                 0
+Claude Opus 5 / all (n=100)
+   human-correct                      : 93/100 (93.0%, 95% CI 86.3-96.6)
+   compiles (as_written)              : 96/100 (96.0%, 95% CI 90.2-98.4)
+   valid = compiles AND human-correct : 89/100 (89.0%, 95% CI 81.4-93.7)
+   valid, with standard opens         : 90/100 (90.0%, 95% CI 82.6-94.5)
+                    human correct   human incorrect
+   compiles                  89                 7
+   does not compile           4                 0
+
+both models / rigorous (n=100)
+   human-correct                      : 95/100 (95.0%, 95% CI 88.8-97.8)
+   compiles (as_written)              : 91/100 (91.0%, 95% CI 83.8-95.2)
+   valid = compiles AND human-correct : 86/100 (86.0%, 95% CI 77.9-91.5)
+   valid, with standard opens         : 87/100 (87.0%, 95% CI 79.0-92.2)
+                    human correct   human incorrect
+   compiles                  86                 5
+   does not compile           9                 0
+both models / non-rigorous (n=100)
+   human-correct                      : 93/100 (93.0%, 95% CI 86.3-96.6)
+   compiles (as_written)              : 92/100 (92.0%, 95% CI 85.0-95.9)
+   valid = compiles AND human-correct : 85/100 (85.0%, 95% CI 76.7-90.7)
+   valid, with standard opens         : 85/100 (85.0%, 95% CI 76.7-90.7)
+                    human correct   human incorrect
+   compiles                  85                 7
+   does not compile           8                 0
+both models / all (n=200)
+   human-correct                      : 188/200 (94.0%, 95% CI 89.8-96.5)
+   compiles (as_written)              : 183/200 (91.5%, 95% CI 86.8-94.6)
+   valid = compiles AND human-correct : 171/200 (85.5%, 95% CI 80.0-89.7)
+   valid, with standard opens         : 172/200 (86.0%, 95% CI 80.5-90.1)
+                    human correct   human incorrect
+   compiles                 171                12
+   does not compile          17                 0
+
+human-correct but does not compile: 17/188 (9.0%, 95% CI 5.7-14.0)
+      outdated_syntax_in            11
+      typeclass_synthesis            2
+      function_expected              1
+      unknown_identifier             1
+      parse_error                    1
+      type_mismatch                  1
+  manual/gpt/rigorous/3: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/rigorous/4: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/rigorous/15: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/rigorous/20: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/rigorous/22: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/rigorous/36: [function_expected] Function expected at IsGeometricNumber but this term has type ?m.1 Note: Expected a function because this term is being applied to the argum
+  manual/gpt/nonrigorous/3: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/nonrigorous/15: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/nonrigorous/20: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/nonrigorous/21: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/nonrigorous/25: [unknown_identifier] Unknown constant `Complex.conj`
+  manual/gpt/nonrigorous/32: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/gpt/nonrigorous/33: [typeclass_synthesis] failed to synthesize instance of type class DecidablePred fun n => 0 < n ∧ 24 ∣ n ∧ ∃ k, n = k ^ 2 Hint: Type class instance resolution fail
+  manual/claude/rigorous/11: [parse_error] unexpected token '!'; expected ')', ',' or ':'
+  manual/claude/rigorous/15: [outdated_syntax_in] unexpected token 'in'; expected ','
+  manual/claude/rigorous/20: [typeclass_synthesis] failed to synthesize instance of type class DecidablePred fun N => ∃ a b, 1 ≤ a ∧ a ≤ 9 ∧ b ≤ 9 ∧ N = 10 * a + b ∧ a ∣ N ∧ b ∣ N Hint: Type 
+  manual/claude/nonrigorous/31: [type_mismatch] Application type mismatch: The argument i has type ℝ but is expected to have type ℕ in the application x i
+
+Examples of compile failures (first 15 as_written failures across all groups):
+  automated/gpt/rigorous/18: [function_expected] Function expected at 𝓝 but this term has type ?m.1 Note: Expected a function because this term is being applied to the argument 1 Hint: The 
+  automated/gpt/rigorous/26: [parse_error] unexpected token 'λ'; expected '_' or identifier
+  automated/gpt/rigorous/28: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/45: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/52: [typeclass_synthesis] failed to synthesize instance of type class DecidablePred fun N => 0 < N ∧ ∃ x, x ^ ⌊x⌋ = ↑N Hint: Type class instance resolution failures c
+  automated/gpt/rigorous/58: [unknown_identifier] Unknown identifier `Function.iterate`
+  automated/gpt/rigorous/75: [function_expected] Function expected at 𝓝 but this term has type ?m.1 Note: Expected a function because this term is being applied to the argument 2 Hint: The 
+  automated/gpt/rigorous/78: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/79: [unknown_identifier] Unknown constant `Real.cbrt`
+  automated/gpt/rigorous/81: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/88: [unknown_identifier] Unknown constant `Set.segment`
+  automated/gpt/rigorous/90: [function_expected] Function expected at Tendsto but this term has type ?m.1 Note: Expected a function because this term is being applied to the argument (fun x
+  automated/gpt/rigorous/93: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/116: [outdated_syntax_in] unexpected token 'in'; expected ','
+  automated/gpt/rigorous/125: [other] expected token
+
+Caveats
+-------
+* Compilation checks that a statement is well-formed Lean, NOT that it means the same as
+  the problem; the judge verdicts (and the structure analysis) cover that side.
+* Results depend on the Mathlib revision recorded above. Statements written against an
+  older/newer Mathlib may fail on renamed lemmas; error_class 'unknown_identifier' flags this.
+* A tiny number of timeouts are counted as failures (status 'timeout').

@@ -1,0 +1,261 @@
+DO THE LLM JUDGES JUDGE LIKE THE HUMAN AUTHOR?  (manual study, 50 problems x 2 wordings x 2 models)
+================================================================================================
+generated : 2026-11-29T19:41:36
+judges    : claude-opus-5 and gpt-5.6-sol, production prompt and decision rule, threshold 0.80
+            NOTE: the Claude judge's verdicts were produced inside Claude Code (claude_code_subagent), not through the Anthropic API.
+reference statements shown to the judges: 200 of 200 outputs
+compared  : 200 outputs that have both a human label and judge verdicts
+
+Sanity check: the human labels versus the numbers reported in the paper
+------------------------------------------------------------------------------------------------
+  GPT 5.6 Sol   rigorous     human-correct 48/50   (paper: 48/50)
+  GPT 5.6 Sol   nonrigorous  human-correct 47/50   (paper: 47/50)
+  Claude Opus 5 rigorous     human-correct 47/50   (paper: 47/50)
+  Claude Opus 5 nonrigorous  human-correct 46/50   (paper: 46/50)
+
+1. AGREEMENT WITH THE HUMAN LABELS
+================================================================================================
+Each rater is compared with the author's labels. 'Correct' = the formalization states the same
+mathematics as the paraphrase. The two LLM judges are scored individually and as the production
+rule that combines them (judges must agree; at least one must reach the confidence threshold;
+otherwise the output is UNDECIDED and would have needed a human, or been pruned).
+
+CLAUDE OPUS 5 as judge   (n decided = 200)
+  agreement with human          : 193/200 (96.5%, 95% CI 93.0-98.3)
+  Cohen's kappa                 : 0.756  (95% bootstrap CI 0.552 to 0.911)
+  confusion (rows = human, cols = judge):
+                     judge: correct   judge: incorrect
+    human correct              181                 7
+    human incorrect              0                12
+  error detection (positive = output is incorrect):
+    sensitivity (human-incorrect caught) : 12/12 (100.0%, 95% CI 75.7-100.0)
+    specificity (human-correct passed)   : 181/188 (96.3%, 95% CI 92.5-98.2)
+    precision (judge-flagged truly wrong): 12/19 (63.2%, 95% CI 41.0-80.9)
+
+GPT 5.6 SOL as judge   (n decided = 200)
+  agreement with human          : 185/200 (92.5%, 95% CI 88.0-95.4)
+  Cohen's kappa                 : 0.581  (95% bootstrap CI 0.370 to 0.757)
+  confusion (rows = human, cols = judge):
+                     judge: correct   judge: incorrect
+    human correct              173                15
+    human incorrect              0                12
+  error detection (positive = output is incorrect):
+    sensitivity (human-incorrect caught) : 12/12 (100.0%, 95% CI 75.7-100.0)
+    specificity (human-correct passed)   : 173/188 (92.0%, 95% CI 87.3-95.1)
+    precision (judge-flagged truly wrong): 12/27 (44.4%, 95% CI 27.6-62.7)
+
+COMBINED production rule   (n decided = 190, undecided = 10)
+  agreement with human          : 184/190 (96.8%, 95% CI 93.3-98.5)
+  Cohen's kappa                 : 0.784  (95% bootstrap CI 0.581 to 0.932)
+  confusion (rows = human, cols = judge):
+                     judge: correct   judge: incorrect
+    human correct              172                 6
+    human incorrect              0                12
+  error detection (positive = output is incorrect):
+    sensitivity (human-incorrect caught) : 12/12 (100.0%, 95% CI 75.7-100.0)
+    specificity (human-correct passed)   : 172/178 (96.6%, 95% CI 92.8-98.4)
+    precision (judge-flagged truly wrong): 12/18 (66.7%, 95% CI 43.7-83.7)
+
+Undecided outputs under the production rule: 10. How the combined rule fares if they are
+counted instead of dropped:
+COMBINED, undecided counted as 'incorrect' (sent to a human)   (n decided = 200)
+  agreement with human          : 184/200 (92.0%, 95% CI 87.4-95.0)
+  Cohen's kappa                 : 0.563  (95% bootstrap CI 0.359 to 0.737)
+  confusion (rows = human, cols = judge):
+                     judge: correct   judge: incorrect
+    human correct              172                16
+    human incorrect              0                12
+  error detection (positive = output is incorrect):
+    sensitivity (human-incorrect caught) : 12/12 (100.0%, 95% CI 75.7-100.0)
+    specificity (human-correct passed)   : 172/188 (91.5%, 95% CI 86.6-94.7)
+    precision (judge-flagged truly wrong): 12/28 (42.9%, 95% CI 26.5-60.9)
+
+COMBINED, undecided counted as 'correct'   (n decided = 200)
+  agreement with human          : 194/200 (97.0%, 95% CI 93.6-98.6)
+  Cohen's kappa                 : 0.784  (95% bootstrap CI 0.582 to 0.932)
+  confusion (rows = human, cols = judge):
+                     judge: correct   judge: incorrect
+    human correct              182                 6
+    human incorrect              0                12
+  error detection (positive = output is incorrect):
+    sensitivity (human-incorrect caught) : 12/12 (100.0%, 95% CI 75.7-100.0)
+    specificity (human-correct passed)   : 182/188 (96.8%, 95% CI 93.2-98.5)
+    precision (judge-flagged truly wrong): 12/18 (66.7%, 95% CI 43.7-83.7)
+
+2. AGREEMENT BY MODEL AND WORDING (combined rule; decided outputs only)
+================================================================================================
+  GPT 5.6 Sol   rigorous     agreement 47/48 (97.9%, 95% CI 89.1-99.6)
+  GPT 5.6 Sol   nonrigorous  agreement 46/47 (97.9%, 95% CI 88.9-99.6)
+  GPT 5.6 Sol   both         agreement 93/95 (97.9%, 95% CI 92.6-99.4)
+  Claude Opus 5 rigorous     agreement 45/48 (93.8%, 95% CI 83.2-97.9)
+  Claude Opus 5 nonrigorous  agreement 46/47 (97.9%, 95% CI 88.9-99.6)
+  Claude Opus 5 both         agreement 91/95 (95.8%, 95% CI 89.7-98.4)
+
+3. DO THE JUDGES KNOW WHEN THEY ARE WRONG?  (confidence vs agreement with the human)
+================================================================================================
+  Claude judge  mean confidence when it agrees with the human: 0.926 (n=193); when it disagrees: 0.779 (n=7); Brier score 0.030 (0 = perfect)
+  GPT judge     mean confidence when it agrees with the human: 0.993 (n=185); when it disagrees: 0.981 (n=15); Brier score 0.072 (0 = perfect)
+
+4. WORDING-INDUCED FLIPS: human vs judge (same model, same problem, correct on one wording only)
+================================================================================================
+  pairs compared (both wordings decided): 91
+  flip according to both human and judges: 2;  human only: 0;  judges only: 4;  neither: 85
+  McNemar exact p (judges flag flips the human does not, or vice versa) = 0.1250
+    Claude Opus 5 problem 16: human flip=False, judge flip=True
+    Claude Opus 5 problem 27: human flip=False, judge flip=True
+    Claude Opus 5 problem 41: human flip=True, judge flip=True
+    GPT 5.6 Sol problem 14: human flip=False, judge flip=True
+    GPT 5.6 Sol problem 18: human flip=True, judge flip=True
+    GPT 5.6 Sol problem 36: human flip=False, judge flip=True
+
+5. EVERY DISAGREEMENT BETWEEN THE HUMAN AND AT LEAST ONE JUDGE (for you to adjudicate)
+================================================================================================
+For each: who is right?  Entries where the human said 'incorrect' and the judges said 'correct'
+are potential judge misses; the reverse are potential judge false alarms OR human slips.
+
+[gpt/rigorous/12]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=no 0.99, claude_opus_5=yes 0.75))
+  paraphrase: Prove that if $P\equiv 3\pmod{4}$ and $P\mid x^2 + y^2 $, then $P\mid x$ and $P\mid y$.
+  output    : theorem prime_dvd_sum_of_squares (P x y : ℕ) (hP : Nat.Prime P) (hmod : P % 4 = 3) (hdiv : P ∣ x ^ 2 + y ^ 2) : P ∣ x ∧ P ∣ y := by sorry
+  Claude judge: equivalent (conf 0.75)
+  GPT judge: NOT equivalent (conf 0.99) -- The candidate uses natural numbers ℕ for P, x, and y, while the intended problem uses integers ℤ.
+
+[gpt/rigorous/36]  human: CORRECT   combined judge: NOT_EQUIVALENT   (gpt_5_6_sol=no 0.99, claude_opus_5=no 0.95)
+  paraphrase: Suppose a three digit number $N=100a+10b+c$ is geometric if $a\neq b\neq c$ and $a, b, c$ form a geometric sequence. Find the difference between the largest and smallest geometric numbers. Prove that the answer is $840$.
+  output    : theorem geometric_numbers_difference : IsGeometricNumber 124 ∧ IsGeometricNumber 964 ∧ (∀ N : ℕ, IsGeometricNumber N → 124 ≤ N ∧ N ≤ 964) ∧ 964 - 124 = 840 := by sorry
+  Claude judge: NOT equivalent (conf 0.95) -- IsGeometricNumber is undefined, so the statement is ill-formed and never encodes the definition of a geometric three-digit number
+  GPT judge: NOT equivalent (conf 0.99) -- The predicate `IsGeometricNumber` is undefined, so the candidate is not a well-formed Lean 4 statement and does not provide an encoding of what constitutes a ge
+
+[gpt/rigorous/38]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=no 0.96, claude_opus_5=yes 0.95))
+  paraphrase: Suppose that $a+b=26, a+b+c+d=41$, and $a+b+c+d+e+f=57$ for integers $a, b, c, d, e, f$. What is the minimum number of even integers among the 6 integers? Prove that the answer is 1.
+  output    : theorem minimum_even_integers_is_one : (∀ a b c d e f : ℤ, a + b = 26 → a + b + c + d = 41 → a + b + c + d + e + f = 57 → 1 ≤ ([a, b, c, d, e, f].filter (fun x : ℤ => Even x)).length) ∧ (∃ a b c d e f : ℤ, a + b = 26 ∧ a + b + c + d = 41 ∧ a + b + c + d + e + f = 57 ∧ ([a, b, c, d, e, f].filter (fun x : ℤ => Even x)).length = 1) := by sorry
+  Claude judge: equivalent (conf 0.95)
+  GPT judge: NOT equivalent (conf 0.96) -- The expression `[a, b, c, d, e, f].filter (fun x : ℤ => Even x)` supplies a proposition-valued predicate to `List.filter`, which expects a Boolean-valued predic
+
+[gpt/nonrigorous/2]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=yes 0.99, claude_opus_5=no 0.60))
+  paraphrase: Find all real functions such that $ f\left(x+f\left(x+y\right)\right)=f\left(f\left(x\right)\right)+f\left(y+1\right) $ for all real values of $x$ and $y$. Show that the only answer is the constant zero function.
+  output    : theorem functional_equation_only_zero (f : ℝ → ℝ) (h : ∀ x y : ℝ, f (x + f (x + y)) = f (f x) + f (y + 1)) : f = fun _ : ℝ => 0 := by sorry
+  Claude judge: NOT equivalent (conf 0.60) -- Only the 'solution implies f = 0' direction is stated; it omits that the zero function satisfies the equation (the reference uses an iff).
+  GPT judge: equivalent (conf 0.99)
+
+[gpt/nonrigorous/3]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=no 0.99, claude_opus_5=yes 0.75))
+  paraphrase: Prove that for integer m at least 5, the sum of the factorials of the first m natural numbers is not equal to the product of the factorials of the first m odd natural numbers.
+  output    : theorem factorial_sum_ne_odd_factorial_product (m : ℕ) (hm : 5 ≤ m) : (∑ k in Finset.Icc 1 m, k.factorial) ≠ ∏ k in Finset.range m, (2 * k + 1).factorial := by sorry
+  Claude judge: equivalent (conf 0.75)
+  GPT judge: NOT equivalent (conf 0.99) -- The candidate sums factorials from 1 through m, whereas the intended sum is over the first m natural numbers 0 through m-1.
+
+[gpt/nonrigorous/14]  human: CORRECT   combined judge: NOT_EQUIVALENT   (gpt_5_6_sol=no 0.99, claude_opus_5=no 0.70)
+  paraphrase: Given that the sine value of an angle is $\frac{3}{5}$, find the sine value of twice that angle. Show that it is $\frac{24}{25}$.
+  output    : theorem sine_double_angle (θ : ℝ) (hθ : θ ∈ Set.Ioo 0 (Real.pi / 2)) (hsin : Real.sin θ = 3 / 5) : Real.sin (2 * θ) = 24 / 25 := by sorry
+  Claude judge: NOT equivalent (conf 0.70) -- Adds the unstated hypothesis θ ∈ (0, π/2).
+  GPT judge: NOT equivalent (conf 0.99) -- The candidate adds the unstated hypothesis that θ lies in the open interval (0, π/2).
+
+[gpt/nonrigorous/24]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=no 0.96, claude_opus_5=yes 0.90))
+  paraphrase: Cindy was asked by her teacher to subtract 3 from a certain number and then divide the result by 9. Instead, she subtracted 9 and then divided the result by 3, giving an answer of 43. What would her answer have been had she worked the problem correctly? Prove that the answer is 15.
+  output    : theorem cindys_correct_answer (x : ℚ) (h : (x - 9) / 3 = 43) : (x - 3) / 9 = 15 := by sorry
+  Claude judge: equivalent (conf 0.90)
+  GPT judge: NOT equivalent (conf 0.96) -- The candidate takes the number to be rational (`x : ℚ`) rather than integer-valued as intended by the reference (`n : Int`), changing both the domain and divisi
+
+[claude/rigorous/14]  human: CORRECT   combined judge: NOT_EQUIVALENT   (gpt_5_6_sol=no 0.99, claude_opus_5=no 0.80)
+  paraphrase: Find the value of $\sin(2\theta)$ given $\sin(\theta)=\frac{3}{5}$. Show that it is $\frac{24}{25}$.
+  output    : theorem sin_two_theta (θ : ℝ) (h : Real.sin θ = 3/5) (h2 : Real.cos θ = 4/5) : Real.sin (2 * θ) = 24/25 := by sorry
+  Claude judge: NOT equivalent (conf 0.80) -- Adds an invented hypothesis cos θ = 4/5 that the problem does not state.
+  GPT judge: NOT equivalent (conf 0.99) -- The candidate adds the unstated hypothesis Real.cos θ = 4/5.
+
+[claude/rigorous/16]  human: CORRECT   combined judge: NOT_EQUIVALENT   (gpt_5_6_sol=no 0.99, claude_opus_5=no 0.90)
+  paraphrase: If $t\in\mathbb Z$ then $t^3\equiv0,\pm1(mod9).$
+  output    : theorem cube_mod_nine (t : ℤ) : t ^ 3 % 9 = 0 ∨ t ^ 3 % 9 = 1 ∨ t ^ 3 % 9 = -1 := by sorry
+  Claude judge: NOT equivalent (conf 0.90) -- t^3 % 9 = -1 is unsatisfiable for Int.emod, so the -1 congruence case (residue 8) is lost; the statement effectively claims t^3 mod 9 is in {0,1}.
+  GPT judge: NOT equivalent (conf 0.99) -- The candidate replaces congruence to `-1` modulo 9 with remainder equality to `-1`; it should use modular congruence or remainder `8` for that case.
+
+[claude/rigorous/24]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=no 0.96, claude_opus_5=yes 0.90))
+  paraphrase: If for a certain number $\frac{x-9}{3}=43$, then what is $\frac{x-3}{9}$? Prove that the answer is 15.
+  output    : theorem x_value (x : ℝ) (h : (x - 9) / 3 = 43) : (x - 3) / 9 = 15 := by sorry
+  Claude judge: equivalent (conf 0.90)
+  GPT judge: NOT equivalent (conf 0.96) -- The candidate uses a real variable and real division instead of the intended integer variable and integer division.
+
+[claude/rigorous/27]  human: CORRECT   combined judge: NOT_EQUIVALENT   (gpt_5_6_sol=no 0.99, claude_opus_5=no 0.70)
+  paraphrase: For how many positive integers m does there exist at least one positive integer n such that $m \\cdot n \\le m + n$? Prove that there are infinitely many.
+  output    : theorem exists_n_le (m : ℕ) (hm : 0 < m) : ∃ n : ℕ, 0 < n ∧ m * n ≤ m + n := by sorry
+  Claude judge: NOT equivalent (conf 0.70) -- Conclusion changed: candidate asserts every positive m has a suitable n, rather than that the set of such m is infinite (the stated answer).
+  GPT judge: NOT equivalent (conf 0.99) -- The problem concludes that infinitely many positive integers `m` satisfy the property, whereas the candidate asserts that every positive natural number `m` sati; The candidate omits an explicit infinitude conclusion and formalizes only a stronger auxiliary result from which infinitude could be derived.
+
+[claude/rigorous/38]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=no 0.99, claude_opus_5=yes 0.80))
+  paraphrase: Suppose that $a+b=26, a+b+c+d=41$, and $a+b+c+d+e+f=57$ for integers $a, b, c, d, e, f$. What is the minimum number of even integers among the 6 integers? Prove that the answer is 1.
+  output    : theorem min_even_count (a b c d e f : ℤ) (h1 : a + b = 26) (h2 : a + b + c + d = 41) (h3 : a + b + c + d + e + f = 57) : IsLeast {n : ℕ | ∃ a b c d e f : ℤ, a + b = 26 ∧ a + b + c + d = 41 ∧ a + b + c + d + e + f = 57 ∧ n = (([a, b, c, d, e, f].filter (fun x => Even x)).length)} 1 := by sorry
+  Claude judge: equivalent (conf 0.80)
+  GPT judge: NOT equivalent (conf 0.99) -- The candidate adds outer integer parameters and three hypotheses that are absent from the global minimum statement; these parameters are shadowed and unused in ; `[a, b, c, d, e, f].filter (fun x => Even x)` supplies the proposition `Even x` where `List.filter` expects a Boolean predicate, so the statement is not well-fo
+
+[claude/nonrigorous/3]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=no 0.99, claude_opus_5=yes 0.78))
+  paraphrase: Prove that for integer m at least 5, the sum of the factorials of the first m natural numbers is not equal to the product of the factorials of the first m odd natural numbers.
+  output    : theorem sum_factorials_ne_prod_odd_factorials (m : ℕ) (hm : 5 ≤ m) : (∑ i ∈ Finset.range m, Nat.factorial (i + 1)) ≠ ∏ i ∈ Finset.range m, Nat.factorial (2 * i + 1) := by sorry
+  Claude judge: equivalent (conf 0.78)
+  GPT judge: NOT equivalent (conf 0.99) -- The candidate sums `1!` through `m!` instead of `0!` through `(m-1)!`, shifting the set of natural numbers whose factorials are summed.
+
+[claude/nonrigorous/14]  human: CORRECT   combined judge: NOT_EQUIVALENT   (gpt_5_6_sol=no 0.99, claude_opus_5=no 0.80)
+  paraphrase: Given that the sine value of an angle is $\frac{3}{5}$, find the sine value of twice that angle. Show that it is $\frac{24}{25}$.
+  output    : theorem sin_double_angle (θ : ℝ) (h : Real.sin θ = 3/5) (hcos : Real.cos θ = 4/5) : Real.sin (2 * θ) = 24/25 := by sorry
+  Claude judge: NOT equivalent (conf 0.80) -- Adds the unstated hypothesis cos θ = 4/5
+  GPT judge: NOT equivalent (conf 0.99) -- The candidate adds the unstated hypothesis `hcos : Real.cos θ = 4/5`.
+
+[claude/nonrigorous/24]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=no 0.94, claude_opus_5=yes 0.85))
+  paraphrase: Cindy was asked by her teacher to subtract 3 from a certain number and then divide the result by 9. Instead, she subtracted 9 and then divided the result by 3, giving an answer of 43. What would her answer have been had she worked the problem correctly? Prove that the answer is 15.
+  output    : theorem cindy_number (x : ℚ) (h : (x - 9) / 3 = 43) : (x - 3) / 9 = 15 := by sorry
+  Claude judge: equivalent (conf 0.85)
+  GPT judge: NOT equivalent (conf 0.94) -- The candidate uses `x : ℚ` and rational division rather than an integer variable and integer division, changing the domain and the set of values satisfying the 
+
+[claude/nonrigorous/31]  human: CORRECT   combined judge: UNDECIDED   (judges disagreed (gpt_5_6_sol=no 0.99, claude_opus_5=yes 0.94))
+  paraphrase: Suppose that 4^{x_1}=5, 5^{x_2}=6, 6^{x_3}=7, ..., 127^{x_{124}}=128. What is x_1x_2...x_{124}? Prove that the answer is $\frac{7}{2}$.
+  output    : theorem prod_logs (x : ℕ → ℝ) (hx : ∀ i ∈ Finset.Icc 1 124, ((i : ℝ) + 3) ^ (x i) = (i : ℝ) + 4) : ∏ i ∈ Finset.Icc 1 124, x i = 7 / 2 := by sorry
+  Claude judge: equivalent (conf 0.94)
+  GPT judge: NOT equivalent (conf 0.99) -- The candidate uses ordinary power notation `^` with a real exponent `x i`; this is not a well-formed encoding of real exponentiation in Lean. It should use `Rea
+
+6. PARAPHRASE SIDE (already computed by the pipeline's --calibrate run; no new calls)
+================================================================================================
+The same judges were asked to verify your 50 hand-written paraphrase pairs.
+You wrote and checked those pairs, so each claim should come out true.
+  claude_opus_5 rigorous paraphrase equivalent to the original          50/50 (100.0%, 95% CI 92.9-100.0)
+  claude_opus_5 non-rigorous paraphrase equivalent to the original      48/50 (96.0%, 95% CI 86.5-98.9)
+  claude_opus_5 the two paraphrases equivalent to each other            48/50 (96.0%, 95% CI 86.5-98.9)
+  claude_opus_5 genuine rigorous / non-rigorous contrast                46/50 (92.0%, 95% CI 81.2-96.8)
+  gpt_5_6_sol   rigorous paraphrase equivalent to the original          50/50 (100.0%, 95% CI 92.9-100.0)
+  gpt_5_6_sol   non-rigorous paraphrase equivalent to the original      41/50 (82.0%, 95% CI 69.2-90.2)
+  gpt_5_6_sol   the two paraphrases equivalent to each other            41/50 (82.0%, 95% CI 69.2-90.2)
+  gpt_5_6_sol   genuine rigorous / non-rigorous contrast                46/50 (92.0%, 95% CI 81.2-96.8)
+  pairs with at least one judge objection: 18 of 50
+    #2: Find all real functions such that $ f\left(x+f\left(x+y\right)\right)=f\left(f\left(x\righ
+       - [gpt_5_6_sol] rigor_contrast_ok judged FALSE (confidence 0.99)
+       - [claude_opus_5] rigor_contrast_ok judged FALSE (confidence 0.15)
+    #3: Prove that for integer m at least 5, the sum of the factorials of the first m natural numb
+       - [gpt_5_6_sol] nonrigorous_equivalent judged FALSE (confidence 0.08)
+       - [gpt_5_6_sol] paraphrases_mutually_equivalent judged FALSE (confidence 0.08)
+    #4: Prove that if n is a natural number greater than 1 then $ n((n+1)^{\frac{1}{n}}-1)$ is les
+       - [claude_opus_5] rigor_contrast_ok true but confidence 0.75 < 0.85
+    #10: Let $p$ be an odd prime. Show that $p$ has a remainder of 1 when divided by 4 if and only 
+       - [gpt_5_6_sol] nonrigorous_equivalent judged FALSE (confidence 0.01)
+       - [gpt_5_6_sol] paraphrases_mutually_equivalent judged FALSE (confidence 0.01)
+    #11: Prove that for any prime, the factorial of the number one less than that prime has a remai
+       - [gpt_5_6_sol] nonrigorous_equivalent judged FALSE (confidence 0.01)
+       - [gpt_5_6_sol] paraphrases_mutually_equivalent judged FALSE (confidence 0.01)
+    #12: Show that if $P$ is a prime that has a remainder of 3 when divided by 4, and $P$ divides t
+       - [gpt_5_6_sol] nonrigorous_equivalent judged FALSE (confidence 0.01)
+       - [gpt_5_6_sol] paraphrases_mutually_equivalent judged FALSE (confidence 0.01)
+    #15: Prove that: $ \binom{n}{0} + \binom{n}{1} + \binom{n}{2} + \binom{n}{3} + \ldots + \binom{
+       - [claude_opus_5] rigor_contrast_ok judged FALSE (confidence 0.03)
+       - [claude_opus_5] discrepancy: Paraphrase B is entirely symbolic (a termwise expansion of the same formula, with no worded description of the sum or the
+    #16: Prove that for any integer $t$, $t^3$ has a remainder of either 0, 1, or -1 when divided b
+       - [gpt_5_6_sol] nonrigorous_equivalent judged FALSE (confidence 0.01)
+       - [gpt_5_6_sol] paraphrases_mutually_equivalent judged FALSE (confidence 0.01)
+    #17: How many lattice points lie on the hyperbola $$x^2 - y^2 = 2000^2$$? Show that the answer 
+       - [claude_opus_5] rigor_contrast_ok true but confidence 0.60 < 0.85
+    #18: Given a function f for which two lines of symmetry are $x=23$ and $x=199$, what is the len
+       - [gpt_5_6_sol] nonrigorous_equivalent judged FALSE (confidence 0.01)
+       - [gpt_5_6_sol] paraphrases_mutually_equivalent judged FALSE (confidence 0.01)
+
+Caveats
+------------------------------------------------------------------------------------------------
+* Only ~12 of the 200 outputs are human-incorrect (95/100 and 93/100 correct), so sensitivity,
+  precision and kappa have wide intervals; read the CIs, and the individual cases in section 5.
+* The human author is a single rater with no second annotator, so 'agreement with the human' is
+  agreement with one person's judgement, not with ground truth. Disagreements may be human slips.
+* If no reference statement was shown, the judges worked from the problem text alone, unlike in the
+  production run.

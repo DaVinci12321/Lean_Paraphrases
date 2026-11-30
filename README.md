@@ -2,7 +2,7 @@
 
 Code and data for **"Lean Paraphrases: Analyzing the Effect of Wording on Autoformalization Output"** — a study of how paraphrasing a natural-language math problem (holding its meaning fixed, varying only how rigorous/symbolic vs. wordy the phrasing is) changes what a Lean 4 autoformalization model produces.
 
-This repository contains two studies:
+This repository contains two studies and a validation suite:
 
 | | `Manual/` | `Extension/` |
 |---|---|---|
@@ -11,6 +11,8 @@ This repository contains two studies:
 | Source problems | Lean Workbook, Constructive Bench (Enumerate-Conjecture-Prove), Prover Bench (DeepSeek-Prover) | FormalMATH |
 | Correctness checking | Manual (by hand) | Automated, dual-LLM judge |
 | Models formalizing | GPT 5.6 Sol, Claude Opus 5 | GPT 5.6 Sol, Claude Opus 5 |
+
+`Validation/` adds the checks that go beyond the two studies' own numbers: it compiles every formalization in Lean 4 + Mathlib and matches that to semantic correctness, measures how much wording changes the *structure* of the output, characterizes the 110 problems pruned for judge disagreement, and compares the two LLM judges with the author's own labels on the manual study.
 
 `Extension/` automates and scales up exactly what `Manual/` did by hand, using the 50 manual pairs as few-shot exemplars and replacing manual correctness-checking with a calibrated, threshold-gated dual-LLM judge. See the paper for the full experimental design, methodology, and results.
 
@@ -23,6 +25,10 @@ Manual/
   nonrigorousparaphrases.txt        the 50 non-rigorous paraphrases alone
   leanparaphrasescode_gpt.py        runs the 100 problems through GPT 5.6 Sol
   leanparaphrasescode_anthropic.py  runs the 100 problems through Claude Opus 5
+  gpt_output.txt, claude_output.txt the 100 formalizations per model that were labelled by hand
+  human_labels.csv                  the author's label for each of the 200 outputs (correct / incorrect)
+  reference_formal.txt              the known-good Lean statement for each of the 50 problems
+  annotated_pdfs/                   the colour-coded tables the labels were read from (green = correct, red = incorrect)
 
 Extension/
   run_pipeline.py                   single entry point: generate -> formalize -> judge
@@ -40,6 +46,15 @@ Extension/
   comparison/                       per-problem wording-attributed differences (used for the paper's worked examples)
   removed_problems/                 the problems pruned for judge disagreement, and why
   README.md                         full pipeline documentation (flags, cost estimates, quality-gate details)
+
+Validation/
+  run_validation.py                 compilation check (Lean 4 + Mathlib) and structure metric
+  pruning_analysis.py               characterizes the 110 pruned problems
+  judge_vs_human.py                 LLM judges vs the author's manual labels (needs API keys)
+  import_manual_pdfs.py             rebuilds Manual/*.txt and human_labels.csv from the annotated PDFs
+  lib/                              shared code (Lean runner, structure metric, loaders, statistics)
+  results/                          one folder of reports per analysis: compilation/, structure/, pruning/, judge_vs_human/
+  README.md                         how to run each analysis and what the numbers mean
 ```
 
 `Extension/README.md` has the complete documentation for that pipeline (every flag, what each stage produces, cost estimates, and how the quality gates work). This top-level file is the map; that one is the manual.
@@ -55,7 +70,7 @@ python leanparaphrasescode_gpt.py        > gpt_output.txt
 python leanparaphrasescode_anthropic.py  > claude_output.txt
 ```
 
-Each script reads `leanparaphrasesdataset.txt` line by line (100 lines: 50 rigorous, then 50 non-rigorous) and prints the prompt plus the model's Lean 4 formalization for each. In the paper, these outputs were then checked by hand against the source problem statements — there is no automated grader in `Manual/`.
+Each script reads `leanparaphrasesdataset.txt` line by line (100 lines: 50 rigorous, then 50 non-rigorous) and prints the prompt plus the model's Lean 4 formalization for each. In the paper, these outputs were checked by hand against the source problem statements (`human_labels.csv`) and later also compiled in Lean (`Validation/`); there is no automated grader in `Manual/`.
 
 ## Reproducing the automated extension
 
@@ -70,6 +85,19 @@ python run_pipeline.py --target 1000
 This single command runs all three stages (generate paraphrase pairs, formalize with both models, judge equivalence with both models) and reports the same headline statistics as the paper: per-configuration equivalence rate, how often a model's verdict flips between the two wordings of the same problem, and cross-model agreement. See `Extension/README.md` for `--dry-run` (no API calls, exercises the whole pipeline with stub models), `--target 10` (a small pilot), and every other flag.
 
 `compare_formalizations.py` and `manual_analysis.py` reproduce the paper's worked examples (e.g. the functional-equation problems in the Results section) by diffing a model's rigorous-paraphrase formalization against its non-rigorous one and attributing each difference to a specific piece of wording.
+
+## Reproducing the validation analyses
+
+```bash
+cd Validation
+pip install -r requirements.txt
+./setup_lean_project.sh                 # one-time: Lean + Mathlib (several GB)
+python run_validation.py all            # compilation + structure, both studies, no API calls
+python pruning_analysis.py              # the 110 pruned problems, no API calls
+python judge_vs_human.py all            # judges vs your labels; needs OPENAI_API_KEY and ANTHROPIC_API_KEY
+```
+
+The reports from our run are already in `Validation/results/`. See `Validation/README.md` for details.
 
 **Cost note:** a full `--target 1000` run is roughly 17,000 API calls split across two providers. See `Extension/README.md` for a per-stage cost breakdown. `--dry-run` and `--target 10` are the cheap ways to sanity-check the pipeline before committing to a full run.
 

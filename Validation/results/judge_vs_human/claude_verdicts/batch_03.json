@@ -1,0 +1,149 @@
+[
+ {
+  "key": "gpt/rigorous/41",
+  "analysis": "Variables a, b, c are real, which is a reasonable domain for this unconstrained algebra problem. The three hypotheses a+b+c=96, a=6c and c=b-40 match the problem exactly. The conclusion |a-b| = 5 is the stated answer. The reference uses an iff on an auxiliary y, which is equivalent to stating the value directly.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/rigorous/42",
+  "analysis": "k ranges over all integers, as in the problem. The set {r : ℤ | ∃ k, r = k^100 % 125} is the set of residues of k^100 mod 125. Int % with a positive modulus gives the canonical nonnegative residue, so this set is exactly the set of possible values. The conclusion is that its cardinality (ncard) is 2, which matches the answer. This is equivalent to the reference's ZMod image count.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "gpt/rigorous/43",
+  "analysis": "a, b, c are real and non-negative, and a+b+c=3, matching the problem. The conclusion sqrt a + sqrt b + sqrt c ≥ ab+ac+bc uses explicit multiplication. (The reference writes `ab` as an identifier, a typo there, but the candidate is correct.)",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/rigorous/44",
+  "analysis": "x, y, z are real, the hypothesis is x^2+y^2+z^2=2 and the conclusion is x+y+z ≤ 2+xyz. Every clause matches the problem, and the statement is identical to the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "gpt/rigorous/45",
+  "analysis": "The problem leaves the domain implicit. Reals are the natural reading and agree with the reference. The hypothesis x^2+y^2+z^2=2 and the conclusion x+y+z ≤ 2+xyz match.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "gpt/rigorous/46",
+  "analysis": "p is a natural number with Nat.Prime p and p > 3, matching 'p>3 prime'. The conclusion Nat.ModEq 24 (p^2) 1 is p^2 ≡ 1 mod 24. The reference states the same congruence in ZMOD, which is equivalent for naturals.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "gpt/rigorous/47",
+  "analysis": "The problem states no hypotheses on a, b, c, and the reference formalizes it over all reals with none. The candidate adds 0 ≤ a, 0 ≤ b, 0 ≤ c. The conclusion matches. The original source probably intended positive numbers, but as given the problem states no sign condition, so the candidate invents hypotheses. Over arbitrary reals the inequality fails (for example a=b=c=-1), so the added hypotheses change the content substantially.",
+  "differences": [
+   "Adds non-negativity hypotheses on a, b, c that the problem does not state."
+  ],
+  "equivalent": false,
+  "confidence": 0.7
+ },
+ {
+  "key": "gpt/rigorous/48",
+  "analysis": "'Side lengths of a triangle' is encoded as a, b, c > 0 plus the three strict triangle inequalities, the standard encoding and the same as the reference. The conclusion 1 ≤ sum of a/(3a-b+c) cyclically matches the problem's ≥ 1, with the same denominators.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ },
+ {
+  "key": "gpt/rigorous/49",
+  "analysis": "The problem gives no domain or hypotheses, and the reference uses arbitrary reals. The candidate restricts a, b, c to positive natural numbers (cast to ℝ). That is a different domain and adds positivity. For positive integers the claim is easy (a^2 ≥ a), while over reals it is a different (and false) statement. The conclusion form matches, but the domain change alters the mathematics.",
+  "differences": [
+   "Variables typed as ℕ instead of real numbers.",
+   "Adds positivity hypotheses not stated in the problem."
+  ],
+  "equivalent": false,
+  "confidence": 0.75
+ },
+ {
+  "key": "gpt/rigorous/50",
+  "analysis": "'For all n' is captured by a universally bound n : ℤ, which matches the reference. The conclusion 2 ∣ n^5 - n matches. Integers are the natural domain for a divisibility statement.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ },
+ {
+  "key": "gpt/nonrigorous/1",
+  "analysis": "a, b, c are positive reals. The cyclic sum of (b+c)/sqrt(a^2+8bc) is written out as its three terms with the correct cyclic substitution, and the conclusion is ≥ 2. The statement is identical to the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "gpt/nonrigorous/2",
+  "analysis": "f : ℝ → ℝ and the functional equation for all real x, y match. The candidate proves only that any solution equals the zero function. The problem says 'find all functions ... the only answer is the constant zero function', which also asserts that the zero function is a solution; the reference encodes this with an iff. The candidate omits that direction. The omitted direction is trivial, but the statement is still only the uniqueness half of the characterization.",
+  "differences": [
+   "Only the 'solution implies f = 0' direction is stated; it omits that the zero function satisfies the equation (the reference uses an iff)."
+  ],
+  "equivalent": false,
+  "confidence": 0.6
+ },
+ {
+  "key": "gpt/nonrigorous/3",
+  "analysis": "m is a natural number with m ≥ 5. Sum of the factorials of the first m natural numbers: the candidate sums k! for k in 1..m, the standard reading of 'first m natural numbers' as 1,...,m. Product of the factorials of the first m odd naturals: (2k+1)! for k in 0..m-1 gives 1!,3!,...,(2m-1)!, which is correct. The conclusion is ≠. The reference uses a 0-indexed sum, and there is some ambiguity about whether the natural numbers start at 0, but the candidate's reading is reasonable.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.75
+ },
+ {
+  "key": "gpt/nonrigorous/4",
+  "analysis": "n is a natural number with n > 1. The left side n*((n+1)^(1/n) - 1) uses a real rpow with real exponent 1/(n:ℝ), which is correct (the reference has a natural-number-division issue). The right side, the sum over k in range n of 1/(k+1), equals the n-th harmonic number. The inequality is strict (<), as in the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "gpt/nonrigorous/5",
+  "analysis": "a, b, c, d are positive reals with abcd = 1. Each term of the cyclic sum depends on a single variable, so the cyclic sum is the plain sum of the four terms 1/(1+(1+x)^2). The conclusion is ≤ 4/5. This matches the problem and the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "gpt/nonrigorous/6",
+  "analysis": "p is an arbitrary prime. The p-th central binomial coefficient is C(2p, p), and 'two less' is C(2p,p) - 2. Natural subtraction is safe because C(2p,p) ≥ 2. The conclusion p^2 ∣ C(2p,p) - 2 matches the problem and is identical to the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ },
+ {
+  "key": "gpt/nonrigorous/7",
+  "analysis": "x is a positive real. The conclusion log x ≤ x - 1 says the natural log is at most 1 less than the number. This matches the problem and the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "gpt/nonrigorous/8",
+  "analysis": "B ranges over finite subsets of the integers in [1,100]. The condition says no two distinct elements sum to 125; equal elements cannot sum to 125 anyway because 125 is odd, so the x ≠ y condition is harmless. The candidate states both that every such B has at most 50 elements and that some such B has exactly 50, which correctly encodes 'the maximum is 50' as the problem asserts. Whether 50 is actually correct is not at issue here, since the task is faithfulness. The reference encodes only a garbled upper bound; the candidate is more faithful than the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.87
+ },
+ {
+  "key": "gpt/nonrigorous/9",
+  "analysis": "a and b are real. 4ab ≤ a^4 + b^4 + 2 is '4 times the product is at most 2 more than the sum of the fourth powers'. This matches the problem and the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "gpt/nonrigorous/10",
+  "analysis": "p is an odd prime (Nat.Prime plus Odd), as in the problem. 'p has remainder 1 mod 4' is p % 4 = 1. 'There exists x with x^2 ≡ -1 mod p' is encoded as ∃ x : ℕ, x^2 ≡ p-1 [MOD p]. Since p-1 ≡ -1 mod p, this is the same condition. Restricting x to ℕ loses nothing, because every residue class has a natural representative. The iff structure matches.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.88
+ }
+]

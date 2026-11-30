@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "properties": {
+    "analysis": {
+      "type": "string",
+      "description": "Walk the hypotheses, the variable domains, the quantifiers and the conclusion of the candidate against the English problem, one at a time."
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "One entry per difference in mathematical content between the candidate and the problem. Empty if there are none."
+    },
+    "equivalent": {
+      "type": "boolean",
+      "description": "True if the candidate states the same mathematics as the English problem."
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Probability from 0.0 to 1.0 that your verdict in the `equivalent` field is correct."
+    }
+  },
+  "required": [
+    "analysis",
+    "differences",
+    "equivalent",
+    "confidence"
+  ],
+  "additionalProperties": false
+}

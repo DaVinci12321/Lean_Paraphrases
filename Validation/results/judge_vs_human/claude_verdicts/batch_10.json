@@ -1,0 +1,149 @@
+[
+ {
+  "key": "claude/nonrigorous/31",
+  "analysis": "x : ℕ → ℝ indexed over Icc 1 124. Hypothesis: (i+3)^(x i) = i+4 as real rpow; i=1 gives 4^{x_1}=5 and i=124 gives 127^{x_124}=128, covering the whole chain. Conclusion: product of x_1..x_124 equals 7/2. Matches the problem exactly.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "claude/nonrigorous/32",
+  "analysis": "P is the product over i in range 100 of 2i+1, i.e. 1*3*...*199, the first 100 positive odd integers. Conclusion: 49 is the greatest k in ℕ with 3^k ∣ P. Matches the problem and the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/nonrigorous/33",
+  "analysis": "The set is natural numbers n with 0 < n < 10^6, n a perfect square (n = k^2), and 24 ∣ n. Its ncard is 83. The set is finite, so ncard is the true count. Matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/nonrigorous/34",
+  "analysis": "The integers are n and n+2 with n odd, which is exactly 'two consecutive odd integers'. The hypothesis n+2 = 3n says the larger is three times the smaller. Conclusion: their sum is 4. The oddness hypothesis is stated in the problem, so it is not invented, and it is consistent (n=1).",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.9
+ },
+ {
+  "key": "claude/nonrigorous/35",
+  "analysis": "IsGreatest over integers n such that n^2 = (k+1)^3 - k^3 for some integer k, with value 181. This is the same as the reference and faithfully states the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/nonrigorous/36",
+  "analysis": "The set is 3-digit n = 100a+10b+c with digits below 10, all distinct, and b*b = a*c. Since 100 ≤ n and b,c ≤ 9, a ≥ 1. With distinct digits, b=0 would force c=0=b, so b≠0 and b^2=ac is exactly a geometric sequence. The candidate asserts that a largest and a smallest exist and that their difference is 840. This is an equivalent encoding.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.91
+ },
+ {
+  "key": "claude/nonrigorous/37",
+  "analysis": "The candidate states that no positive naturals n and k satisfy n^5 = k(k+1)...(k+5). The k>0 condition matches 'six consecutive positive integers' and n>0 matches 'positive integer n'. Faithful.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "claude/nonrigorous/38",
+  "analysis": "The variables are integers a..f satisfying the three sum constraints. Conclusion (1): any such tuple has at least 1 even entry. Conclusion (2): some tuple satisfying the constraints has exactly 1 even entry. The existential does not depend on a..f, and satisfying tuples exist, so this is equivalent to saying the minimum is 1 (IsLeast). Even on ℤ is decidable, so the filter is well-formed.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.87
+ },
+ {
+  "key": "claude/nonrigorous/39",
+  "analysis": "x and y are real, nonzero and distinct, with x + 2/x = y + 2/y. Conclusion: xy = 2. Identical in content to the problem and the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/nonrigorous/40",
+  "analysis": "a and b are positive reals with a+b = 5(a-b). The candidate adds b < a, which designates a as the larger number. This follows from h and positivity anyway (a-b = (a+b)/5 > 0), and the problem itself speaks of a larger and a smaller number. Conclusion: a/b = 3/2, the ratio of larger to smaller. Equivalent.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.88
+ },
+ {
+  "key": "claude/nonrigorous/41",
+  "analysis": "The hypotheses a+b+c=96, a=6c and c=b-40 match the problem, and the conclusion |a-b|=5 matches. However, the variables are typed as ℤ while the problem speaks of arbitrary 'numbers' (the reference uses ℝ). The unique real solution (42, 47, 7) happens to be integral, so the claims agree in truth, but the candidate restricts the domain, which the guidelines treat as a change of hypothesis.",
+  "differences": [
+   "Variables are restricted to integers (ℤ) instead of general (real) numbers."
+  ],
+  "equivalent": false,
+  "confidence": 0.6
+ },
+ {
+  "key": "claude/nonrigorous/42",
+  "analysis": "The candidate counts the image of n ↦ n^100 on ZMod 125, i.e. the set of possible remainders of integer 100th powers mod 125, and says the count is 2. Identical to the reference and faithful.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/nonrigorous/43",
+  "analysis": "a, b and c are non-negative reals with sum 3. Conclusion: √a+√b+√c ≥ ab+bc+ca. Matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/nonrigorous/44",
+  "analysis": "a, b and c are reals with a^2+b^2+c^2 = 2. Conclusion: a+b+c ≤ 2 + abc. Matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/nonrigorous/45",
+  "analysis": "a, b and c are reals (the natural reading of 'numbers', as in the reference) with a^2+b^2+c^2 = 2. Conclusion: a+b+c ≤ abc + 2. Matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/nonrigorous/46",
+  "analysis": "p is a natural prime with p > 3. Conclusion: p^2 % 24 = 1 in ℕ, which is exactly 'remainder 1 when divided by 24'. Faithful.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/nonrigorous/47",
+  "analysis": "The problem speaks of three arbitrary numbers with no positivity condition (the reference uses unrestricted reals). The candidate adds the hypotheses 0<a, 0<b, 0<c, which the problem never states. This is an invented hypothesis that changes the statement: over all reals it fails, e.g. a=b=c=-1. The conclusion (inequality direction) is otherwise correct.",
+  "differences": [
+   "Adds positivity hypotheses 0 < a, 0 < b, 0 < c that are not in the problem."
+  ],
+  "equivalent": false,
+  "confidence": 0.8
+ },
+ {
+  "key": "claude/nonrigorous/48",
+  "analysis": "a, b and c are positive reals satisfying all three strict triangle inequalities, which is exactly 'side lengths of a triangle'. The cyclic sum a/(3a-b+c) + b/(3b-c+a) + c/(3c-a+b) ≥ 1. Matches the problem and the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/nonrigorous/49",
+  "analysis": "The problem speaks of three arbitrary numbers (the reference uses unrestricted reals). The candidate restricts a, b and c to positive natural numbers, cast to ℝ. That changes the domain and adds positivity, which makes the claim much narrower.",
+  "differences": [
+   "Variables are restricted to natural numbers instead of real numbers.",
+   "Adds positivity hypotheses 0 < a, 0 < b, 0 < c not stated in the problem."
+  ],
+  "equivalent": false,
+  "confidence": 0.85
+ },
+ {
+  "key": "claude/nonrigorous/50",
+  "analysis": "n is an arbitrary integer. Conclusion: Even (n^5 - n), the same as 2 ∣ n^5 - n. Faithful.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ }
+]

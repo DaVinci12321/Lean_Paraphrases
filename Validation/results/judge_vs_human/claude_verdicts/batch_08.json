@@ -1,0 +1,147 @@
+[
+ {
+  "key": "claude/rigorous/41",
+  "analysis": "Variables a, b, c are real, as in the problem. The three hypotheses a+b+c=96, a=6c and c=b-40 are carried over exactly. The conclusion |a-b|=5 is the stated answer. The system has a unique solution (c=7, a=42, b=47), so stating the value directly matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/rigorous/42",
+  "analysis": "k^100 mod 125 for an integer k depends only on k mod 125, so taking the image of x -> x^100 over all of ZMod 125 gives exactly the set of possible residues. The conclusion that this set has 2 elements matches the stated answer. This is the same as the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/rigorous/43",
+  "analysis": "a, b, c are real and non-negative, with a+b+c=3. The conclusion sqrt a + sqrt b + sqrt c >= ab+ac+bc writes the products explicitly. Every clause matches the problem.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/rigorous/44",
+  "analysis": "x, y, z are real with x^2+y^2+z^2=2. The conclusion x+y+z <= 2+xyz matches exactly, with no extra hypotheses.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/rigorous/45",
+  "analysis": "The problem does not say what kind of numbers x, y, z are, so taking them as real is the natural reading (the reference does the same). The hypothesis x^2+y^2+z^2=2 and the conclusion x+y+z <= 2+xyz match exactly.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.95
+ },
+ {
+  "key": "claude/rigorous/46",
+  "analysis": "p is a natural number, prime, with p > 3. The conclusion p^2 % 24 = 1 in N says the same thing as p^2 being congruent to 1 mod 24, because 24 > 1.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/rigorous/47",
+  "analysis": "The problem states the inequality with no hypotheses on a, b, c (the reference likewise takes arbitrary reals). The candidate adds 0 < a, 0 < b and 0 < c, which the problem never states. The conclusion is otherwise the same. Adding positivity changes the hypotheses: the unconstrained statement is a different and stronger claim, since it covers negative values too.",
+  "differences": [
+   "Adds the hypotheses 0 < a, 0 < b and 0 < c, which the problem does not state."
+  ],
+  "equivalent": false,
+  "confidence": 0.85
+ },
+ {
+  "key": "claude/rigorous/48",
+  "analysis": "Being the side lengths of a triangle is encoded as positivity of a, b, c plus the three strict triangle inequalities, which is the standard encoding and the same as the reference. The conclusion, a sum of three fractions >= 1, matches term by term.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "claude/rigorous/49",
+  "analysis": "The problem as stated has no hypotheses (the reference takes arbitrary reals). The candidate adds positivity of a, b, c and also the constraint a+b+c=3. That constraint changes the problem a great deal: it fixes the denominator at 3, which reduces the claim to a^2+b^2+c^2 >= 3. These hypotheses were invented.",
+  "differences": [
+   "Adds the hypotheses 0 < a, 0 < b and 0 < c.",
+   "Adds the hypothesis a + b + c = 3, which does not appear in the problem."
+  ],
+  "equivalent": false,
+  "confidence": 0.93
+ },
+ {
+  "key": "claude/rigorous/50",
+  "analysis": "'For all n' with n ranging over the integers is a natural domain and matches the reference. A free variable n : Z is universally quantified. The conclusion 2 | n^5 - n matches.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "claude/nonrigorous/1",
+  "analysis": "a, b, c are positive reals. The cyclic sum (b+c)/sqrt(a^2+8bc) + (c+a)/sqrt(b^2+8ca) + (a+b)/sqrt(c^2+8ab) is written out correctly, and the conclusion 2 <= sum matches 'at least 2'.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/nonrigorous/2",
+  "analysis": "f maps R to R. The equation holds for all real x and y if and only if f is identically zero. This captures 'find all functions; the only answer is the zero function' in both directions, and matches the reference.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.96
+ },
+ {
+  "key": "claude/nonrigorous/3",
+  "analysis": "m is a natural number with m >= 5. The sum of factorials of the first m natural numbers is encoded as the sum of (i+1)! for i < m, i.e. 1!+...+m!. The product of factorials of the first m odd naturals is encoded as the product of (2i+1)! for i < m, i.e. 1!3!...(2m-1)!, which is correct. The only ambiguity is whether the natural numbers start at 0 or 1. The reference's sum runs over 0..m-1, which gives 0!+...+(m-1)!; the candidate reads them as 1..m. Reading the first m natural numbers as 1..m is a reasonable interpretation, and the conclusion (not equal) has the right form.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.78
+ },
+ {
+  "key": "claude/nonrigorous/4",
+  "analysis": "n is a natural number with n > 1. The left side n*((n+1)^(1/n) - 1) uses the real exponent 1/(n:R), which is correct; it is not natural-number division. The n-th harmonic number is the sum over i < n of 1/(i+1), which equals 1 + 1/2 + ... + 1/n. The strict < matches 'less than'.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "claude/nonrigorous/5",
+  "analysis": "a, b, c, d are positive reals with abcd = 1. The cyclic sum of 1/(1+(1+x)^2) over four variables is the sum of the four terms, and the conclusion <= 4/5 matches 'at most 4/5'.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "claude/nonrigorous/6",
+  "analysis": "p is a natural number and prime. The p-th central binomial coefficient is C(2p,p). The candidate casts it to Z and subtracts 2, and asserts p^2 divides the result. C(2p,p) >= 2, so this agrees with natural-number subtraction. The divisibility direction is correct.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.94
+ },
+ {
+  "key": "claude/nonrigorous/7",
+  "analysis": "x is a positive real. log x <= x - 1 is exactly 'at most 1 less than that number'.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/nonrigorous/8",
+  "analysis": "The candidate takes subsets B of {1,...,100} in which no two distinct elements sum to 125. Because 125 is odd, x + x = 125 is impossible, so requiring the elements to be distinct changes nothing. IsGreatest of the set of achievable cardinalities at 50 states both that 50 is attainable and that it is the maximum. That correctly captures 'maximum possible number of elements is 50'.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.92
+ },
+ {
+  "key": "claude/nonrigorous/9",
+  "analysis": "a and b are arbitrary reals. 4ab <= a^4 + b^4 + 2 matches '4 times their product is at most 2 more than the sum of their fourth powers'.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.97
+ },
+ {
+  "key": "claude/nonrigorous/10",
+  "analysis": "p is a natural number, prime and odd. The left side p % 4 = 1 is 'remainder 1 when divided by 4'. The right side, the existence of x in ZMod p with x^2 = -1, is the same as the existence of an integer x with x^2 congruent to -1 mod p. The biconditional matches 'if and only if'.",
+  "differences": [],
+  "equivalent": true,
+  "confidence": 0.93
+ }
+]

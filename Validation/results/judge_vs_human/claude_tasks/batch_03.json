@@ -1,0 +1,82 @@
+[
+ {
+  "key": "gpt/rigorous/41",
+  "prompt": "THE PROBLEM (natural language)\nSuppose that $a+b+c=96$, $a=6c$, and $c=b-40$. Then what is $|a-b|$? Prove that the ansewr is $5$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem absolute_difference (a b c : ℝ) (h₁ : a + b + c = 96) (h₂ : a = 6 * c) (h₃ : c = b - 40) : |a - b| = 5 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2022AMCA_2\\n(a b c : ℝ)\\n(h1 : a + b + c = 96)\\n (h2 : a = 6 * c)\\n(h3 : c = b - 40)\\n(y : ℝ) :\\n(y = abs (a - b)) ↔ y = (5 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/rigorous/42",
+  "prompt": "THE PROBLEM (natural language)\nHow many possible values are there for $k^{100}\\pmod{125}$, where $k$ is any integer? Prove that the answer is 2.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem possible_values_of_pow_100_mod_125 : Set.ncard {r : ℤ | ∃ k : ℤ, r = k ^ 100 % 125} = 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2024AMCB_14 :\\n Finset.card (Finset.image (fun (n : ZMod 125) => n ^ 100) (Finset.univ : Finset (ZMod 125))) =\\n (2 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/rigorous/43",
+  "prompt": "THE PROBLEM (natural language)\nLet $a$ , $b$ and $c$ be non-negative numbers such that $a+b+c=3$ . Prove that: \\\\n $$\\\\sqrt{a}+\\\\sqrt{b}+\\\\sqrt{c}\\\\geq ab+ac+bc$$\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sqrt_sum_ge_pairwise_products (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hsum : a + b + c = 3) : Real.sqrt a + Real.sqrt b + Real.sqrt c ≥ a * b + a * c + b * c := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_8 (a b c : ℝ) (ha : a ≥ 0) (hb : b ≥ 0) (hc : c ≥ 0) (habc : a + b + c = 3) : √a + √b + √c ≥ ab + ac + bc := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/rigorous/44",
+  "prompt": "THE PROBLEM (natural language)\nLet $x,y,z$ are real numbers such that $x^2+y^2+z^2=2$ . Prove that : $x+y+z \\\\le 2+xyz$ .\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem inequality_xyz (x y z : ℝ) (h : x ^ 2 + y ^ 2 + z ^ 2 = 2) : x + y + z ≤ 2 + x * y * z := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_33 (x y z : ℝ) (h : x ^ 2 + y ^ 2 + z ^ 2 = 2) :\\n x + y + z ≤ 2 + x * y * z := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/rigorous/45",
+  "prompt": "THE PROBLEM (natural language)\nif $ x^2 + y^2 + z^2 = 2$ then $ x + y + z \\\\le 2 + xyz.$\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem inequality_xyz (x y z : ℝ) (h : x ^ 2 + y ^ 2 + z ^ 2 = 2) : x + y + z ≤ 2 + x * y * z := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_203 (x y z : ℝ) (h : x^2 + y^2 + z^2 = 2) : x + y + z ≤ 2 + x*y*z := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/rigorous/46",
+  "prompt": "THE PROBLEM (natural language)\nLet $p>3$ be a prime. Then prove that $p^2\\\\equiv 1(\\\\mod 24)$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem prime_square_mod_24 (p : ℕ) (hp : Nat.Prime p) (h : p > 3) : Nat.ModEq 24 (p ^ 2) 1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_226 (p : ℕ) (hp : p.Prime) (h : p > 3) : p^2 ≡ 1 [ZMOD 24] := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/rigorous/47",
+  "prompt": "THE PROBLEM (natural language)\nProve that \\\\n $a+b+c\\\\geq \\\\frac{a^3+b^3+c^3}{a^2+b^2+c^2}$\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_ge_sum_cubes_div_sum_squares (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) : a + b + c ≥ (a ^ 3 + b ^ 3 + c ^ 3) / (a ^ 2 + b ^ 2 + c ^ 2) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_404 (a b c : ℝ) : a + b + c ≥ (a^3 + b^3 + c^3) / (a^2 + b^2 + c^2) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/rigorous/48",
+  "prompt": "THE PROBLEM (natural language)\nLet $a,b,c$ be the side-lengths of a triangle. Prove that $\\\\frac{a}{3a-b+c}+\\\\frac{b}{3b-c+a}+\\\\frac{c}{3c-a+b}\\\\geq 1$\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem triangle_fraction_inequality (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a < b + c) (hbc : b < c + a) (hca : c < a + b) : 1 ≤ a / (3 * a - b + c) + b / (3 * b - c + a) + c / (3 * c - a + b) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_466 (a b c : ℝ) (hx: a > 0 ∧ b > 0 ∧ c > 0) (hab : a + b > c) (hbc : b + c > a) (hca : a + c > b) : (a / (3 * a - b + c) + b / (3 * b - c + a) + c / (3 * c - a + b)) ≥ 1 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/rigorous/49",
+  "prompt": "THE PROBLEM (natural language)\nProve that $\\\\frac{a^2+b^2+c^2}{a+b+c}\\\\ge 1\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_squares_div_sum_ge_one (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : ((a : ℝ) ^ 2 + (b : ℝ) ^ 2 + (c : ℝ) ^ 2) / ((a : ℝ) + (b : ℝ) + (c : ℝ)) ≥ 1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_499 (a b c : ℝ) : (a^2+b^2+c^2)/ (a+b+c) ≥ 1 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/rigorous/50",
+  "prompt": "THE PROBLEM (natural language)\nProve that $2\\mid n^5-n$ for all $n$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem two_dvd_fifth_power_sub_self (n : ℤ) : 2 ∣ n ^ 5 - n := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_505 : ∀ n : ℤ, 2 ∣ n^5 - n := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/1",
+  "prompt": "THE PROBLEM (natural language)\nLet $a,b,c$ be positive real numbers .Prove that the cyclic sum of $\\frac{b+c}{\\sqrt{a^2 + 8bc}}$ is at least $2$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem cyclic_sum_ge_two {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (b + c) / Real.sqrt (a ^ 2 + 8 * b * c) + (c + a) / Real.sqrt (b ^ 2 + 8 * c * a) + (a + b) / Real.sqrt (c ^ 2 + 8 * a * b) ≥ 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_0 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (b + c) / Real.sqrt (a ^ 2 + 8 * b * c) + (c + a) / Real.sqrt (b ^ 2 + 8 * c * a) + (a + b) / Real.sqrt (c ^ 2 + 8 * a * b) ≥ 2 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/2",
+  "prompt": "THE PROBLEM (natural language)\nFind all real functions such that $ f\\left(x+f\\left(x+y\\right)\\right)=f\\left(f\\left(x\\right)\\right)+f\\left(y+1\\right) $ for all real values of $x$ and $y$. Show that the only answer is the constant zero function.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem functional_equation_only_zero (f : ℝ → ℝ) (h : ∀ x y : ℝ, f (x + f (x + y)) = f (f x) + f (y + 1)) : f = fun _ : ℝ => 0 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_1 (f : ℝ → ℝ): (∀ x y, f (x + f (x + y)) = f (f x) + f (y + 1)) ↔ ∀ x, f x = 0 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/3",
+  "prompt": "THE PROBLEM (natural language)\nProve that for integer m at least 5, the sum of the factorials of the first m natural numbers is not equal to the product of the factorials of the first m odd natural numbers.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem factorial_sum_ne_odd_factorial_product (m : ℕ) (hm : 5 ≤ m) : (∑ k in Finset.Icc 1 m, k.factorial) ≠ ∏ k in Finset.range m, (2 * k + 1).factorial := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_4 (m : ℕ) (hm : 5 ≤ m) : (∑ k in Finset.range m, k!) ≠ (∏ k in Finset.range (m+1), (2 * k - 1)!) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/4",
+  "prompt": "THE PROBLEM (natural language)\nProve that if n is a natural number greater than 1 then $ n((n+1)^{\\frac{1}{n}}-1)$ is less than the n-th harmonic number.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem harmonic_bound_of_one_lt (n : ℕ) (hn : 1 < n) : (n : ℝ) * (Real.rpow ((n : ℝ) + 1) (1 / (n : ℝ)) - 1) < Finset.sum (Finset.range n) (fun k => (1 : ℝ) / ((k + 1 : ℕ) : ℝ)) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_10 (n : ℕ) (hn : 1 < n) : n * ((n + 1 : ℝ)^(1 / n) - 1) < ∑ i in Finset.Icc 1 n, (1 : ℝ) / i : = by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/5",
+  "prompt": "THE PROBLEM (natural language)\nFor positive numbers $a, b, c, d$ whose product is 1, prove that the cyclic sum of $\\frac{1}{1+(1+a)^2}$ is at most $\\frac{4}{5}$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem cyclic_sum_le_four_fifths (a b c d : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (hprod : a * b * c * d = 1) : 1 / (1 + (1 + a) ^ 2) + 1 / (1 + (1 + b) ^ 2) + 1 / (1 + (1 + c) ^ 2) + 1 / (1 + (1 + d) ^ 2) ≤ (4 : ℝ) / 5 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_12 (a b c d : ℝ) (hab : 0 < a) (hbc : 0 < b) (hcd : 0 < c) (hda : 0 < d) (habc : a * b * c * d = 1) : (1 / (1 + (1 + a) ^ 2) + 1 / (1 + (1 + b) ^ 2) + 1 / (1 + (1 + c) ^ 2) + 1 / (1 + (1 + d) ^ 2)) ≤ (4:ℝ) / 5 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/6",
+  "prompt": "THE PROBLEM (natural language)\nFor any prime number $p$, show that $p^2$ always divides the number two less than the $p$-th central binominal coeficcient.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem prime_sq_dvd_central_binomial_sub_two (p : ℕ) (hp : Nat.Prime p) : p ^ 2 ∣ Nat.choose (2 * p) p - 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_21 (p : ℕ) (hp : Nat.Prime p) : p^2 ∣ (Nat.choose (2 * p) p) - 2 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/7",
+  "prompt": "THE PROBLEM (natural language)\nProve that for any positive number, the natural logarithm of that number is at most 1 less than that number.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem natural_log_le_sub_one (x : ℝ) (hx : 0 < x) : Real.log x ≤ x - 1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_26 (x : ℝ) (hx : 0 < x) : x - 1 ≥ Real. log x := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/8",
+  "prompt": "THE PROBLEM (natural language)\nA subset B of the set of integers from $1$ to $100$ , inclusive, has the property that no two elements of B sum to $125.$ What is the maximum possible number of elements in B? Show that the answer is $50$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem maximum_cardinality_no_sum_125 : (∀ B : Finset ℤ, B ⊆ Finset.Icc 1 100 → (∀ x ∈ B, ∀ y ∈ B, x ≠ y → x + y ≠ 125) → B.card ≤ 50) ∧ (∃ B : Finset ℤ, B ⊆ Finset.Icc 1 100 ∧ (∀ x ∈ B, ∀ y ∈ B, x ≠ y → x + y ≠ 125) ∧ B.card = 50) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_40 (B : Finset ℤ) (hB : ∀ b ∈ B, 1 ≤ b ∧ b ≤ 100) : ∀ b ∈ B, ¬ (∃ c ∈ B, b + c = 125) → Finset.card B ≤ 50 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/9",
+  "prompt": "THE PROBLEM (natural language)\nShow that for 2 real numbers $a$ and $b$, 4 times their product is at most 2 more than the sum of their fourth powers.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem four_mul_le_fourth_sum_add_two (a b : ℝ) : 4 * (a * b) ≤ a ^ 4 + b ^ 4 + 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_43 (a b : ℝ) : a ^ 4 + b ^ 4 + 2 ≥ 4 * a * b := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "gpt/nonrigorous/10",
+  "prompt": "THE PROBLEM (natural language)\nLet $p$ be an odd prime. Show that $p$ has a remainder of 1 when divided by 4 if and only if there exists a number $x$ for which $x^2$ has a remainder of $-1$ when divided by $p$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem prime_mod_four_iff_neg_one_quadratic_residue {p : ℕ} (hp : Nat.Prime p) (hodd : Odd p) : p % 4 = 1 ↔ ∃ x : ℕ, Nat.ModEq p (x ^ 2) (p - 1) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_67 (p : ℕ) (hp : Odd p) : (∃ x : ZMod p, x^2 = -1) ↔ p ≡ 1 [ZMOD 4] := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ }
+]

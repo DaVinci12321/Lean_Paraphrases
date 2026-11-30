@@ -1,0 +1,82 @@
+[
+ {
+  "key": "claude/nonrigorous/31",
+  "prompt": "THE PROBLEM (natural language)\nSuppose that 4^{x_1}=5, 5^{x_2}=6, 6^{x_3}=7, ..., 127^{x_{124}}=128. What is x_1x_2...x_{124}? Prove that the answer is $\\frac{7}{2}$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem prod_logs (x : ℕ → ℝ) (hx : ∀ i ∈ Finset.Icc 1 124, ((i : ℝ) + 3) ^ (x i) = (i : ℝ) + 4) : ∏ i ∈ Finset.Icc 1 124, x i = 7 / 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2005AMCB_13 (x : Fin 124 → ℝ)\\n (h : ∀ i : Fin 124, Real.rpow (i.val + 4 : ℝ) (x i) = (i.val + 5 : ℝ)) :\\n (∏ i, x i) = (7 / 2 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/32",
+  "prompt": "THE PROBLEM (natural language)\nLet P be the product of the first 100 positive odd integers. Find the largest integer k such that P is divisible by 3^k. Prove that the answer is $49$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem largest_k (P : ℕ) (hP : P = ∏ i ∈ Finset.range 100, (2 * i + 1)) : IsGreatest {k : ℕ | 3 ^ k ∣ P} 49 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2006AIMEII_3 :\\n let P := Finset.prod (Finset. range 100) fun i => 2 * i + 1\\n IsGreatest {k : ℕ | 3 ^ k ∣ P} (49 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/33",
+  "prompt": "THE PROBLEM (natural language)\nHow many positive perfect squares less than 10^6 are multiples of 24? Prove that the answer is 83.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem perfect_squares_mult_24 : Set.ncard {n : ℕ | 0 < n ∧ n < 10^6 ∧ (∃ k : ℕ, n = k^2) ∧ 24 ∣ n} = 83 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2007AIMEI_1 (y : ℕ) :\\n (y = Nat.card {n : ℕ | 0 < n ∧ n < 10^6 ∧ 24 ∣ n ∧ ∃ k : ℕ, n = k * k}) ↔ y = (83 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/34",
+  "prompt": "THE PROBLEM (natural language)\nThe larger of two consecutive odd integers is three times the smaller. What is their sum? Prove that the answer is $4$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_of_consecutive_odd_integers (n : ℤ) (h_odd : Odd n) (h_larger : n + 2 = 3 * n) : n + (n + 2) = 4 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2007AMCA_3 (a b : ℤ) (h_consec : b = a + 2) (h_triple : b = 3 * a) :\\n a + b = (4 : ℤ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/35",
+  "prompt": "THE PROBLEM (natural language)\nFind the largest integer such that the square of that integer is equal to the difference of two consecutive cubes. Prove that the answer is $181$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem largest_int_sq_eq_diff_consec_cubes : IsGreatest {n : ℤ | ∃ k : ℤ, n ^ 2 = (k + 1) ^ 3 - k ^ 3} 181 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2008AIMEII_15 :\\n IsGreatest {n : ℤ | ∃ m : ℤ, n^2 = (m + 1)^3 - m^3} (181 : ℤ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/36",
+  "prompt": "THE PROBLEM (natural language)\nCall a 3-digit number geometric if it has 3 distinct digits which, when read from left to right, form a geometric sequence. Find the difference between the largest and smallest geometric numbers. Prove that the answer is $840$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem geometric_number_difference : ∃ (largest smallest : ℕ), IsGreatest {n : ℕ | 100 ≤ n ∧ n ≤ 999 ∧ ∃ a b c : ℕ, n = 100 * a + 10 * b + c ∧ a < 10 ∧ b < 10 ∧ c < 10 ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ b * b = a * c} largest ∧ IsLeast {n : ℕ | 100 ≤ n ∧ n ≤ 999 ∧ ∃ a b c : ℕ, n = 100 * a + 10 * b + c ∧ a < 10 ∧ b < 10 ∧ c < 10 ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ b * b = a * c} smallest ∧ largest - smallest = 840 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ndef geometric3_set : Set ℕ :=\\n { n | ∃ a b c : ℕ,\\n n = 100 * a + 10 * b + c ∧\\n 1 ≤ a ∧ a ≤ 9 ∧ 0 ≤ b ∧ b ≤ 9 ∧ 0 ≤ c ∧ c ≤ 9 ∧\\n a ≠ b ∧ b ≠ c ∧ a ≠ c ∧\\n b * b = a * c }\\n\\ntheorem P2009AIMEI_1 : (sSup geometric3_set) - (sInf geometric3_set) = (840 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/37",
+  "prompt": "THE PROBLEM (natural language)\nProve that there is no positive integer n for which n^5 can be written as a product of six consecutive positive integers.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem no_fifth_power_product_six_consecutive : ¬ ∃ (n k : ℕ), 0 < n ∧ 0 < k ∧ n ^ 5 = k * (k + 1) * (k + 2) * (k + 3) * (k + 4) * (k + 5) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem product_of_six_consecutive_integers_not_fifth_power : ∀ (n : ℕ), ∀ (a b c d e f : ℕ), (a * b * c * d * e * f = n^5) → (a + 1 = b ∧ b + 1 = c ∧ c + 1 = d ∧ d + 1 = e ∧ e + 1 = f) → False := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/38",
+  "prompt": "THE PROBLEM (natural language)\nTwo integers have a sum of 26. When two more integers are added to the first two, the sum is 41. Finally, when two more integers are added to the sum of the previous 4 integers, the sum is 57. What is the minimum number of even integers among the 6 integers? Prove that the answer is 1.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem min_even_integers (a b c d e f : ℤ) (h1 : a + b = 26) (h2 : a + b + c + d = 41) (h3 : a + b + c + d + e + f = 57) : 1 ≤ (([a, b, c, d, e, f].filter (fun x => Even x)).length) ∧ ∃ a' b' c' d' e' f' : ℤ, a' + b' = 26 ∧ a' + b' + c' + d' = 41 ∧ a' + b' + c' + d' + e' + f' = 57 ∧ ([a', b', c', d', e', f'].filter (fun x => Even x)).length = 1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2012AMCB_5 :\\n IsLeast {n : Nat | ∃ (a1 a2 a3 a4 a5 a6 : Int),\\n a1 + a2 = 26 ∧\\n a1 + a2 + a3 + a4 = 41 ∧\\n a1 + a2 + a3 + a4 + a5 + a6 = 57 ∧\\n n = (if a1 % 2 = 0 then 1 else 0) +\\n (if a2 % 2 = 0 then 1 else 0) +\\n (if a3 % 2 = 0 then 1 else 0) +\\n (if a4 % 2 = 0 then 1 else 0) +\\n (if a5 % 2 = 0 then 1 else 0) +\\n (if a6 % 2 = 0 then 1 else 0)} (1 : Nat) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/39",
+  "prompt": "THE PROBLEM (natural language)\nGiven that x and y are distinct nonzero real numbers such that the sum of x and twice its reciprocal is equal to the sum of y and twice its reciprocal, what is the product between $x$ and $y$? Prove that the answer is $2$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem xy_eq_two (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x ≠ y) (h : x + 2 / x = y + 2 / y) : x * y = 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2013AMCA_8 (x y : ℝ) (hxy : x ≠ y) (hx0 : x ≠ 0) (hy0 : y ≠ 0) (heq : x + 2 / x = y + 2 / y) :\\n x * y = (2 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/40",
+  "prompt": "THE PROBLEM (natural language)\nThe sum of two positive numbers is 5 times their difference. What is the ratio of the larger number to the smaller number? Prove that the answer is $\\frac{3}{2}$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem larger_to_smaller_ratio (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : b < a) (h : a + b = 5 * (a - b)) : a / b = 3 / 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2015AMCA_4 (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (h : x + y = 5 * (x - y)) :\\n x / y = ((3 : ℝ) / 2 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/41",
+  "prompt": "THE PROBLEM (natural language)\nThe sum of three numbers is 96. The first number is 6 times the third number, and the third number is 40 less than the second number. What is the absolute value of the difference between the first and second numbers? Prove that the answer is $5$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_of_three_numbers (a b c : ℤ) (h1 : a + b + c = 96) (h2 : a = 6 * c) (h3 : c = b - 40) : |a - b| = 5 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2022AMCA_2\\n(a b c : ℝ)\\n(h1 : a + b + c = 96)\\n (h2 : a = 6 * c)\\n(h3 : c = b - 40)\\n(y : ℝ) :\\n(y = abs (a - b)) ↔ y = (5 : ℝ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/42",
+  "prompt": "THE PROBLEM (natural language)\nHow many different remainders can result when the 100th power of an integer is divided by 125? Prove that the answer is 2.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem card_pow_hundred_mod_125 : (Finset.image (fun n : ZMod 125 => n ^ 100) Finset.univ).card = 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem P2024AMCB_14 :\\n Finset.card (Finset.image (fun (n : ZMod 125) => n ^ 100) (Finset.univ : Finset (ZMod 125))) =\\n (2 : ℕ) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/43",
+  "prompt": "THE PROBLEM (natural language)\nLet three non-negative numbers have a sum of $3$. Prove that the sum of the square roots of those three numbers is at least the sum of the pairwise products of those three numbers.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_sqrt_ge_sum_pairwise_products (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (habc : a + b + c = 3) : Real.sqrt a + Real.sqrt b + Real.sqrt c ≥ a * b + b * c + c * a := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_8 (a b c : ℝ) (ha : a ≥ 0) (hb : b ≥ 0) (hc : c ≥ 0) (habc : a + b + c = 3) : √a + √b + √c ≥ ab + ac + bc := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/44",
+  "prompt": "THE PROBLEM (natural language)\nSuppose that the sum of the squares of three real numbers is equal to 2. Prove that the sum of those three numbers is at most 2 more than the product of the three numbers.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_le_two_add_prod (a b c : ℝ) (h : a^2 + b^2 + c^2 = 2) : a + b + c ≤ 2 + a * b * c := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_33 (x y z : ℝ) (h : x ^ 2 + y ^ 2 + z ^ 2 = 2) :\\n x + y + z ≤ 2 + x * y * z := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/45",
+  "prompt": "THE PROBLEM (natural language)\nProve that if the sum of the squares of three numbers is equal to $2$, then the sum of those three numbers is at most 2 more than the product of the three numbers.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_sq_eq_two_imp (a b c : ℝ) (h : a ^ 2 + b ^ 2 + c ^ 2 = 2) : a + b + c ≤ a * b * c + 2 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_203 (x y z : ℝ) (h : x^2 + y^2 + z^2 = 2) : x + y + z ≤ 2 + x*y*z := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/46",
+  "prompt": "THE PROBLEM (natural language)\nProve that for any prime greater than $3$, the square of that prime has a remainder of 1 when divided by 24.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem prime_sq_mod_24 (p : ℕ) (hp : Nat.Prime p) (h : 3 < p) : p ^ 2 % 24 = 1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_226 (p : ℕ) (hp : p.Prime) (h : p > 3) : p^2 ≡ 1 [ZMOD 24] := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/47",
+  "prompt": "THE PROBLEM (natural language)\nProve that the sum of three numbers is at least the quotient between the sum of the cubes of the three numbers and the sum of the squares of the three numbers.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_ge_cubes_div_squares (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a^3 + b^3 + c^3) / (a^2 + b^2 + c^2) ≤ a + b + c := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_404 (a b c : ℝ) : a + b + c ≥ (a^3 + b^3 + c^3) / (a^2 + b^2 + c^2) := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/48",
+  "prompt": "THE PROBLEM (natural language)\nIf $a, b, c$ are the side lengths of a triangle, then prove that the cyclic sum of $\\frac{a}{3a-b+c}$ is at least $1$.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem cyclic_sum_ge_one (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a + b > c) (hbc : b + c > a) (hca : c + a > b) : a / (3 * a - b + c) + b / (3 * b - c + a) + c / (3 * c - a + b) ≥ 1 := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_466 (a b c : ℝ) (hx: a > 0 ∧ b > 0 ∧ c > 0) (hab : a + b > c) (hbc : b + c > a) (hca : a + c > b) : (a / (3 * a - b + c) + b / (3 * b - c + a) + c / (3 * c - a + b)) ≥ 1 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/49",
+  "prompt": "THE PROBLEM (natural language)\nProve that the quotient between the sum of the squares of three numbers and the sum of those three numbers is always at least 1.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem sum_sq_div_sum_ge_one (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : 1 ≤ ((a : ℝ) ^ 2 + (b : ℝ) ^ 2 + (c : ℝ) ^ 2) / ((a : ℝ) + (b : ℝ) + (c : ℝ)) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_499 (a b c : ℝ) : (a^2+b^2+c^2)/ (a+b+c) ≥ 1 := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ },
+ {
+  "key": "claude/nonrigorous/50",
+  "prompt": "THE PROBLEM (natural language)\nProve that the difference between the fifth power of any integer and that same integer is always even.\n\nTHE CANDIDATE (Lean 4 formalization under judgement)\nimport Mathlib\n\ntheorem fifth_power_sub_self_even (n : ℤ) : Even (n ^ 5 - n) := by sorry\n\nTHE REFERENCE (a known-good Lean 4 formalization of the same problem, for context only)\nimport Mathlib\n\ntheorem lean_workbook_505 : ∀ n : ℤ, 2 ∣ n^5 - n := by sorry\n\nDoes the candidate state the same mathematics as the problem?"
+ }
+]
